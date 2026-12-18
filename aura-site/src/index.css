@@ -1,0 +1,99 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #1a237e;
+  --white: #ffffff;
+  --gray: #f5f5f5;
+  --dark: #333333;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--gray);
+  color: var(--dark);
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--gray);
+}
+
+.login-card {
+  background: var(--white);
+  padding: 3rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.logo-section {
+  margin-bottom: 2rem;
+}
+
+.logo {
+  color: var(--blue);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.logo-section h1 {
+  color: var(--blue);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.logo-section p {
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.form-section {
+  margin-bottom: 2rem;
+}
+
+.btn-signin {
+  width: 100%;
+  padding: 1rem;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-signin:hover {
+  background: #0d1442;
+}
+
+.footer-section {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.footer-section a {
+  color: #666;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.footer-section a:hover {
+  color: var(--blue);
+}

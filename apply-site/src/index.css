@@ -1,0 +1,158 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy-blue: #1a237e;
+  --royal-blue: #1565c0;
+  --orange: #ff9933;
+  --white: #ffffff;
+  --slate: #f5f6f8;
+  --gray: #666666;
+  --border: #e0e0e0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--slate);
+  color: #333;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  color: var(--navy-blue);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  color: var(--gray);
+}
+
+.progress-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.step {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: var(--gray);
+  transition: all 0.3s;
+}
+
+.step.active {
+  background: var(--navy-blue);
+  color: var(--white);
+}
+
+.form-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 500px;
+}
+
+.form-step h2 {
+  color: var(--navy-blue);
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.form-step input,
+.form-step select {
+  width: 100%;
+  padding: 0.875rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.form-step input:focus,
+.form-step select:focus {
+  outline: none;
+  border-color: var(--navy-blue);
+}
+
+.btn-next,
+.btn-submit {
+  width: 100%;
+  padding: 0.875rem;
+  background: var(--navy-blue);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-next:hover,
+.btn-submit:hover {
+  background: var(--royal-blue);
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-back {
+  flex: 1;
+  padding: 0.875rem;
+  background: transparent;
+  color: var(--gray);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-back:hover {
+  background: var(--slate);
+}
+
+.btn-next,
+.btn-submit {
+  flex: 1;
+}
+
+.review {
+  background: var(--slate);
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+}
+
+.review p {
+  margin-bottom: 0.5rem;
+  color: #333;
+}

@@ -1,0 +1,233 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --slate: #1e293b;
+  --emerald: #10b981;
+  --royal: #3b82f6;
+  --orange: #f97316;
+  --white: #ffffff;
+  --gray: #f8fafc;
+  --dark: #334155;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--white);
+  color: var(--dark);
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.navbar {
+  background: var(--slate);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  color: var(--white);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+.hero {
+  background: var(--slate);
+  color: var(--white);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  opacity: 0.9;
+}
+
+.tracks, .skills, .leaderboard, .certifications {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tracks h2, .skills h2, .leaderboard h2, .certifications h2 {
+  text-align: center;
+  color: var(--slate);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.track-card {
+  background: var(--white);
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.track-card:hover {
+  border-color: var(--royal);
+  transform: translateY(-5px);
+}
+
+.track-num {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  background: var(--slate);
+  color: var(--white);
+  border-radius: 50%;
+  line-height: 50px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.track-card h3 {
+  color: var(--slate);
+  margin-bottom: 0.5rem;
+}
+
+.track-card p {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-card {
+  background: var(--white);
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.skill-card h3 {
+  color: var(--slate);
+  margin-bottom: 1rem;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+.skill-card p {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.leaderboard-table {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.lb-header {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px;
+  padding: 1rem;
+  background: var(--slate);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.lb-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px;
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.lb-row:last-child {
+  border-bottom: none;
+}
+
+.lb-row.top {
+  background: #f0fdf4;
+}
+
+.rank {
+  font-weight: bold;
+  color: var(--slate);
+}
+
+.name {
+  color: var(--dark);
+}
+
+.xp {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+
+.cert-card {
+  background: var(--slate);
+  color: var(--white);
+  padding: 2rem;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.footer {
+  background: var(--slate);
+  color: var(--white);
+  text-align: center;
+  padding: 2rem;
+}
