@@ -1,5 +1,3 @@
-import './App.css'
-
 function App() {
   const modules = [
     { id: 1, title: 'Module 1: Introduction', completed: true },
@@ -35,7 +33,13 @@ function App() {
           <ul className="module-list">
             {modules.map((module, idx) => (
               <li key={module.id} className={module.completed ? 'completed' : ''}>
-                <span className="check">{module.completed ? '✓' : idx + 1}</span>
+                <span className="check">
+                  {module.completed ? (
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  ) : idx + 1}
+                </span>
                 <span>{module.title}</span>
               </li>
             ))}
@@ -51,7 +55,7 @@ function App() {
           <div className="content-card">
             <h2>Lesson 1: React Hooks Deep Dive</h2>
             <div className="video-placeholder">
-              <span>▶ Video Content</span>
+              <span>Video Content</span>
             </div>
             <div className="lesson-info">
               <div className="info-item">

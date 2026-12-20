@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap');
+
+/* 360 Feedback - Anonymous Leadership Survey (unofficial UI demo) */
 * {
   margin: 0;
   padding: 0;
@@ -5,17 +8,28 @@
 }
 
 :root {
-  --navy: #1a237e;
-  --blue: #3b82f6;
-  --white: #ffffff;
-  --gray: #f5f5f5;
-  --dark: #333333;
+  --bg: #F5F5F5;
+  --card: #ffffff;
+  --navy: #0B233B;
+  --navy-dark: #071A2E;
+  --primary: #0B5299;
+  --gold: #BE9337;
+  --blue: #0B5299;
+  --blue-soft: #E8F0F7;
+  --slate: #383838;
+  --muted: #6B6F76;
+  --border: #CBCBCB;
 }
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background: var(--gray);
-  color: var(--dark);
+  font-family: "Roboto", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Plus Jakarta Sans", "Roboto", sans-serif;
 }
 
 .app {
@@ -23,11 +37,12 @@ body {
 }
 
 .container {
-  max-width: 700px;
+  max-width: 680px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2.5rem 1.25rem 4rem;
 }
 
+/* ---------- Header ---------- */
 .header {
   text-align: center;
   margin-bottom: 2rem;
@@ -35,25 +50,30 @@ body {
 
 .header h1 {
   color: var(--navy);
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
   margin-bottom: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--gold);
+  display: inline-block;
 }
 
 .header p {
-  color: #666;
+  color: var(--muted);
 }
 
+/* ---------- Form sheet ---------- */
 .form-card {
-  background: var(--white);
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem 2rem 1.5rem;
+  box-shadow: 0 4px 24px rgba(11, 35, 59, 0.08);
 }
 
 .form-section {
   margin-bottom: 2rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--border);
 }
 
 .form-section:last-child {
@@ -64,87 +84,140 @@ body {
 
 .form-section h2 {
   color: var(--navy);
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
 }
 
 .subtitle {
-  color: #666;
+  color: var(--muted);
   font-size: 0.875rem;
   margin-bottom: 1.5rem;
 }
 
+/* ---------- Rating items ---------- */
 .rating-item {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.rating-item:last-child {
+  margin-bottom: 0.5rem;
 }
 
 .rating-item h3 {
-  color: var(--dark);
+  color: var(--slate);
+  font-size: 1rem;
   margin-bottom: 0.75rem;
 }
 
 .rating-scale {
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .rating-btn {
-  width: 45px;
-  height: 45px;
-  border: 2px solid #e0e0e0;
-  background: var(--white);
-  border-radius: 8px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  border-radius: 10px;
   font-size: 1rem;
   font-weight: 600;
+  color: var(--slate);
   cursor: pointer;
-  transition: all 0.3s;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 .rating-btn:hover {
   border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-1px);
 }
 
 .rating-btn.active {
   background: var(--navy);
-  color: var(--white);
+  color: #fff;
   border-color: var(--navy);
 }
 
+.rating-btn:focus-visible {
+  outline: 3px solid var(--blue-soft);
+  outline-offset: 2px;
+  border-color: var(--blue);
+}
+
+/* ---------- Comment box ---------- */
 textarea {
   width: 100%;
-  padding: 0.875rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
   font-size: 1rem;
   font-family: inherit;
+  color: var(--slate);
+  background: #FAFAFA;
   resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea::placeholder {
+  color: #8E8E8E;
 }
 
 textarea:focus {
   outline: none;
-  border-color: var(--navy);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(11, 82, 153, 0.15);
+  background: #fff;
 }
 
+/* ---------- Submit ---------- */
 .btn-submit {
   width: 100%;
   padding: 1rem;
   background: var(--navy);
-  color: var(--white);
+  color: #fff;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: background 0.25s ease, transform 0.15s ease;
 }
 
 .btn-submit:hover {
-  background: #0d1442;
+  background: var(--primary);
+}
+
+.btn-submit:active {
+  transform: scale(0.99);
+}
+
+.btn-submit:focus-visible {
+  outline: 3px solid var(--blue-soft);
+  outline-offset: 2px;
 }
 
 .note {
   text-align: center;
-  color: #666;
-  font-size: 0.875rem;
+  color: var(--muted);
+  font-size: 0.85rem;
   margin-top: 1rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+  .container {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .form-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .rating-btn {
+    flex: 1 1 44px;
+    min-width: 44px;
+  }
 }

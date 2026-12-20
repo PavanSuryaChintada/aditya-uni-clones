@@ -1,5 +1,3 @@
-import './App.css'
-
 function App() {
   const courses = [
     { code: 'CSE101', name: 'Programming in C', credits: 3, department: 'CSE' },

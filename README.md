@@ -4,28 +4,29 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 
 ## Deployed URLs
 
-| Project | Vercel URL |
-|---------|-------------|
-| main-site | https://main-site-nu-five.vercel.app |
-| apply-site | https://apply-site-lake.vercel.app |
-| online-site | https://online-site-sepia.vercel.app |
-| global-site | https://global-site-kappa.vercel.app |
-| erp-site | https://erp-site-one.vercel.app |
-| maya-site | https://maya-site-rosy.vercel.app |
-| aura-site | https://aura-site-beryl.vercel.app |
-| codeforge-site | https://codeforge-site-theta.vercel.app |
-| ignitecoder-site | https://ignitecoder-site.vercel.app |
-| driveready-site | https://driveready-site.vercel.app |
-| skillup-site | https://skillup-site-gilt.vercel.app |
-| upskill-site | https://upskill-site.vercel.app |
-| internship-site | https://internship-site-one.vercel.app |
-| sabl-site | https://sabl-site.vercel.app |
-| 360feedback-site | https://360feedback-site.vercel.app |
-| curriculumportal-site | https://curriculumportal-site.vercel.app |
-| mycampus-site | https://mycampus-site.vercel.app |
-| myhub-site | https://myhub-site-nine.vercel.app |
-| payments-site | https://payments-site-omega.vercel.app |
-| blooddonation-site | https://blooddonation-site.vercel.app |
+| Project | Custom Domain URL |
+|---------|-------------------|
+| main-site | https://adityauniversty.in |
+| apply-site | https://apply.adityauniversty.in |
+| online-site | https://online.adityauniversty.in |
+| global-site | https://global.adityauniversty.in |
+| erp-site | https://erp.adityauniversty.in |
+| maya-site | https://maya.adityauniversty.in |
+| aura-site | https://aura.adityauniversty.in |
+| codeforge-site | https://codeforge.adityauniversty.in |
+| ignitecoder-site | https://ignitecoder.adityauniversty.in |
+| driveready-site | https://driveready.adityauniversty.in |
+| skillup-site | https://skillup.adityauniversty.in |
+| upskill-site | https://upskill.adityauniversty.in |
+| internship-site | https://internship.adityauniversty.in |
+| sabl-site | https://sabl.adityauniversty.in |
+| 360feedback-site | https://360feedback.adityauniversty.in |
+| curriculumportal-site | https://curriculumportal.adityauniversty.in |
+| mycampus-site | https://mycampus.adityauniversty.in |
+| myhub-site | https://myhub.adityauniversty.in |
+| payments-site | https://payments.adityauniversty.in |
+| blooddonation-site | https://blooddonation.adityauniversty.in |
+| q-cert-site | https://q-cert.adityauniversty.in |
 
 ## Project Details
 

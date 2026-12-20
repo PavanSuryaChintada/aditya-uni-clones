@@ -1,5 +1,3 @@
-import './App.css'
-
 function App() {
   const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
 
@@ -12,7 +10,7 @@ function App() {
   return (
     <div className="app">
       <nav className="navbar">
-        <div className="nav-logo">🩸 Blood Donation Portal</div>
+        <div className="nav-logo" style={{display:'flex',alignItems:'center',gap:'0.5rem'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7Z"/></svg> Blood Donation Portal</div>
         <ul className="nav-links">
           <li><a href="#" className="active">Home</a></li>
           <li><a href="#">Donors</a></li>

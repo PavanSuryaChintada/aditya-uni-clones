@@ -1,5 +1,3 @@
-import './App.css'
-
 function App() {
   const courses = [
     { title: 'Python Programming', progress: 75, enrolled: true },

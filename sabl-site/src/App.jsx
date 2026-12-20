@@ -1,5 +1,3 @@
-import './App.css'
-
 function App() {
   const roles = ['Student', 'Faculty', 'HOD', 'Dean', 'Admin']
 
@@ -82,19 +80,19 @@ function App() {
             <h3>Student Proposal</h3>
             <p>Submit event details</p>
           </div>
-          <div className="workflow-arrow">→</div>
+          <svg className="workflow-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           <div className="workflow-step">
             <span className="step-num">2</span>
             <h3>Faculty Review</h3>
             <p>Initial approval</p>
           </div>
-          <div className="workflow-arrow">→</div>
+          <svg className="workflow-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           <div className="workflow-step">
             <span className="step-num">3</span>
             <h3>HOD Approval</h3>
             <p>Department clearance</p>
           </div>
-          <div className="workflow-arrow">→</div>
+          <svg className="workflow-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           <div className="workflow-step">
             <span className="step-num">4</span>
             <h3>Dean Final</h3>

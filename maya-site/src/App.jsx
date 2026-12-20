@@ -1,5 +1,3 @@
-import './App.css'
-
 function App() {
   const tracks = [
     { id: 1, name: 'Learn', desc: 'Interactive courses' },
@@ -13,11 +11,11 @@ function App() {
   ]
 
   const skills = [
-    { name: 'Full Stack', color: '#10b981' },
-    { name: 'Python AI', color: '#3b82f6' },
-    { name: 'Cyber Security', color: '#ef4444' },
-    { name: 'AWS', color: '#f59e0b' },
-    { name: 'Flutter', color: '#8b5cf6' }
+    { name: 'Full Stack', color: '#0B5299' },
+    { name: 'Python AI', color: '#BE9337' },
+    { name: 'Cyber Security', color: '#CF6C38' },
+    { name: 'AWS', color: '#0B233B' },
+    { name: 'Flutter', color: '#404041' }
   ]
 
   const leaderboard = [

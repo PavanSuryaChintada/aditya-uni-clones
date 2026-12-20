@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './App.css'
 
 function App() {
   const [step, setStep] = useState(1)
@@ -59,7 +58,11 @@ function App() {
         {step === 3 && (
           <div className="card-content">
             <h2>Complete Registration</h2>
-            <div className="success-icon">✓</div>
+            <div className="success-icon">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
             <p>Registration successful!</p>
             <p>You will receive a confirmation email shortly.</p>
             <button onClick={() => setStep(1)} className="btn-primary">Register Another</button>

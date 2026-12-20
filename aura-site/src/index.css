@@ -1,99 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
+
+/* Aura AI — unofficial UI demo styling */
+:root {
+  --bg: #FAFAFA;
+  --card: #ffffff;
+  --ink: #0B233B;
+  --muted: #6B6B6B;
+  --line: #CBCBCB;
+  --blue: #0B5299;
+  --navy: #0B233B;
+  --gold: #BE9337;
+  --radius: 16px;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-:root {
-  --blue: #1a237e;
-  --white: #ffffff;
-  --gray: #f5f5f5;
-  --dark: #333333;
+body {
+  font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
 }
 
-body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background: var(--gray);
-  color: var(--dark);
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', 'Roboto', system-ui, sans-serif;
 }
 
 .app {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
+/* ---------- Login card ---------- */
 .login-container {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  background: var(--gray);
+  padding: 2rem 1rem;
 }
 
 .login-card {
-  background: var(--white);
-  padding: 3rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
   width: 100%;
-  max-width: 400px;
+  max-width: 380px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 40px rgba(11, 35, 59, 0.08);
+  padding: 3rem 2.25rem 2.25rem;
   text-align: center;
 }
 
-.logo-section {
-  margin-bottom: 2rem;
-}
-
-.logo {
-  color: var(--blue);
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
+.logo-section .logo {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .logo-section h1 {
-  color: var(--blue);
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.logo-section h1::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin: 0.6rem auto 0;
+  border-radius: 2px;
+  background: var(--gold);
 }
 
 .logo-section p {
-  color: #666;
-  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .form-section {
-  margin-bottom: 2rem;
+  margin-top: 2rem;
 }
 
 .btn-signin {
   width: 100%;
-  padding: 1rem;
-  background: var(--blue);
-  color: var(--white);
+  padding: 0.85rem;
   border: none;
-  border-radius: 6px;
-  font-size: 1rem;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: background 0.15s, transform 0.1s;
 }
 
 .btn-signin:hover {
-  background: #0d1442;
+  background: var(--navy);
 }
 
+.btn-signin:active {
+  transform: scale(0.99);
+}
+
+.btn-signin:focus-visible,
+.footer-section a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ---------- Privacy footer ---------- */
 .footer-section {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
   display: flex;
   justify-content: center;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .footer-section a {
-  color: #666;
+  font-size: 0.8rem;
+  color: var(--muted);
   text-decoration: none;
-  font-size: 0.875rem;
+  transition: color 0.15s;
 }
 
 .footer-section a:hover {
-  color: var(--blue);
+  color: var(--ink);
+  text-decoration: underline;
 }
