@@ -1,231 +1,329 @@
-import { useState } from 'react'
+import { useState, useEffect, useCallback } from 'react'
+import { MapPin, Phone, Mail } from 'lucide-react'
+import { supabase } from './lib/supabase'
+import { FALLBACK_OVERVIEW, FALLBACK_IMAGES } from './data/fallbackData'
+import { Header } from './components/Header'
+import { PagesRouter } from './components/PagesContent'
+import { SearchOverlay } from './components/SearchOverlay'
+import { SlideDrawer } from './components/SlideDrawer'
+import { ChatbotWidget } from './components/ChatbotWidget'
+import {
+  ModalDialog,
+  AdmissionApplicationForm,
+  ProgramInquiryForm,
+  EventRegistrationForm,
+  NewsletterForm,
+} from './components/FormsLibrary'
+import { AuthPortalContent } from './components/AuthModal'
+import { ToastStack } from './components/Toast'
+import { AdityaSunSeal } from './components/BrandAssets'
 
 function App() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('about')
+  const [activeSubTab, setActiveSubTab] = useState('overview')
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [authOpen, setAuthOpen] = useState(false)
+  const [applyModal, setApplyModal] = useState({ open: false, programName: '' })
+  const [programModal, setProgramModal] = useState(null)
+  const [eventModal, setEventModal] = useState(null)
+  const [user, setUser] = useState(null)
+  const [toasts, setToasts] = useState([])
+
+  const [dbData, setDbData] = useState({
+    pages: [FALLBACK_OVERVIEW],
+    images: FALLBACK_IMAGES,
+    stats: [],
+    leadership: [],
+    offices: [],
+    accreditations: [],
+    governance: [],
+    approvals: [],
+    schools: [],
+    programs: [],
+    facilities: [],
+    placements: [],
+    events: [],
+    faqs: [],
+  })
+
+  const notify = useCallback(({ type = 'success', title = '', message = '' }) => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+    setToasts((prev) => [...prev, { id, type, title, message }])
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id))
+    }, 4500)
+  }, [])
+
+  const dismissToast = useCallback((id) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id))
+  }, [])
+
+  // Subscribe to Supabase Auth state
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data?.session?.user || null)
+    })
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user || null)
+    })
+    return () => listener?.subscription?.unsubscribe()
+  }, [])
+
+  // Hydrate all public catalog/content tables live from Supabase
+  useEffect(() => {
+    let active = true
+    async function loadContent() {
+      const [
+        pages,
+        images,
+        stats,
+        leadership,
+        offices,
+        accreditations,
+        governance,
+        approvals,
+        schools,
+        programs,
+        facilities,
+        placements,
+        events,
+        faqs,
+      ] = await Promise.all([
+        supabase.from('site_pages').select('*').order('sort_order'),
+        supabase.from('campus_images').select('*').order('sort_order'),
+        supabase.from('university_stats').select('*').order('sort_order'),
+        supabase.from('leadership').select('*').order('sort_order'),
+        supabase.from('administrative_offices').select('*').order('sort_order'),
+        supabase.from('accreditations').select('*').order('sort_order'),
+        supabase.from('governance_bodies').select('*').order('sort_order'),
+        supabase.from('approvals').select('*').order('sort_order'),
+        supabase.from('schools').select('*').order('sort_order'),
+        supabase.from('programs').select('*').order('sort_order'),
+        supabase.from('campus_facilities').select('*').order('sort_order'),
+        supabase.from('placements').select('*').order('sort_order'),
+        supabase.from('news_events').select('*').order('sort_order'),
+        supabase.from('faqs').select('*').order('sort_order'),
+      ])
+
+      if (!active) return
+      setDbData((prev) => ({
+        pages: pages.data?.length ? pages.data : prev.pages,
+        images: images.data?.length ? images.data : prev.images,
+        stats: stats.data || [],
+        leadership: leadership.data || [],
+        offices: offices.data || [],
+        accreditations: accreditations.data || [],
+        governance: governance.data || [],
+        approvals: approvals.data || [],
+        schools: schools.data || [],
+        programs: programs.data || [],
+        facilities: facilities.data || [],
+        placements: placements.data || [],
+        events: events.data || [],
+        faqs: faqs.data || [],
+      }))
+    }
+    loadContent().catch(() => {
+      // Fallback content stays visible cleanly if offline
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const handleNavigate = useCallback((section, subTab) => {
+    setActiveSection(section)
+    setActiveSubTab(subTab)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+
+  const openApplyModal = useCallback((programName = '') => {
+    setApplyModal({ open: true, programName: typeof programName === 'string' ? programName : '' })
+  }, [])
 
   return (
-    <div className="app">
-      <nav className="navbar">
-        <div className="nav-container">
-          <div className="nav-logo">
-            <span className="logo-text">Aditya University</span>
-          </div>
-          <ul className={`nav-links ${mobileMenuOpen ? 'open' : ''}`}>
-            <li className="dropdown">
-              <a href="#">About Us</a>
-            </li>
-            <li className="dropdown">
-              <a href="#">Academics</a>
-            </li>
-            <li className="dropdown">
-              <a href="#">Programs</a>
-            </li>
-            <li><a href="#">Research</a></li>
-            <li><a href="#">Facilities</a></li>
-            <li><a href="#" className="btn-admissions">Admissions</a></li>
-            <li><a href="#" className="btn-login">Login</a></li>
-          </ul>
-          <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-            ☰
-          </button>
-        </div>
-      </nav>
+    <div className="app-root">
+      <Header
+        activeSection={activeSection}
+        activeSubTab={activeSubTab}
+        onNavigate={handleNavigate}
+        onOpenSearch={() => setSearchOpen(true)}
+        onOpenDrawer={() => setDrawerOpen(true)}
+        onOpenAuth={() => setAuthOpen(true)}
+        user={user}
+      />
 
-      <section className="announcement-bar">
-        <span className="announcement-item">ASAT 2027 – Revised Schedule for Phase I</span>
-        <span className="separator">|</span>
-        <span className="announcement-item">Colours - 2027</span>
-        <span className="separator">|</span>
-        <span className="announcement-item">Ph.D. Admission – January 2027</span>
-      </section>
+      <main className="main-canvas">
+        <PagesRouter
+          activeSection={activeSection}
+          activeSubTab={activeSubTab}
+          data={dbData}
+          user={user}
+          onNavigate={handleNavigate}
+          onOpenApply={openApplyModal}
+          onSelectProgram={(prog) => setProgramModal(prog)}
+          onSelectEvent={(ev) => setEventModal(ev)}
+          onNotify={notify}
+        />
+      </main>
 
-      <header className="hero">
-        <div className="hero-content">
-          <p className="hero-tagline">Shaping Futures. Empowering Minds</p>
-          <h1>Aditya University is committed to nurturing innovation, leadership, and excellence through future-ready education</h1>
-          <div className="hero-buttons">
-            <button className="btn-primary">Apply Now</button>
-            <button className="btn-secondary">Explore Programs</button>
-          </div>
-        </div>
-      </header>
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <div className="footer-top-grid">
+            <div className="footer-brand-col">
+              <div className="footer-brand-row">
+                <AdityaSunSeal size={40} color="#D2A94F" />
+                <div>
+                  <strong className="fb-top">ADITYA</strong>
+                  <span className="fb-sub">UNIVERSITY</span>
+                </div>
+              </div>
+              <p className="footer-addr">
+                <MapPin size={14} /> Aditya Nagar, ADB Road, Surampalem, Kakinada District, Andhra Pradesh, India - 533437
+              </p>
+              <p className="footer-line"><Phone size={14} /> +91 9989 776661</p>
+              <p className="footer-line"><Mail size={14} /> info@adityauniversity.in</p>
+            </div>
 
-      <section className="stats-section">
-        <h2>Built on values. Driven by excellence</h2>
-        <p className="stats-subtitle">Aditya University is a multidisciplinary institution dedicated to academic excellence, innovation, and holistic development.</p>
-        <div className="stats-grid">
-          <div className="stat-card">
-            <h3>151-200</h3>
-            <p>Rank Band in University (NIRF)</p>
-          </div>
-          <div className="stat-card">
-            <h3>Tier - 1</h3>
-            <p>Accredited CE, EEE, ME, ECE, CSE, IT</p>
-          </div>
-          <div className="stat-card">
-            <h3>4th</h3>
-            <p>Rank in South India</p>
-          </div>
-          <div className="stat-card">
-            <h3>27th</h3>
-            <p>Rank in Academic Insights Top 50 Engineering Colleges</p>
-          </div>
-          <div className="stat-card">
-            <h3>14th</h3>
-            <p>Among Private Institutions across India</p>
-          </div>
-          <div className="stat-card">
-            <h3>36th</h3>
-            <p>The Week - Hansa Research Survey (Technical Universities in India)</p>
-          </div>
-        </div>
-      </section>
+            <div className="footer-col">
+              <h4>About Us</h4>
+              <ul>
+                <li><button type="button" onClick={() => handleNavigate('about', 'overview')}>Overview</button></li>
+                <li><button type="button" onClick={() => handleNavigate('about', 'leadership')}>Leadership</button></li>
+                <li><button type="button" onClick={() => handleNavigate('about', 'offices')}>Administrative Offices</button></li>
+                <li><button type="button" onClick={() => handleNavigate('about', 'accreditations')}>Accreditations & Rankings</button></li>
+                <li><button type="button" onClick={() => handleNavigate('about', 'governance')}>Governance</button></li>
+                <li><button type="button" onClick={() => handleNavigate('about', 'approvals')}>Approvals</button></li>
+              </ul>
+            </div>
 
-      <section className="programs-section">
-        <h2>Programs</h2>
-        <p className="section-subtitle">Future-focused education across disciplines</p>
-        <div className="programs-grid">
-          <div className="program-card">
-            <h3>UG Programs</h3>
-            <p>B.Tech, BBA, B.Sc, B.Pharm, BCA</p>
-          </div>
-          <div className="program-card">
-            <h3>PG Programs</h3>
-            <p>M.Tech, MBA, M.Sc, M.Pharmacy, MCA</p>
-          </div>
-          <div className="program-card">
-            <h3>Ph.D Programs</h3>
-            <p>Doctoral programs across all disciplines</p>
-          </div>
-          <div className="program-card">
-            <h3>Corporate PG Diploma</h3>
-            <p>Specialized diploma programs</p>
-          </div>
-          <div className="program-card">
-            <h3>Executive Education</h3>
-            <p>Programs for working professionals</p>
-          </div>
-          <div className="program-card">
-            <h3>View by Discipline</h3>
-            <p>Browse programs by field of study</p>
-          </div>
-        </div>
-        <button className="btn-view-all">View All Programs</button>
-      </section>
+            <div className="footer-col">
+              <h4>Portals & Services</h4>
+              <ul>
+                <li><button type="button" onClick={() => openApplyModal('')}>Apply Online</button></li>
+                <li><button type="button" onClick={() => handleNavigate('programs', 'all')}>Programs</button></li>
+                <li><button type="button" onClick={() => handleNavigate('facilities', 'visit')}>Book Campus Visit</button></li>
+                <li><button type="button" onClick={() => handleNavigate('admissions', 'scholarship')}>Scholarship Check</button></li>
+                <li><button type="button" onClick={() => handleNavigate('admissions', 'callback')}>Request Callback</button></li>
+                <li><button type="button" onClick={() => handleNavigate('admissions', 'feedback')}>Grievance & Feedback</button></li>
+              </ul>
+            </div>
 
-      <section className="schools-section">
-        <h2>Schools at Aditya University</h2>
-        <div className="schools-grid">
-          <div className="school-card">
-            <h3>School of Engineering</h3>
-            <button className="btn-view">View</button>
+            <div className="footer-col footer-nl-col">
+              <h4>Stay Updated</h4>
+              <p className="nl-intro">Subscribe for ASAT schedules, notices, placements & research highlights.</p>
+              <NewsletterForm onNotify={notify} />
+            </div>
           </div>
-          <div className="school-card">
-            <h3>School of Computing</h3>
-            <button className="btn-view">View</button>
-          </div>
-          <div className="school-card">
-            <h3>School of Business</h3>
-            <button className="btn-view">View</button>
-          </div>
-          <div className="school-card">
-            <h3>School of Sciences</h3>
-            <button className="btn-view">View</button>
-          </div>
-          <div className="school-card">
-            <h3>School of Pharmacy</h3>
-            <button className="btn-view">View</button>
-          </div>
-        </div>
-      </section>
 
-      <section className="placement-section">
-        <h2>Top Placement for the Academic Year 2025-2026</h2>
-        <div className="placement-grid">
-          <div className="placement-card">
-            <h3>D. Veera Venkata Durga Bhan Raju</h3>
-            <p className="package">₹39.60 LPA</p>
+          <div className="footer-bottom-bar">
+            <span>© Copyright 2026 - Aditya University. All Rights Reserved.</span>
+            <span>Surampalem, Kakinada District, Andhra Pradesh</span>
           </div>
-          <div className="placement-card">
-            <h3>Y. Ramya</h3>
-            <p className="package">₹31.62 LPA</p>
-          </div>
-          <div className="placement-card">
-            <h3>N Sai Raghavendra Nithin</h3>
-            <p className="package">₹31.62 LPA</p>
-          </div>
-          <div className="placement-card">
-            <h3>P. Srinivas</h3>
-            <p className="package">₹29.87 LPA</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="news-section">
-        <h2>Happenings</h2>
-        <div className="news-grid">
-          <div className="news-card">
-            <span className="news-date">12-Dec-2026</span>
-            <h3>MEGA MEDICAL CAMP ORGANIZED BY NSS UNIT 2 & 7 AT ADITYA UNIVERSITY</h3>
-            <button className="btn-view">View</button>
-          </div>
-          <div className="news-card">
-            <span className="news-date">12-Dec-2026</span>
-            <h3>KNOWLEDGE SHARING SESSION WITH INTER STUDENTS ORGANIZED BY ADMISSION CELL TEAM</h3>
-            <button className="btn-view">View</button>
-          </div>
-          <div className="news-card">
-            <span className="news-date">12-Dec-2026</span>
-            <h3>FRESHERS DAY ORGANIZED BY ASSO.DEAN FORENSIC SCIENCE AT ADITYA UNIVERSITY</h3>
-            <button className="btn-view">View</button>
-          </div>
-        </div>
-      </section>
-
-      <footer className="footer">
-        <div className="footer-container">
-          <div className="footer-section">
-            <h4>Contact Us</h4>
-            <p>Aditya Nagar, ADB Road, Surampalem, Kakinada, District, Andhra Pradesh, India - 533437</p>
-            <p>+91 9989 776661</p>
-            <p>info@adityauniversity.in</p>
-          </div>
-          <div className="footer-section">
-            <h4>Quick Links</h4>
-            <ul>
-              <li><a href="#">About Us</a></li>
-              <li><a href="#">Why Us?</a></li>
-              <li><a href="#">Schools</a></li>
-              <li><a href="#">Programs</a></li>
-              <li><a href="#">Placements</a></li>
-              <li><a href="#">Admissions</a></li>
-            </ul>
-          </div>
-          <div className="footer-section">
-            <h4>Other Links</h4>
-            <ul>
-              <li><a href="#">IQAC</a></li>
-              <li><a href="#">NIRF</a></li>
-              <li><a href="#">Sustainability</a></li>
-              <li><a href="#">Community Activities</a></li>
-              <li><a href="#">University Magazine</a></li>
-              <li><a href="#">Grievances</a></li>
-            </ul>
-          </div>
-          <div className="footer-section">
-            <h4>Mandatory Disclosure</h4>
-            <ul>
-              <li><a href="#">Information to UGC under Section 13</a></li>
-              <li><a href="#">Public Self-Disclosure</a></li>
-              <li><a href="#">UGC e-samadhaan portal</a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <p>© Copyright 2026 - Aditya University. All Rights Reserved.</p>
-          <p>Website Design and Development by Sterco Digitex</p>
         </div>
       </footer>
+
+      {/* Fixed right-edge vertical "Apply Now" tab matching screenshot */}
+      <button
+        type="button"
+        className="floating-apply-tab"
+        onClick={() => openApplyModal('')}
+        aria-label="Apply Now to Aditya University"
+      >
+        Apply Now
+      </button>
+
+      {/* Bottom-right floating AI Assistant widget matching screenshot */}
+      <ChatbotWidget
+        faqs={dbData.faqs}
+        onOpenApply={() => openApplyModal('')}
+        onNotify={notify}
+      />
+
+      {/* Global Search Overlay */}
+      <SearchOverlay
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        data={dbData}
+        onNavigate={handleNavigate}
+        onSelectProgram={(prog) => setProgramModal(prog)}
+      />
+
+      {/* Hamburger Slide-over Drawer */}
+      <SlideDrawer
+        isOpen={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        activeSection={activeSection}
+        onNavigate={handleNavigate}
+        onOpenApply={() => openApplyModal('')}
+        onOpenAuth={() => setAuthOpen(true)}
+        user={user}
+      />
+
+      {/* Online Admission Application Modal */}
+      <ModalDialog
+        isOpen={applyModal.open}
+        wide
+        title="Online Admission Application"
+        subtitle="All fields, toggles, checkboxes, sliders & file uploads are integrated with Supabase."
+        onClose={() => setApplyModal({ open: false, programName: '' })}
+      >
+        <AdmissionApplicationForm
+          programs={dbData.programs}
+          user={user}
+          initialProgramName={applyModal.programName}
+          onNotify={notify}
+          onClose={() => setApplyModal({ open: false, programName: '' })}
+        />
+      </ModalDialog>
+
+      {/* Program Inquiry Modal */}
+      <ModalDialog
+        isOpen={Boolean(programModal)}
+        title={programModal?.title || 'Program Inquiry'}
+        subtitle={programModal ? `${programModal.level} · ${programModal.duration} · ₹${Number(programModal.tuition_per_year).toLocaleString()}/yr` : ''}
+        onClose={() => setProgramModal(null)}
+      >
+        {programModal && (
+          <ProgramInquiryForm
+            program={programModal}
+            user={user}
+            onNotify={notify}
+            onClose={() => setProgramModal(null)}
+          />
+        )}
+      </ModalDialog>
+
+      {/* Event Registration Modal */}
+      <ModalDialog
+        isOpen={Boolean(eventModal)}
+        title="Event Registration"
+        subtitle={eventModal ? `${eventModal.title} (${eventModal.event_date})` : ''}
+        onClose={() => setEventModal(null)}
+      >
+        {eventModal && (
+          <EventRegistrationForm
+            event={eventModal}
+            user={user}
+            onNotify={notify}
+            onClose={() => setEventModal(null)}
+          />
+        )}
+      </ModalDialog>
+
+      {/* Login / Sign Up / Authenticated Portal Modal */}
+      <ModalDialog
+        isOpen={authOpen}
+        wide={Boolean(user)}
+        title={user ? 'Aditya University Portal' : 'Student & Applicant Login'}
+        subtitle={user ? 'Manage your profile and track your submitted applications & requests.' : 'Sign in, create an account, or reset your password via Supabase Auth.'}
+        onClose={() => setAuthOpen(false)}
+      >
+        <AuthPortalContent user={user} onNotify={notify} onClose={() => setAuthOpen(false)} />
+      </ModalDialog>
+
+      <ToastStack toasts={toasts} onDismiss={dismissToast} />
     </div>
   )
 }
