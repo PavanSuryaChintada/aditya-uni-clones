@@ -6,7 +6,7 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 
 | Project | Custom Domain URL |
 |---------|-------------------|
-| main-site | https://adityauniversty.in |
+| main-site ✅ | https://adityauniversty.in |
 | apply-site | https://apply.adityauniversty.in |
 | online-site | https://online.adityauniversty.in |
 | global-site | https://global.adityauniversty.in |
@@ -31,7 +31,7 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 ## Project Details
 
 ### Core Institutional & Admissions Portals
-- **main-site**: Main institutional site (Navy Blue + Saffron theme)
+- **main-site** ✅: Main institutional site (Navy Blue + Saffron theme)
 - **apply-site**: Admissions portal with multi-step form
 - **online-site**: Online programs with counseling form
 - **global-site**: International programs portal
