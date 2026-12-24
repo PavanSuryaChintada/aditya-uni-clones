@@ -22,7 +22,7 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 | sabl-site | https://sabl.adityauniversty.in |
 | 360feedback-site | https://360feedback.adityauniversty.in |
 | curriculumportal-site | https://curriculumportal.adityauniversty.in |
-| mycampus-site | https://mycampus.adityauniversty.in |
+| mycampus-site ❌ | https://mycampus.adityauniversty.in |
 | myhub-site | https://myhub.adityauniversty.in |
 | payments-site ✅ | https://payments.adityauniversty.in |
 | blooddonation-site ✅ | https://blooddonation.adityauniversty.in |
@@ -51,7 +51,7 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 - **sabl-site**: College event management
 - **360feedback-site**: 360-degree leadership feedback
 - **curriculumportal-site**: Academic curriculum portal
-- **mycampus-site**: Unified campus dashboard
+- **mycampus-site** ❌: Unified campus dashboard
 - **myhub-site**: Student service hub
 - **payments-site** ✅: Fee payment gateway
 - **blooddonation-site** ✅: Blood donation portal (Red theme)

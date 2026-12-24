@@ -1,372 +1,376 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap');
-
-/* MyHub - Student/Staff Service Hub (unofficial UI demo) */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-:root {
-  --bg: #F5F5F5;
-  --card: #ffffff;
-  --navy: #0B233B;
-  --navy-dark: #071A2E;
-  --primary: #0B5299;
-  --gold: #BE9337;
-  --gold-soft: #F7F0DC;
-  --royal: #0B5299;
-  --royal-soft: #E8F0F7;
-  --slate: #383838;
-  --muted: #6B6F76;
-  --border: #CBCBCB;
-  --shadow: 0 1px 3px rgba(11, 35, 59, 0.08), 0 4px 14px rgba(11, 35, 59, 0.05);
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #ffffff;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
 }
 
-body {
-  font-family: "Roboto", system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--slate);
-  line-height: 1.55;
-}
-
-h1, h2, h3, h4, .nav-logo {
-  font-family: "Plus Jakarta Sans", "Roboto", sans-serif;
-}
-
-.app {
+.ds-page {
   min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+}
+
+/* ---------- Left Panel (Sign In Form) ---------- */
+.ds-left {
+  background-color: #ffffff;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
 }
 
-/* ================= Login ================= */
-.login-container {
+.ds-left-main {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 60%, #2E6FA8 100%);
-  padding: 1.5rem;
+  padding: 2.5rem 2rem;
 }
 
-.login-card {
-  background: var(--card);
-  padding: 2.75rem 2.5rem;
-  border-radius: 18px;
-  box-shadow: 0 12px 40px rgba(11, 35, 59, 0.3);
+.ds-form-wrap {
   width: 100%;
-  max-width: 420px;
+  max-width: 392px;
 }
 
-.logo-section {
+.ds-title {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #141c2f;
   text-align: center;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2.1rem;
+  letter-spacing: -0.02em;
 }
 
-.logo-section h1 {
-  color: var(--navy);
-  font-size: 2rem;
-  margin-bottom: 0.35rem;
-  letter-spacing: 0.5px;
+.ds-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
 }
 
-.logo-section p {
-  color: var(--muted);
-  font-size: 0.9rem;
+.ds-alert {
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
 }
 
-.login-card input {
+.ds-alert-error {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.ds-alert-success {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.ds-field {
+  position: relative;
   width: 100%;
-  padding: 0.85rem 1rem;
-  margin-bottom: 0.9rem;
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  font-size: 1rem;
-  color: var(--slate);
-  background: #FAFAFA;
+}
+
+.ds-input {
+  width: 100%;
+  height: 50px;
+  border-radius: 9999px;
+  border: 1px solid #d5dbe3;
+  background-color: #ffffff;
+  padding: 0 1.4rem;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: #111827;
+  outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.login-card input::placeholder {
-  color: #8E8E8E;
+.ds-input-password {
+  padding-right: 3.1rem;
 }
 
-.login-card input:focus {
-  outline: none;
-  border-color: var(--royal);
-  box-shadow: 0 0 0 3px rgba(11, 82, 153, 0.15);
-  background: #fff;
+.ds-input::placeholder {
+  color: #8b95a5;
 }
 
-.btn-login {
-  width: 100%;
-  padding: 0.9rem;
-  background: linear-gradient(90deg, var(--navy) 0%, var(--royal) 100%);
-  color: #fff;
+.ds-input:focus {
+  border-color: #003a6d;
+  box-shadow: 0 0 0 3px rgba(0, 58, 109, 0.1);
+}
+
+.ds-eye-btn {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
   border: none;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 700;
+  color: #6b7280;
   cursor: pointer;
-  transition: filter 0.2s ease, transform 0.15s ease;
-}
-
-.btn-login:hover {
-  filter: brightness(1.08);
-}
-
-.btn-login:active {
-  transform: scale(0.99);
-}
-
-.btn-login:focus-visible {
-  outline: 3px solid var(--royal-soft);
-  outline-offset: 2px;
-}
-
-.login-footer {
-  text-align: center;
-  margin-top: 1.1rem;
-}
-
-.login-footer a {
-  color: var(--royal);
-  text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.login-footer a:hover {
-  text-decoration: underline;
-}
-
-.login-footer a:focus-visible {
-  outline: 2px solid var(--royal);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* ================= Dashboard ================= */
-.navbar {
-  background: var(--navy);
-  padding: 0.9rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.nav-logo {
-  color: #fff;
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-}
-
-.nav-links {
-  display: flex;
-  list-style: none;
-  gap: 1.75rem;
-}
-
-.nav-links a {
-  color: #C9D8EC;
-  text-decoration: none;
-  font-size: 0.92rem;
-  font-weight: 500;
-  padding: 0.3rem 0;
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
-  cursor: pointer;
-  background: none;
-  border-top: none;
-  border-left: none;
-  border-right: none;
-  font-family: inherit;
-}
-
-.nav-links a:hover {
-  color: #fff;
-}
-
-.nav-links a.active {
-  color: #fff;
-  font-weight: 700;
-  border-bottom-color: var(--gold);
-}
-
-.nav-links a:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.main-content {
-  padding: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  width: 100%;
-  flex: 1;
-}
-
-.header {
-  margin-bottom: 1.75rem;
-}
-
-.header h1 {
-  color: var(--navy);
-  font-size: clamp(1.5rem, 3.5vw, 2rem);
-  margin-bottom: 0.3rem;
-}
-
-.header p {
-  color: var(--muted);
-}
-
-/* ================= Sections ================= */
-.modules-section,
-.alerts-section {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  box-shadow: var(--shadow);
-}
-
-.modules-section h2,
-.alerts-section h2 {
-  color: var(--navy);
-  font-size: 1.2rem;
-  margin-bottom: 1.25rem;
-}
-
-/* ================= Module grid ================= */
-.modules-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 1.1rem;
-}
-
-.module-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.4rem 1.25rem;
-  text-align: center;
-  cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.module-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--royal);
-  box-shadow: 0 8px 22px rgba(11, 35, 59, 0.14);
-}
-
-.module-icon {
-  width: 54px;
-  height: 54px;
-  margin: 0 auto 0.85rem;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--royal), var(--navy));
-  color: #fff;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 0.25rem;
+  border-radius: 50%;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
-.module-icon svg {
-  width: 26px;
-  height: 26px;
+.ds-eye-btn:hover {
+  color: #002352;
+  background-color: #f3f4f6;
 }
 
-.module-card h3 {
-  color: var(--navy);
-  font-size: 1rem;
+.ds-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -0.25rem;
   margin-bottom: 0.35rem;
 }
 
-.module-card p {
-  color: var(--muted);
+.ds-forgot-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #1b5c99;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.ds-forgot-btn:hover {
+  color: #002352;
+  text-decoration: underline;
+}
+
+.ds-submit-btn {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #000428 0%, #002c5f 50%, #000428 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 20, 60, 0.18);
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ds-submit-btn:hover:not(:disabled) {
+  filter: brightness(1.15);
+  box-shadow: 0 10px 24px rgba(0, 20, 60, 0.26);
+}
+
+.ds-submit-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.ds-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.ds-left-footer {
+  border-top: 1px solid #edf0f4;
+  padding: 1.15rem 1rem 1.35rem;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.ds-footer-title {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #5f6b7a;
+}
+
+.ds-footer-dev {
+  font-size: 0.78rem;
+  color: #6b7280;
+  margin-top: 0.15rem;
+}
+
+.ds-footer-dev strong {
+  color: #0b4f8c;
+  font-weight: 700;
+}
+
+/* ---------- Right Panel (Brand Hero) ---------- */
+.ds-right {
+  background:
+    radial-gradient(circle at 92% 18%, rgba(0, 88, 160, 0.55) 0%, transparent 44%),
+    radial-gradient(circle at 18% 82%, rgba(0, 66, 128, 0.65) 0%, transparent 48%),
+    linear-gradient(140deg, #000428 0%, #013c6e 50%, #000428 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2.5rem;
+  color: #ffffff;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ds-brand-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-bottom: 1.85rem;
+}
+
+.ds-brand-emblem {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ds-brand-text {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.ds-brand-aditya {
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  line-height: 0.98;
+}
+
+.ds-brand-university {
+  font-size: clamp(1.7rem, 2.7vw, 2.42rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  line-height: 1.12;
+  margin-top: 0.1rem;
+}
+
+.ds-welcome-title {
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.01em;
+}
+
+.ds-welcome-sub {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 380px;
+}
+
+/* ---------- Forgot Password Modal ---------- */
+.ds-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 12, 36, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.ds-modal {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 50px rgba(0, 10, 40, 0.28);
+}
+
+.ds-modal-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #141c2f;
+  margin-bottom: 0.4rem;
+}
+
+.ds-modal-sub {
+  font-size: 0.86rem;
+  color: #6b7280;
+  margin-bottom: 1.25rem;
+}
+
+.ds-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.ds-btn-cancel {
+  flex: 1;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid #d5dbe3;
+  background: #ffffff;
+  color: #374151;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ds-btn-cancel:hover {
+  background: #f3f4f6;
+}
+
+.ds-modal-actions .ds-submit-btn {
+  flex: 1.4;
+  height: 44px;
   font-size: 0.85rem;
 }
 
-/* ================= Alerts ================= */
-.alerts-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.alert-item {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.15rem;
-  background: #FAFAFA;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
-
-.alert-type {
-  flex-shrink: 0;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  white-space: nowrap;
-}
-
-.alert-type.urgent {
-  background: #fee2e2;
-  color: #b91c1c;
-}
-
-.alert-type.info {
-  background: var(--royal-soft);
-  color: var(--primary);
-}
-
-.alert-item p {
-  color: var(--slate);
-  font-size: 0.95rem;
-}
-
-/* ================= Responsive ================= */
-@media (max-width: 640px) {
-  .navbar {
-    padding: 0.8rem 1.25rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .ds-page {
+    grid-template-columns: 1fr;
   }
 
-  .nav-links {
-    gap: 1.1rem;
-    flex-wrap: wrap;
+  .ds-right {
+    order: -1;
+    padding: 2.5rem 1.5rem;
   }
 
-  .main-content {
-    padding: 1.25rem;
+  .ds-brand-emblem {
+    width: 92px;
+    height: 92px;
   }
 
-  .login-card {
-    padding: 2rem 1.5rem;
+  .ds-brand-lockup {
+    gap: 1rem;
+    margin-bottom: 1.1rem;
   }
 
-  .modules-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 0.85rem;
+  .ds-left {
+    min-height: auto;
   }
 
-  .alert-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
+  .ds-left-main {
+    padding: 2.5rem 1.5rem 3rem;
   }
 }
