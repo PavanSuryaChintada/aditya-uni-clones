@@ -23,7 +23,8 @@ function App() {
   const [activeSubTab, setActiveSubTab] = useState('overview')
   const [searchOpen, setSearchOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [authOpen, setAuthOpen] = useState(false)
+  const [authModal, setAuthModal] = useState({ open: false, portal: 'Campus Connect' })
+  const [grievanceCategory, setGrievanceCategory] = useState('Academics & Teaching')
   const [applyModal, setApplyModal] = useState({ open: false, programName: '' })
   const [programModal, setProgramModal] = useState(null)
   const [eventModal, setEventModal] = useState(null)
@@ -142,6 +143,15 @@ function App() {
     setApplyModal({ open: true, programName: typeof programName === 'string' ? programName : '' })
   }, [])
 
+  const openAuthModal = useCallback((portal = 'Campus Connect') => {
+    setAuthModal({ open: true, portal: typeof portal === 'string' ? portal : 'Campus Connect' })
+  }, [])
+
+  const openGrievance = useCallback((category) => {
+    setGrievanceCategory(category)
+    handleNavigate('admissions', 'feedback')
+  }, [handleNavigate])
+
   return (
     <div className="app-root">
       <Header
@@ -150,7 +160,7 @@ function App() {
         onNavigate={handleNavigate}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenDrawer={() => setDrawerOpen(true)}
-        onOpenAuth={() => setAuthOpen(true)}
+        onOpenAuth={openAuthModal}
         user={user}
       />
 
@@ -160,6 +170,7 @@ function App() {
           activeSubTab={activeSubTab}
           data={dbData}
           user={user}
+          grievanceCategory={grievanceCategory}
           onNavigate={handleNavigate}
           onOpenApply={openApplyModal}
           onSelectProgram={(prog) => setProgramModal(prog)}
@@ -199,14 +210,14 @@ function App() {
             </div>
 
             <div className="footer-col">
-              <h4>Portals & Services</h4>
+              <h4>Logins &amp; Grievances</h4>
               <ul>
-                <li><button type="button" onClick={() => openApplyModal('')}>Apply Online</button></li>
-                <li><button type="button" onClick={() => handleNavigate('programs', 'all')}>Programs</button></li>
-                <li><button type="button" onClick={() => handleNavigate('facilities', 'visit')}>Book Campus Visit</button></li>
-                <li><button type="button" onClick={() => handleNavigate('admissions', 'scholarship')}>Scholarship Check</button></li>
-                <li><button type="button" onClick={() => handleNavigate('admissions', 'callback')}>Request Callback</button></li>
-                <li><button type="button" onClick={() => handleNavigate('admissions', 'feedback')}>Grievance & Feedback</button></li>
+                <li><button type="button" onClick={() => openAuthModal('Campus Connect')}>Campus Connect Login</button></li>
+                <li><button type="button" onClick={() => openAuthModal('Digital Services')}>Digital Services</button></li>
+                <li><button type="button" onClick={() => openGrievance('Student Grievance')}>Student Grievance</button></li>
+                <li><button type="button" onClick={() => openGrievance('Faculty Grievance')}>Faculty Grievance</button></li>
+                <li><button type="button" onClick={() => openGrievance('Gender Grievance')}>Gender Grievance</button></li>
+                <li><button type="button" onClick={() => openGrievance('Ombudsman Grievance')}>Ombudsman Grievance</button></li>
               </ul>
             </div>
 
@@ -255,9 +266,11 @@ function App() {
         isOpen={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         activeSection={activeSection}
+        programs={dbData.programs}
         onNavigate={handleNavigate}
         onOpenApply={() => openApplyModal('')}
-        onOpenAuth={() => setAuthOpen(true)}
+        onOpenAuth={openAuthModal}
+        onSelectProgram={(prog) => setProgramModal(prog)}
         user={user}
       />
 
@@ -312,15 +325,24 @@ function App() {
         )}
       </ModalDialog>
 
-      {/* Login / Sign Up / Authenticated Portal Modal */}
+      {/* Login / Sign Up / Digital Services / Authenticated Portal Modal */}
       <ModalDialog
-        isOpen={authOpen}
-        wide={Boolean(user)}
-        title={user ? 'Aditya University Portal' : 'Student & Applicant Login'}
-        subtitle={user ? 'Manage your profile and track your submitted applications & requests.' : 'Sign in, create an account, or reset your password via Supabase Auth.'}
-        onClose={() => setAuthOpen(false)}
+        isOpen={authModal.open}
+        wide={Boolean(user) || authModal.portal === 'Digital Services'}
+        title={user ? `${authModal.portal} · Portal` : authModal.portal}
+        subtitle={
+          user
+            ? 'Manage your profile, Campus Connect submissions, and Digital Service tickets.'
+            : 'All logins, registrations & service requests are directly linked to Supabase.'
+        }
+        onClose={() => setAuthModal((p) => ({ ...p, open: false }))}
       >
-        <AuthPortalContent user={user} onNotify={notify} onClose={() => setAuthOpen(false)} />
+        <AuthPortalContent
+          user={user}
+          initialPortal={authModal.portal}
+          onNotify={notify}
+          onClose={() => setAuthModal((p) => ({ ...p, open: false }))}
+        />
       </ModalDialog>
 
       <ToastStack toasts={toasts} onDismiss={dismissToast} />

@@ -1174,13 +1174,13 @@ export function CallbackRequestForm({ programs = [], user = null, onNotify }) {
 /* =====================================================================
    6. GRIEVANCE & 360 FEEDBACK FORM (STARS + NPS + COLOR PICKER + ANON)
    ===================================================================== */
-export function GrievanceFeedbackForm({ user = null, onNotify }) {
+export function GrievanceFeedbackForm({ user = null, initialCategory = 'Academics & Teaching', onNotify }) {
   const [submitting, setSubmitting] = useState(false)
   const [ticket, setTicket] = useState('')
   const [file, setFile] = useState(null)
   const [form, setForm] = useState({
-    submission_type: 'Feedback',
-    category: 'Academics & Teaching',
+    submission_type: initialCategory.includes('Grievance') ? 'Grievance' : 'Feedback',
+    category: initialCategory,
     is_anonymous: false,
     full_name: user?.user_metadata?.full_name || '',
     email: user?.email || '',
@@ -1268,7 +1268,19 @@ export function GrievanceFeedbackForm({ user = null, onNotify }) {
         <div className="form-field">
           <label htmlFor="fb-cat">Category</label>
           <select id="fb-cat" value={form.category} onChange={(e) => update('category', e.target.value)}>
-            {['Academics & Teaching', 'Campus Facilities', 'Hostel & Dining', 'Admissions', 'Examinations', 'Anti-Ragging / Safety', 'Other'].map((c) => (
+            {[
+              'Academics & Teaching',
+              'Student Grievance',
+              'Faculty Grievance',
+              'Gender Grievance',
+              'Ombudsman Grievance',
+              'Campus Facilities',
+              'Hostel & Dining',
+              'Admissions',
+              'Examinations',
+              'Anti-Ragging / Safety',
+              'Other',
+            ].map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
           </select>
@@ -1770,6 +1782,7 @@ export function NewsletterForm({ onNotify }) {
   const [fullName, setFullName] = useState('')
   const [frequency, setFrequency] = useState('Monthly')
   const [topics, setTopics] = useState(['Admissions & ASAT', 'Academic Events'])
+  const [showPrefs, setShowPrefs] = useState(false)
   const [saved, setSaved] = useState(false)
 
   const toggleTopic = (t) =>
@@ -1788,6 +1801,7 @@ export function NewsletterForm({ onNotify }) {
       })
       if (error && error.code !== '23505') throw error
       setSaved(true)
+      setEmail('')
       onNotify?.({
         type: 'success',
         title: error?.code === '23505' ? 'Already Subscribed' : 'Subscribed',
@@ -1805,44 +1819,60 @@ export function NewsletterForm({ onNotify }) {
 
   return (
     <form className="newsletter-form" onSubmit={handleSubmit}>
-      <div className="nl-row">
-        <input
-          type="text"
-          placeholder="Your Name"
-          aria-label="Your Name"
-          value={fullName}
-          onChange={(e) => setFullName(e.target.value)}
-        />
+      <div className="nl-inline-box">
         <input
           type="email"
           required
-          placeholder="Email Address *"
-          aria-label="Email Address"
+          placeholder="Enter Email to Subscribe"
+          aria-label="Enter Email to Subscribe"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <button type="submit" className="btn-gold" disabled={submitting}>
-          {submitting ? 'Saving…' : 'Subscribe'}
+        <button
+          type="submit"
+          className="nl-send-btn"
+          disabled={submitting}
+          aria-label="Subscribe to newsletter"
+          title="Subscribe"
+        >
+          <Send size={16} />
         </button>
       </div>
-      <div className="nl-prefs">
-        <div className="nl-topics">
-          {NEWSLETTER_TOPICS.map((t) => (
-            <label key={t} className="nl-check">
-              <input type="checkbox" checked={topics.includes(t)} onChange={() => toggleTopic(t)} />
-              <span>{t}</span>
-            </label>
-          ))}
+      <button
+        type="button"
+        className="nl-pref-toggle"
+        onClick={() => setShowPrefs((s) => !s)}
+      >
+        {showPrefs ? 'Hide preferences' : 'Customize name & topics'}
+      </button>
+      {showPrefs && (
+        <div className="nl-prefs">
+          <input
+            type="text"
+            className="nl-name-input"
+            placeholder="Your Name (optional)"
+            aria-label="Your Name"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+          />
+          <div className="nl-topics">
+            {NEWSLETTER_TOPICS.map((t) => (
+              <label key={t} className="nl-check">
+                <input type="checkbox" checked={topics.includes(t)} onChange={() => toggleTopic(t)} />
+                <span>{t}</span>
+              </label>
+            ))}
+          </div>
+          <div className="nl-freq">
+            {['Weekly', 'Monthly', 'Key Notices'].map((f) => (
+              <label key={f} className="nl-check">
+                <input type="radio" name="nl-freq" checked={frequency === f} onChange={() => setFrequency(f)} />
+                <span>{f}</span>
+              </label>
+            ))}
+          </div>
         </div>
-        <div className="nl-freq">
-          {['Weekly', 'Monthly', 'Key Notices'].map((f) => (
-            <label key={f} className="nl-check">
-              <input type="radio" name="nl-freq" checked={frequency === f} onChange={() => setFrequency(f)} />
-              <span>{f}</span>
-            </label>
-          ))}
-        </div>
-      </div>
+      )}
       {saved && <p className="nl-success">Thank you for subscribing to university updates.</p>}
     </form>
   )

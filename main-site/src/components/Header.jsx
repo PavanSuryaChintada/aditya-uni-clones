@@ -1,4 +1,5 @@
-import { Search } from 'lucide-react'
+import { useState, useRef, useEffect } from 'react'
+import { Search, ChevronDown, GraduationCap, MonitorCog, FileCheck2 } from 'lucide-react'
 import { AdityaLogoMark, NaacBadge } from './BrandAssets'
 import { NAV_ITEMS } from '../data/fallbackData'
 
@@ -11,7 +12,24 @@ export function Header({
   onOpenAuth,
   user,
 }) {
+  const [loginOpen, setLoginOpen] = useState(false)
+  const dropdownRef = useRef(null)
   const currentNav = NAV_ITEMS.find((n) => n.key === activeSection) || NAV_ITEMS[0]
+
+  useEffect(() => {
+    function handleOutside(e) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setLoginOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleOutside)
+    return () => document.removeEventListener('mousedown', handleOutside)
+  }, [])
+
+  const pickPortal = (portalName) => {
+    setLoginOpen(false)
+    onOpenAuth(portalName)
+  }
 
   return (
     <header className="site-header">
@@ -57,21 +75,70 @@ export function Header({
               )
             })}
 
-            <button
-              type="button"
-              className="nav-login-btn"
-              onClick={onOpenAuth}
-              title={user ? `Signed in as ${user.email}` : 'Student & Applicant Login'}
+            {/* Exact Login dropdown matching adityauniversity.in: Campus Connect & Digital Services */}
+            <div
+              className={`login-dropdown-wrap ${loginOpen ? 'is-open' : ''}`}
+              ref={dropdownRef}
+              onMouseEnter={() => setLoginOpen(true)}
+              onMouseLeave={() => setLoginOpen(false)}
             >
-              {user ? 'Portal' : 'Login'}
-            </button>
+              <button
+                type="button"
+                className="nav-login-btn"
+                onClick={() => setLoginOpen((o) => !o)}
+                aria-expanded={loginOpen}
+                aria-haspopup="menu"
+                title={user ? `Signed in as ${user.email}` : 'Login Portals'}
+              >
+                {user ? 'Portal' : 'Login'}
+                <ChevronDown size={13} className="login-caret" />
+              </button>
+
+              {loginOpen && (
+                <div className="login-dropdown-menu" role="menu">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => pickPortal('Campus Connect')}
+                  >
+                    <GraduationCap size={16} />
+                    <div>
+                      <strong>Campus Connect</strong>
+                      <small>Student, Faculty &amp; ERP Login</small>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => pickPortal('Digital Services')}
+                  >
+                    <MonitorCog size={16} />
+                    <div>
+                      <strong>Digital Services</strong>
+                      <small>IT, Wi-Fi, Library &amp; Transcripts</small>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => pickPortal('Applicant Portal')}
+                  >
+                    <FileCheck2 size={16} />
+                    <div>
+                      <strong>Applicant Portal</strong>
+                      <small>Track Admissions &amp; Visits</small>
+                    </div>
+                  </button>
+                </div>
+              )}
+            </div>
 
             <button
               type="button"
               className="nav-icon-btn nav-search-btn"
               onClick={onOpenSearch}
               aria-label="Search Aditya University"
-              title="Search site"
+              title="Type to search..."
             >
               <Search size={19} strokeWidth={1.7} />
             </button>

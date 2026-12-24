@@ -742,7 +742,7 @@ function FacilitiesView({ subTab, facilities = [], user, onNotify, onNavigate })
   )
 }
 
-function AdmissionsHubView({ subTab, data, user, onNotify }) {
+function AdmissionsHubView({ subTab, data, user, grievanceCategory, onNotify }) {
   const configs = {
     apply: {
       title: 'Online Admission Application',
@@ -765,9 +765,16 @@ function AdmissionsHubView({ subTab, data, user, onNotify }) {
       content: <ContactInquiryForm user={user} onNotify={onNotify} />,
     },
     feedback: {
-      title: 'Grievance & 360° Feedback',
-      subtitle: 'Share suggestions, appreciations, or grievances with anonymous mode, star ratings, NPS slider, color tag & attachments.',
-      content: <GrievanceFeedbackForm user={user} onNotify={onNotify} />,
+      title: grievanceCategory && grievanceCategory.includes('Grievance') ? grievanceCategory : 'Grievance & 360° Feedback',
+      subtitle: 'Student, Faculty, Gender & Ombudsman grievances, plus campus feedback with ratings, anonymous toggle & attachments.',
+      content: (
+        <GrievanceFeedbackForm
+          key={grievanceCategory || 'default'}
+          user={user}
+          initialCategory={grievanceCategory || 'Academics & Teaching'}
+          onNotify={onNotify}
+        />
+      ),
     },
   }
   const active = configs[subTab] || configs.apply
@@ -780,7 +787,7 @@ function AdmissionsHubView({ subTab, data, user, onNotify }) {
 }
 
 export function PagesRouter(props) {
-  const { activeSection, activeSubTab, data, user, onNavigate, onOpenApply, onSelectProgram, onSelectEvent, onNotify } = props
+  const { activeSection, activeSubTab, data, user, grievanceCategory, onNavigate, onOpenApply, onSelectProgram, onSelectEvent, onNotify } = props
 
   if (activeSection === 'about') {
     if (activeSubTab === 'leadership') return <LeadershipView leadership={data.leadership} />
@@ -803,7 +810,7 @@ export function PagesRouter(props) {
     return <FacilitiesView subTab={activeSubTab} facilities={data.facilities} user={user} onNotify={onNotify} onNavigate={onNavigate} />
   }
   if (activeSection === 'admissions') {
-    return <AdmissionsHubView subTab={activeSubTab} data={data} user={user} onNotify={onNotify} />
+    return <AdmissionsHubView subTab={activeSubTab} data={data} user={user} grievanceCategory={grievanceCategory} onNotify={onNotify} />
   }
   return <OverviewView data={data} onNavigate={onNavigate} onOpenApply={() => onOpenApply('')} onSelectEvent={onSelectEvent} />
 }

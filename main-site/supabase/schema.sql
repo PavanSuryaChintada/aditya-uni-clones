@@ -421,6 +421,21 @@ CREATE TABLE IF NOT EXISTS public.search_logs (
   created_at TIMESTAMPTZ DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS public.digital_service_requests (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_ref TEXT UNIQUE NOT NULL DEFAULT ('DS-' || upper(substring(replace(gen_random_uuid()::text, '-', ''), 1, 6))),
+  user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+  portal_type TEXT NOT NULL DEFAULT 'Digital Services',
+  service_type TEXT NOT NULL,
+  requester_name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  roll_or_emp_id TEXT,
+  priority TEXT DEFAULT 'Normal',
+  details TEXT NOT NULL,
+  status TEXT DEFAULT 'Submitted',
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
 -- =====================================================================
 -- 3. AUTO-PROFILE TRIGGER ON AUTH SIGNUP
 -- =====================================================================
@@ -486,7 +501,8 @@ BEGIN
   FOREACH t IN ARRAY ARRAY[
     'admission_applications', 'contact_inquiries', 'campus_visit_bookings',
     'callback_requests', 'grievances_feedback', 'program_inquiries',
-    'event_registrations', 'research_collaborations', 'scholarship_checks'
+    'event_registrations', 'research_collaborations', 'scholarship_checks',
+    'digital_service_requests'
   ] LOOP
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', t);
     EXECUTE format('DROP POLICY IF EXISTS "public_insert_%s" ON public.%I;', t, t);
