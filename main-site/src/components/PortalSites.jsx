@@ -371,6 +371,7 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
   const [rollNo, setRollNo] = useState('')
   const [phone, setPhone] = useState('')
   const [loading, setLoading] = useState(false)
+  const [authError, setAuthError] = useState('')
   const [imgSrc, setImgSrc] = useState(CC_ILLUSTRATION_URL)
 
   // Bottom bar modals: Terms and Conditions & Online payment without login
@@ -390,6 +391,7 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
 
   const handleLogin = async (e) => {
     e.preventDefault()
+    setAuthError('')
     setLoading(true)
     try {
       const resolvedEmail = await resolveIdentifierToEmail(identifier)
@@ -407,6 +409,7 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
         message: `Signed in as ${resolvedEmail}.`,
       })
     } catch (err) {
+      setAuthError(err.message || 'Login failed. Please check your credentials.')
       onNotify?.({ type: 'error', title: 'Login Failed', message: err.message })
     } finally {
       setLoading(false)
@@ -552,6 +555,12 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
                 </label>
               ))}
             </div>
+
+            {authError && (
+              <div className="cc-inline-error" role="alert">
+                {authError}
+              </div>
+            )}
 
             {mode === 'login' && (
               <form className="cc-exact-form" onSubmit={handleLogin}>

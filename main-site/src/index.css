@@ -286,33 +286,39 @@ img {
 
 .login-dropdown-wrap {
   position: relative;
+  z-index: 260;
+}
+
+.login-dropdown-bridge {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  padding-top: 10px;
+  z-index: 300;
 }
 
 .login-dropdown-menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 14px);
   width: 215px;
   background: #FFFFFF;
-  border: 1px solid #EEF0F4;
+  border: 1px solid #E4E8EE;
   border-radius: 0;
-  box-shadow: 0 12px 28px rgba(11, 35, 59, 0.08);
-  padding: 12px 20px;
+  box-shadow: 0 12px 28px rgba(11, 35, 59, 0.12);
+  padding: 10px 20px;
   display: flex;
   flex-direction: column;
-  z-index: 220;
 }
 
 .login-dropdown-menu button {
   border: none;
   background: transparent;
-  padding: 11px 0;
+  padding: 12px 0;
   text-align: left;
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 400;
   color: #202428;
   transition: color 0.15s ease;
+  width: 100%;
 }
 
 .login-dropdown-menu button:hover {
@@ -2813,7 +2819,7 @@ button:disabled {
 
 .cc-exact-page {
   position: relative;
-  min-height: 100vh;
+  min-height: 100dvh;
   background: linear-gradient(180deg, #F5F9FD 0%, #EEF5FC 65%, #E7F1FA 100%);
   display: flex;
   flex-direction: column;
@@ -2823,7 +2829,7 @@ button:disabled {
 
 .cc-exact-header {
   position: relative;
-  z-index: 5;
+  z-index: 10;
   padding: 18px 28px 0;
 }
 
@@ -2868,11 +2874,11 @@ button:disabled {
 
 .cc-exact-main {
   position: relative;
-  z-index: 4;
+  z-index: 10;
   max-width: 1320px;
   width: 100%;
   margin: 0 auto;
-  padding: 10px 44px 36px;
+  padding: 16px 44px 28px;
   display: grid;
   grid-template-columns: 270px 1fr 370px;
   gap: 28px;
@@ -2935,14 +2941,27 @@ button:disabled {
 }
 
 .cc-exact-login-card {
+  position: relative;
+  z-index: 12;
+  pointer-events: auto;
   width: 100%;
   max-width: 370px;
-  background: rgba(246, 250, 254, 0.86);
+  background: rgba(246, 250, 254, 0.94);
   backdrop-filter: blur(6px);
   border: 1.4px solid #2A5C8E;
   border-radius: 10px;
   padding: 26px 24px 24px;
   box-shadow: 0 10px 30px rgba(14, 59, 99, 0.08);
+}
+
+.cc-inline-error {
+  background: #FDECEC;
+  border: 1px solid #F3C2C2;
+  color: #9E2626;
+  border-radius: 4px;
+  padding: 8px 11px;
+  font-size: 0.78rem;
+  line-height: 1.4;
 }
 
 .cc-login-heading {
@@ -3178,12 +3197,13 @@ button:disabled {
 
 .cc-exact-footer {
   position: relative;
-  height: 180px;
+  height: 165px;
   width: 100%;
-  margin-top: -40px;
-  z-index: 2;
+  margin-top: 0;
+  z-index: 1;
   display: flex;
   align-items: flex-end;
+  pointer-events: none;
 }
 
 .cc-wave-svg {
@@ -3192,6 +3212,7 @@ button:disabled {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  z-index: 0;
 }
 
 .cc-exact-footer-links {
@@ -3200,11 +3221,12 @@ button:disabled {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 9% 46px;
+  padding: 0 9% 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  pointer-events: auto;
 }
 
 .cc-exact-footer-links button {

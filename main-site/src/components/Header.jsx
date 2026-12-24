@@ -14,6 +14,7 @@ export function Header({
 }) {
   const [loginOpen, setLoginOpen] = useState(false)
   const dropdownRef = useRef(null)
+  const closeTimerRef = useRef(null)
   const currentNav = NAV_ITEMS.find((n) => n.key === activeSection) || NAV_ITEMS[0]
 
   useEffect(() => {
@@ -23,10 +24,24 @@ export function Header({
       }
     }
     document.addEventListener('mousedown', handleOutside)
-    return () => document.removeEventListener('mousedown', handleOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleOutside)
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+    }
   }, [])
 
+  const openDropdown = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+    setLoginOpen(true)
+  }
+
+  const scheduleClose = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+    closeTimerRef.current = setTimeout(() => setLoginOpen(false), 220)
+  }
+
   const pickPortal = (portalName) => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
     setLoginOpen(false)
     onOpenAuth(portalName)
   }
@@ -75,17 +90,20 @@ export function Header({
               )
             })}
 
-            {/* Exact gold-bordered Login button & 2-item dropdown matching screenshot */}
+            {/* Gold-bordered Login button & smooth hover-bridged 2-item dropdown */}
             <div
               className={`login-dropdown-wrap ${loginOpen ? 'is-open' : ''}`}
               ref={dropdownRef}
-              onMouseEnter={() => setLoginOpen(true)}
-              onMouseLeave={() => setLoginOpen(false)}
+              onMouseEnter={openDropdown}
+              onMouseLeave={scheduleClose}
             >
               <button
                 type="button"
                 className={`nav-login-btn ${loginOpen ? 'is-open' : ''}`}
-                onClick={() => setLoginOpen((o) => !o)}
+                onClick={() => {
+                  if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+                  setLoginOpen((o) => !o)
+                }}
                 aria-expanded={loginOpen}
                 aria-haspopup="menu"
                 title={user ? `Signed in as ${user.email}` : 'Login Portals'}
@@ -94,22 +112,28 @@ export function Header({
               </button>
 
               {loginOpen && (
-                <div className="login-dropdown-menu" role="menu">
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => pickPortal('Campus Connect')}
-                  >
-                    Campus Connect
-                  </button>
-                  <span className="login-menu-divider" aria-hidden="true" />
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => pickPortal('Digital Services')}
-                  >
-                    Digital Services
-                  </button>
+                <div
+                  className="login-dropdown-bridge"
+                  onMouseEnter={openDropdown}
+                  onMouseLeave={scheduleClose}
+                >
+                  <div className="login-dropdown-menu" role="menu">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => pickPortal('Campus Connect')}
+                    >
+                      Campus Connect
+                    </button>
+                    <span className="login-menu-divider" aria-hidden="true" />
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => pickPortal('Digital Services')}
+                    >
+                      Digital Services
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
