@@ -15,11 +15,11 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 | aura-site ✅ | https://aura.adityauniversty.in |
 | codeforge-site ✅ | https://codeforge.adityauniversty.in |
 | ignitecoder-site ✅ | https://ignitecoder.adityauniversty.in |
-| driveready-site | https://driveready.adityauniversty.in |
-| skillup-site | https://skillup.adityauniversty.in |
-| upskill-site | https://upskill.adityauniversty.in |
-| internship-site | https://internship.adityauniversty.in |
-| sabl-site | https://sabl.adityauniversty.in |
+| driveready-site ❌ | https://driveready.adityauniversty.in |
+| skillup-site ❌ | https://skillup.adityauniversty.in |
+| upskill-site ❌ | https://upskill.adityauniversty.in |
+| internship-site ❌ | https://internship.adityauniversty.in |
+| sabl-site ✅ | https://sabl.adityauniversty.in |
 | 360feedback-site | https://360feedback.adityauniversty.in |
 | curriculumportal-site | https://curriculumportal.adityauniversty.in |
 | mycampus-site ❌ | https://mycampus.adityauniversty.in |
@@ -42,13 +42,13 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 - **aura-site** ✅: AI assistant login
 - **codeforge-site** ✅: Hackathon platform
 - **ignitecoder-site** ✅: 3-step coding registration
-- **driveready-site**: Placement readiness dashboard
-- **skillup-site**: Skill training portal
-- **upskill-site**: Upskilling LMS platform
-- **internship-site**: Internship management
+- **driveready-site** ❌: Placement readiness dashboard
+- **skillup-site** ❌: Skill training portal
+- **upskill-site** ❌: Upskilling LMS platform
+- **internship-site** ❌: Internship management
 
 ### Campus Governance, Operations & Services
-- **sabl-site**: College event management
+- **sabl-site** ✅: College event management
 - **360feedback-site**: 360-degree leadership feedback
 - **curriculumportal-site**: Academic curriculum portal
 - **mycampus-site** ❌: Unified campus dashboard
