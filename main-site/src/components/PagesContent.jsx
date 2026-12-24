@@ -57,12 +57,20 @@ function TriColorCard({ children, className = '' }) {
 function OverviewView({ data, onNavigate, onOpenApply, onSelectEvent }) {
   const page = data.pages?.find((p) => p.slug === 'about-overview') || FALLBACK_OVERVIEW
   const images = data.images?.length ? data.images : FALLBACK_IMAGES
-  const leftImg = images.find((i) => i.slot_key === 'overview_left') || FALLBACK_IMAGES[0]
-  const rightImg = images.find((i) => i.slot_key === 'overview_right') || FALLBACK_IMAGES[1]
+  const getImg = (slot) =>
+    images.find((i) => i.slot_key === slot) ||
+    FALLBACK_IMAGES.find((i) => i.slot_key === slot) ||
+    FALLBACK_IMAGES[0]
+
+  const leftImg = getImg('overview_left')
+  const rightImg = getImg('overview_right')
+  const walkImg = getImg('campus_walk')
+  const businessImg = getImg('business_collab')
+  const pharmacyImg = getImg('pharmacy_lab')
 
   return (
     <div className="overview-page">
-      {/* Above-the-fold EXACT replica matching uploaded screenshot */}
+      {/* Above-the-fold EXACT replica matching uploaded screenshot 1 */}
       <section className="page-shell overview-hero-shell">
         <PageHeading title={page.title || 'Overview'} />
 
@@ -78,6 +86,120 @@ function OverviewView({ data, onNavigate, onOpenApply, onSelectEvent }) {
           <figure className="overview-photo-frame">
             <img src={rightImg.image_url} alt={rightImg.title} loading="eager" />
           </figure>
+        </div>
+      </section>
+
+      {/* Infrastructure & Programs Intro (exact replica of screenshot 2) */}
+      <section className="page-shell overview-infra-shell">
+        <div className="split-feature">
+          <figure className="split-photo-frame">
+            <img src={walkImg.image_url} alt={walkImg.title} loading="lazy" />
+          </figure>
+          <div className="split-copy">
+            <p className="split-lead">
+              The infrastructure includes modern academic blocks, smart classrooms, advanced
+              laboratories, a central library with extensive digital and print resources, and
+              high-speed Wi-Fi connectivity across the campus.
+            </p>
+            <p className="split-body">
+              Separate hostels for boys and girls, sports facilities, health care services, food
+              courts, and recreational spaces ensure a comfortable and vibrant campus life.
+            </p>
+          </div>
+        </div>
+
+        <p className="overview-centered-copy">
+          Aditya University offers a wide range of Undergraduate, Postgraduate, and Doctoral
+          programs across multiple disciplines. The academic structure is organized into various
+          schools such as the School of Engineering, School of Business and Management, School of
+          Sciences, and School of Pharmacy. These schools are designed to deliver industry-relevant
+          education supported by practical exposure, research orientation, and skill-based learning.
+        </p>
+      </section>
+
+      {/* School of Engineering & Postgraduate Split Band (white background, vertical divider) */}
+      <section className="overview-white-band">
+        <div className="page-shell">
+          <div className="programs-split-band">
+            <div className="programs-split-col">
+              <h2>The School of Engineering is one of the flagship divisions of the university, offering</h2>
+              <ul className="gold-bullet-list">
+                <li>Artificial Intelligence and Machine Learning</li>
+                <li>Data Science</li>
+                <li>Electronics and Communication Engineering</li>
+                <li>Computer Science and Engineering</li>
+                <li>Mechanical Engineering</li>
+                <li>Civil Engineering</li>
+                <li>Electrical and Electronics Engineering</li>
+              </ul>
+            </div>
+            <div className="programs-split-divider" aria-hidden="true" />
+            <div className="programs-split-col">
+              <h2>Postgraduate programs include M.Tech specializations such as</h2>
+              <ul className="gold-bullet-list">
+                <li>Structural Engineering</li>
+                <li>Power Electronics and Drives</li>
+                <li>VLSI Design</li>
+                <li>Embedded Systems</li>
+                <li>Computer Science &amp; Engineering</li>
+                <li>Thermal Engineering</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* School of Business Feature (exact replica of screenshot 3 top) */}
+          <div className="split-feature business-feature">
+            <figure className="split-photo-frame">
+              <img src={businessImg.image_url} alt={businessImg.title} loading="lazy" />
+            </figure>
+            <div className="split-copy">
+              <p className="split-lead">
+                The School of Business provides programs such as BBA and MBA with specializations in
+                areas like Business Analytics, Global Finance, FinTech, Health Care Management.
+              </p>
+              <p className="split-body">
+                These programs focus on leadership development, entrepreneurial skills, case-based
+                learning, and real-world business applications through industry interaction and
+                internships.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* School of Pharmacy & Research Split (exact replica of screenshot 3 bottom) */}
+      <section className="overview-pharmacy-band">
+        <div className="page-shell">
+          <div className="split-feature pharmacy-feature">
+            <div className="pharmacy-copy-wrap">
+              <div className="tricolor-bar pharmacy-bar" aria-hidden="true">
+                <span className="tc-navy" />
+                <span className="tc-orange" />
+                <span className="tc-gold" />
+              </div>
+              <div className="pharmacy-copy-text">
+                <p>
+                  The School of Pharmacy offers B.Pharmacy, Pharm.D, and M.Pharmacy programs,
+                  preparing students for careers in pharmaceuticals, clinical research, healthcare,
+                  and regulatory sectors.
+                </p>
+                <p>
+                  Aditya University places strong emphasis on research and innovation. Faculty
+                  members and students actively engage in research projects, publications in
+                  reputed journals, patents, and consultancy services.
+                </p>
+                <p>
+                  The university has established innovation and incubation centers to promote
+                  entrepreneurship, start-ups, and product development. Collaborations with national
+                  and international institutions further enhance research exposure and global
+                  learning opportunities.
+                </p>
+              </div>
+            </div>
+            <figure className="split-photo-frame">
+              <img src={pharmacyImg.image_url} alt={pharmacyImg.title} loading="lazy" />
+            </figure>
+          </div>
         </div>
       </section>
 

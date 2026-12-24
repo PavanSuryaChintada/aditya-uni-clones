@@ -86,27 +86,51 @@ export const FALLBACK_OVERVIEW = {
   ],
 }
 
+const STORAGE_CAMPUS_BASE =
+  'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus'
+
 export const FALLBACK_IMAGES = [
   {
     slot_key: 'overview_left',
     title: 'Aditya University Academic Block',
     caption: 'Modern architectural campus infrastructure at Surampalem, Kakinada District.',
-    image_url: '/images/campus-building.jpg',
+    image_url: `${STORAGE_CAMPUS_BASE}/campus-building.jpg`,
     section: 'overview',
   },
   {
     slot_key: 'overview_right',
     title: 'Collaborative Research Laboratory',
     caption: 'Students engaged in hands-on multidisciplinary laboratory research.',
-    image_url: '/images/research-lab.jpg',
+    image_url: `${STORAGE_CAMPUS_BASE}/research-lab.jpg`,
     section: 'overview',
   },
   {
     slot_key: 'campus_green',
     title: 'Eco-Friendly Campus Walkways',
     caption: 'Lush green residential campus fostering peaceful and focused learning.',
-    image_url: '/images/campus-green.jpg',
+    image_url: `${STORAGE_CAMPUS_BASE}/campus-green.jpg`,
     section: 'facilities',
+  },
+  {
+    slot_key: 'campus_walk',
+    title: 'Vibrant Campus Life & Infrastructure',
+    caption: 'Students walking along manicured gardens and academic blocks at Surampalem.',
+    image_url: `${STORAGE_CAMPUS_BASE}/campus-walk.jpg`,
+    section: 'overview',
+  },
+  {
+    slot_key: 'business_collab',
+    title: 'School of Business Collaboration',
+    caption: 'BBA and MBA students collaborating on live case studies and analytics.',
+    image_url: `${STORAGE_CAMPUS_BASE}/business-collab.jpg`,
+    section: 'overview',
+  },
+  {
+    slot_key: 'pharmacy_lab',
+    title: 'School of Pharmacy & Research Labs',
+    caption: 'Hands-on pharmaceutical formulation and analytical titration laboratories.',
+    image_url: `${STORAGE_CAMPUS_BASE}/pharmacy-lab.jpg`,
+    section: 'overview',
   },
 ]
 

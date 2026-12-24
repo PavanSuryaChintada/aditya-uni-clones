@@ -606,9 +606,12 @@ BEGIN
 
   IF NOT EXISTS (SELECT 1 FROM public.campus_images) THEN
     INSERT INTO public.campus_images (slot_key, title, caption, image_url, section, sort_order) VALUES
-      ('overview_left', 'Aditya University Academic Block', 'Modern architectural campus infrastructure at Surampalem, Kakinada District.', '/images/campus-building.jpg', 'overview', 1),
-      ('overview_right', 'Collaborative Research Laboratory', 'Students engaged in hands-on multidisciplinary laboratory research.', '/images/research-lab.jpg', 'overview', 2),
-      ('campus_green', 'Eco-Friendly Campus Walkways', 'Lush green residential campus fostering peaceful and focused learning.', '/images/campus-green.jpg', 'facilities', 3);
+      ('overview_left', 'Aditya University Academic Block', 'Modern architectural campus infrastructure at Surampalem, Kakinada District.', 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/campus-building.jpg', 'overview', 1),
+      ('overview_right', 'Collaborative Research Laboratory', 'Students engaged in hands-on multidisciplinary laboratory research.', 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/research-lab.jpg', 'overview', 2),
+      ('campus_green', 'Eco-Friendly Campus Walkways', 'Lush green residential campus fostering peaceful and focused learning.', 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/campus-green.jpg', 'facilities', 3),
+      ('campus_walk', 'Vibrant Campus Life & Infrastructure', 'Students walking along manicured gardens and academic blocks at Surampalem.', 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/campus-walk.jpg', 'overview', 4),
+      ('business_collab', 'School of Business Collaboration', 'BBA and MBA students collaborating on live case studies and analytics.', 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/business-collab.jpg', 'overview', 5),
+      ('pharmacy_lab', 'School of Pharmacy & Research Labs', 'Hands-on pharmaceutical formulation and analytical titration laboratories.', 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/pharmacy-lab.jpg', 'overview', 6);
   END IF;
 
   IF NOT EXISTS (SELECT 1 FROM public.leadership) THEN
@@ -690,12 +693,12 @@ BEGIN
 
   IF NOT EXISTS (SELECT 1 FROM public.campus_facilities) THEN
     INSERT INTO public.campus_facilities (name, category, capacity, timings, summary, features, image_url, sort_order) VALUES
-      ('Central Learning Library', 'Academic', '1,800 Readers', '8:00 AM - 10:00 PM', 'Digital and print knowledge resource center housing 120,000+ volumes, IEEE/Scopus e-journals, and quiet research pods.', ARRAY['RFID Automation', 'Digital Repository', 'Group Discussion Rooms'], '/images/campus-building.jpg', 1),
-      ('Innovation & Research Labs', 'Labs', '130+ Specialized Labs', '8:30 AM - 8:00 PM', 'Dedicated laboratories for AI/ML, VLSI, Robotics, Drug Formulation, Forensic Analysis, and Renewable Energy.', ARRAY['24x7 Cloud GPU Cluster', 'Industry Partner Kits', 'Patent Support Desk'], '/images/research-lab.jpg', 2),
-      ('Residential Hostels & Dining', 'Hostel', '6,500+ Students', '24x7 Security', 'Separate modern hostels for men and women featuring high-speed Wi-Fi, study lounges, nutritious dining halls, and medical support.', ARRAY['AC & Non-AC Rooms', 'Biometric Access', 'Multi-Cuisine Mess'], '/images/campus-green.jpg', 3),
-      ('Sports & Wellness Arena', 'Sports', '18 Acres', '5:30 AM - 8:30 PM', 'Olympic-standard tracks, indoor badminton and basketball courts, gymnasium, yoga pavilion, and athletic coaching.', ARRAY['Cricket & Football Grounds', 'Fitness Center', 'Physiotherapy Clinic'], '/images/campus-green.jpg', 4),
-      ('Eco-Friendly Green Campus', 'Academic', '180+ Acres', '24x7 Campus', 'Solar-powered academic blocks, rainwater harvesting systems, manicured gardens, and pedestrian-friendly boulevards.', ARRAY['Solar Microgrid', 'Zero-Waste Initiatives', 'EV Campus Shuttles'], '/images/campus-building.jpg', 5),
-      ('Transport Fleet & Connectivity', 'Transport', '110+ Buses', 'Daily Routes', 'GPS-tracked AC and non-AC bus network connecting Kakinada, Rajahmundry, Samalkot, Peddapuram, and surrounding towns.', ARRAY['Live Bus Tracking', 'Dedicated Railway Shuttle', 'Safe Commute'], '/images/campus-green.jpg', 6);
+      ('Central Learning Library', 'Academic', '1,800 Readers', '8:00 AM - 10:00 PM', 'Digital and print knowledge resource center housing 120,000+ volumes, IEEE/Scopus e-journals, and quiet research pods.', ARRAY['RFID Automation', 'Digital Repository', 'Group Discussion Rooms'], 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/campus-building.jpg', 1),
+      ('Innovation & Research Labs', 'Labs', '130+ Specialized Labs', '8:30 AM - 8:00 PM', 'Dedicated laboratories for AI/ML, VLSI, Robotics, Drug Formulation, Forensic Analysis, and Renewable Energy.', ARRAY['24x7 Cloud GPU Cluster', 'Industry Partner Kits', 'Patent Support Desk'], 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/pharmacy-lab.jpg', 2),
+      ('Residential Hostels & Dining', 'Hostel', '6,500+ Students', '24x7 Security', 'Separate modern hostels for men and women featuring high-speed Wi-Fi, study lounges, nutritious dining halls, and medical support.', ARRAY['AC & Non-AC Rooms', 'Biometric Access', 'Multi-Cuisine Mess'], 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/campus-walk.jpg', 3),
+      ('Sports & Wellness Arena', 'Sports', '18 Acres', '5:30 AM - 8:30 PM', 'Olympic-standard tracks, indoor badminton and basketball courts, gymnasium, yoga pavilion, and athletic coaching.', ARRAY['Cricket & Football Grounds', 'Fitness Center', 'Physiotherapy Clinic'], 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/campus-green.jpg', 4),
+      ('Eco-Friendly Green Campus', 'Academic', '180+ Acres', '24x7 Campus', 'Solar-powered academic blocks, rainwater harvesting systems, manicured gardens, and pedestrian-friendly boulevards.', ARRAY['Solar Microgrid', 'Zero-Waste Initiatives', 'EV Campus Shuttles'], 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/campus-building.jpg', 5),
+      ('Transport Fleet & Connectivity', 'Transport', '110+ Buses', 'Daily Routes', 'GPS-tracked AC and non-AC bus network connecting Kakinada, Rajahmundry, Samalkot, Peddapuram, and surrounding towns.', ARRAY['Live Bus Tracking', 'Dedicated Railway Shuttle', 'Safe Commute'], 'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/campus-green.jpg', 6);
   END IF;
 
   IF NOT EXISTS (SELECT 1 FROM public.placements) THEN
