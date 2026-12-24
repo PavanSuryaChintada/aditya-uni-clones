@@ -1,0 +1,170 @@
+/* Project-Matched Event Page & Coordinators Table Styling */
+.venueList {
+  max-width: 700px;
+  margin: 30px auto;
+}
+
+.venueItem {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.venueTitle {
+  padding: 16px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.venueTitle::-webkit-details-marker {
+  display: none;
+}
+
+.venueBody {
+  padding: 16px 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.venueEntry {
+  margin-bottom: 14px;
+}
+
+.venueHeading {
+  font-weight: 600;
+  color: #1e1b4b;
+}
+
+.venueMatter {
+  font-size: 14.5px;
+  color: #444;
+  margin-right: 5px;
+}
+
+.venueSub {
+  font-size: 13.5px;
+  color: #666;
+}
+
+.venue::after {
+  content: "▾";
+  float: right;
+  font-size: 28px;
+  transition: transform 0.2s ease;
+  color: #ea062b;
+}
+
+details[open] .venueTitle::after {
+  transform: rotate(180deg);
+}
+
+/* Coordinators Table & Cards - Project Theme */
+.coordinators-container {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  padding: 28px;
+  border: 1px solid #f1f5f9;
+  margin-bottom: 40px;
+}
+
+.camp-date-badge {
+  background: linear-gradient(135deg, #ea062b 0%, #b3001e 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 8px 18px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(234, 6, 43, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-theme-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+.project-theme-table th {
+  background-color: #1e1b4b;
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  padding: 14px 12px;
+  border: none;
+  vertical-align: middle;
+}
+
+.project-theme-table th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.project-theme-table th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.project-theme-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  color: #334155;
+}
+
+.project-theme-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.project-theme-table tbody tr:hover {
+  background-color: #fff5f6;
+}
+
+.project-theme-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 10px;
+}
+
+.project-theme-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 10px;
+}
+
+.phone-badge {
+  color: #ea062b;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.phone-badge:hover {
+  color: #990014;
+  text-decoration: underline;
+}
+
+.room-badge {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.monitor-cell {
+  background-color: #fafafa;
+  font-weight: 700;
+  text-align: center;
+  color: #0f172a;
+  border-left: 2px solid #ea062b !important;
+}
+
+.monitor-cell-top {
+  border-bottom: 2.5px solid #ea062b !important;
+}
