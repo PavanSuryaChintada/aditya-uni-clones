@@ -1,0 +1,351 @@
+/* =====================================================================
+   VEDA 2K26 · AI Agent Challenge (aic-site) — Exact Cosmic Grid Replica
+   ===================================================================== */
+
+:root {
+  --veda-bg: #0D0717;
+  --veda-alt: #130B21;
+  --veda-card: #181028;
+  --veda-border: rgba(255, 255, 255, 0.1);
+  --veda-coral: #E0916F;
+  --veda-coral-hover: #CC7D5B;
+  --veda-text: #FFFFFF;
+  --veda-muted: #AFA4C2;
+  --font-serif: 'Playfair Display', Georgia, Cambria, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--veda-bg);
+  color: var(--veda-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+button, input, select, textarea { font-family: inherit; }
+a { color: inherit; }
+.spin { animation: vedaSpin 0.9s linear infinite; }
+@keyframes vedaSpin { to { transform: rotate(360deg); } }
+
+.veda-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* =====================================================================
+   1. EXACT HERO REPLICA — DARK OBSIDIAN-VIOLET GRID
+   ===================================================================== */
+.veda-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 44px 28px;
+  overflow: hidden;
+  background-color: var(--veda-bg);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 92px 92px;
+}
+
+.veda-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 48%,
+    rgba(67, 36, 112, 0.58) 0%,
+    rgba(30, 16, 52, 0.35) 55%,
+    rgba(13, 7, 23, 0.08) 100%
+  );
+  pointer-events: none;
+}
+
+.veda-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(235, 228, 245, 0.85);
+}
+.veda-mini-nav { display: flex; gap: 20px; }
+.veda-mini-nav a {
+  text-decoration: none;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(210, 198, 228, 0.72);
+  transition: color 0.15s;
+}
+.veda-mini-nav a:hover { color: var(--veda-coral); }
+
+.veda-hero-center {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 0 30px;
+}
+
+/* Orbiting VEDA 2K26 Emblem */
+.veda-orbit-wrap {
+  position: relative;
+  width: 140px;
+  height: 122px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.veda-orbit-svg {
+  position: absolute;
+  inset: 0;
+  animation: vedaFloat 8s ease-in-out infinite;
+}
+@keyframes vedaFloat {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(4deg); }
+}
+.veda-orbit-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: #FFFFFF;
+}
+
+.veda-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--veda-coral);
+  margin-bottom: 18px;
+}
+.veda-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--veda-coral);
+  box-shadow: 0 0 10px rgba(224, 145, 111, 0.8);
+}
+
+.veda-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 6.2vw, 5.15rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin-bottom: 22px;
+}
+
+.veda-subtitle {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--veda-muted);
+  margin-bottom: 26px;
+}
+
+.veda-enter-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(235, 228, 245, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 9px 18px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.veda-enter-cue:hover { border-color: var(--veda-coral); color: var(--veda-coral); }
+
+/* Bottom Thin White Progress Line */
+.veda-progress-bar-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+.veda-progress-track {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  position: relative;
+}
+.veda-progress-fill {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.88);
+  transition: width 0.08s linear;
+}
+.veda-progress-num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: left;
+  min-width: 48px;
+}
+
+/* =====================================================================
+   2. BELOW-THE-FOLD WORKSPACE
+   ===================================================================== */
+.veda-section { padding: 68px 0; background: var(--veda-bg); border-top: 1px solid var(--veda-border); }
+.veda-section.alt { background: var(--veda-alt); }
+.veda-sec-head { text-align: center; max-width: 720px; margin: 0 auto 34px; }
+.veda-tag { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.2em; color: var(--veda-coral); margin-bottom: 10px; }
+.veda-sec-head h2 { font-family: var(--font-serif); font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 500; margin-bottom: 10px; }
+.veda-sec-head p { font-size: 14px; color: var(--veda-muted); }
+.veda-sec-head code { color: var(--veda-coral); }
+
+.veda-filter-row { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 18px; }
+.veda-search {
+  display: flex; align-items: center; gap: 8px; width: 100%; max-width: 380px;
+  background: var(--veda-card); border: 1px solid var(--veda-border); padding: 0 14px; height: 40px; color: var(--veda-muted);
+}
+.veda-search input { flex: 1; background: transparent; border: none; outline: none; color: #FFFFFF; font-size: 13.5px; }
+.veda-filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.veda-filter-tabs button {
+  padding: 6px 14px; border: 1px solid var(--veda-border); background: transparent;
+  color: var(--veda-muted); font-family: var(--font-mono); font-size: 11px; cursor: pointer;
+}
+.veda-filter-tabs button.is-on { background: var(--veda-coral); border-color: var(--veda-coral); color: #0D0717; font-weight: 700; }
+
+.veda-tracks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; }
+.veda-card {
+  background: var(--veda-card); border: 1px solid var(--veda-border); padding: 22px;
+  display: flex; flex-direction: column; gap: 10px; transition: border-color 0.2s;
+}
+.veda-card:hover { border-color: var(--veda-coral); }
+.vc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10.5px; }
+.vc-code { color: var(--veda-coral); }
+.vc-prize { display: inline-flex; align-items: center; gap: 4px; color: #FDE68A; }
+.veda-card h3 { font-family: var(--font-serif); font-size: 20px; font-weight: 500; }
+.veda-card p { font-size: 13px; color: var(--veda-muted); flex: 1; }
+.vc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.vc-tags span { font-family: var(--font-mono); font-size: 10px; border: 1px solid var(--veda-border); padding: 2px 7px; color: var(--veda-muted); }
+.vc-btn {
+  margin-top: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--veda-coral); text-decoration: none; font-weight: 700;
+}
+
+/* Forms */
+.veda-form-card { background: var(--veda-card); border: 1px solid var(--veda-border); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.veda-form-card h3 { font-family: var(--font-serif); font-size: 22px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.veda-form-stack { display: flex; flex-direction: column; gap: 13px; }
+.veda-muted { font-size: 13px; color: var(--veda-muted); }
+.veda-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.veda-grid-2-gap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.veda-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+.veda-field { display: flex; flex-direction: column; gap: 5px; }
+.veda-field label, .veda-range-head label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--veda-muted); }
+.veda-field input[type='text'], .veda-field input[type='email'], .veda-field input[type='tel'],
+.veda-field input[type='url'], .veda-field input[type='number'], .veda-field input[type='date'],
+.veda-field input[type='time'], .veda-field select, .veda-field textarea {
+  width: 100%; padding: 9px 11px; background: #0E0818; border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF; font-size: 13.5px; outline: none;
+}
+.veda-field input:focus, .veda-field select:focus, .veda-field textarea:focus { border-color: var(--veda-coral); }
+.veda-range-head { display: flex; justify-content: space-between; font-size: 11.5px; }
+.veda-range-head strong { color: var(--veda-coral); }
+input[type='range'] { width: 100%; accent-color: var(--veda-coral); }
+
+.veda-color-row { display: flex; align-items: center; gap: 8px; }
+.veda-color-row input[type='color'] { width: 40px; height: 34px; border: 1px solid var(--veda-border); background: #0E0818; padding: 2px; cursor: pointer; }
+.veda-color-row span { padding: 5px 10px; color: #0D0717; font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+
+.veda-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.veda-chip { padding: 6px 11px; border: 1px solid var(--veda-border); background: #0E0818; color: var(--veda-muted); font-family: var(--font-mono); font-size: 11px; cursor: pointer; }
+.veda-chip input { display: none; }
+.veda-chip.is-on { background: var(--veda-coral); border-color: var(--veda-coral); color: #0D0717; font-weight: 700; }
+
+.veda-drop { border: 1px dashed rgba(255, 255, 255, 0.25); background: #0E0818; padding: 15px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; text-align: center; }
+.veda-drop input { display: none; }
+.veda-drop strong { font-size: 12.5px; }
+.veda-drop span { font-size: 11px; color: var(--veda-muted); }
+.veda-file-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px dashed rgba(255, 255, 255, 0.25); font-size: 12px; cursor: pointer; }
+.veda-file-chip input { display: none; }
+
+.veda-toggles { display: flex; flex-wrap: wrap; gap: 16px; }
+.veda-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--veda-muted); cursor: pointer; position: relative; }
+.veda-toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.veda-track { width: 34px; height: 18px; background: rgba(255, 255, 255, 0.16); position: relative; flex-shrink: 0; }
+.veda-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; background: #FFFFFF; transition: transform 0.2s; }
+.veda-toggle input:checked + .veda-track { background: var(--veda-coral); }
+.veda-toggle input:checked + .veda-track::after { transform: translateX(16px); }
+
+.veda-stars { display: flex; align-items: center; gap: 4px; }
+.veda-stars button { background: none; border: none; cursor: pointer; }
+.veda-stars span { font-family: var(--font-mono); font-size: 12px; margin-left: 6px; color: var(--veda-coral); }
+
+.veda-submit-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
+.veda-secure { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 11px; color: #86EFAC; }
+
+.btn-veda-coral {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: var(--veda-coral); color: #0D0717; border: none; padding: 10px 20px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; cursor: pointer;
+}
+.btn-veda-coral:hover { background: var(--veda-coral-hover); }
+.btn-veda-coral.full { width: 100%; }
+
+/* Leaderboard */
+.veda-lb-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.veda-lb-row { display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: #0E0818; border: 1px solid var(--veda-border); }
+.lb-idx { font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--veda-coral); }
+.lb-info { flex: 1; }
+.lb-info strong, .lb-pts strong { display: block; font-size: 14px; }
+.lb-info small, .lb-pts small { font-family: var(--font-mono); font-size: 11px; color: var(--veda-muted); }
+.lb-pts { text-align: right; }
+
+/* Success Card */
+.veda-success { background: var(--veda-card); border: 1px solid var(--veda-coral); padding: 42px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ico-coral { color: var(--veda-coral); }
+.veda-badge-preview { border: 2px solid var(--veda-coral); background: #0E0818; padding: 16px 28px; display: flex; flex-direction: column; gap: 4px; }
+.veda-badge-preview span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; }
+.veda-badge-preview strong { font-family: var(--font-serif); font-size: 22px; }
+.veda-badge-preview small { color: var(--veda-muted); font-size: 12px; }
+
+/* Toasts */
+.veda-toasts { position: fixed; top: 20px; right: 20px; z-index: 300; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+.veda-toast { background: #1B122C; border: 1px solid var(--veda-border); border-left: 3px solid #22C55E; padding: 11px 14px; display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; }
+.veda-toast.is-error { border-left-color: #EF4444; }
+.veda-toast.is-info { border-left-color: var(--veda-coral); }
+.veda-toast div { flex: 1; display: flex; flex-direction: column; }
+.veda-toast span { color: var(--veda-muted); font-size: 11.5px; }
+.veda-toast button { background: none; border: none; color: var(--veda-muted); cursor: pointer; }
+
+@media (max-width: 900px) {
+  .veda-grid-2-gap, .veda-grid-3 { grid-template-columns: 1fr; }
+  .veda-mini-nav { display: none; }
+}
+@media (max-width: 640px) {
+  .veda-hero { padding: 22px 20px; }
+  .veda-grid-2 { grid-template-columns: 1fr; }
+}
