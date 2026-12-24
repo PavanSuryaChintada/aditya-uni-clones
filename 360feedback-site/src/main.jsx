@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
     <PhishingAwareness
       officialUrl="https://360feedback.adityauniversity.in"
       siteLabel="360 Feedback"
-      theme="blue-orange"
+      theme="navy-gold"
     />
   </StrictMode>,
 )

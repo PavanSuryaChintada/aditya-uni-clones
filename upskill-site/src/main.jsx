@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
     <PhishingAwareness
       officialUrl="https://upskill.adityauniversity.in"
       siteLabel="UpSkill LMS"
-      theme="blue-orange"
+      theme="navy-gold"
     />
   </StrictMode>,
 )

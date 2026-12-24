@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
     <PhishingAwareness
       officialUrl="https://maya.adityauniversity.in"
       siteLabel="Maya Platform"
-      theme="blue-orange"
+      theme="navy-gold"
     />
   </StrictMode>,
 )

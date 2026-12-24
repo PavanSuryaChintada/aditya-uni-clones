@@ -1,78 +1,58 @@
 import { useEffect, useState } from 'react'
 
 const STYLES = `
-/* Minimal, native-feeling phishing notice adapted to each site's palette */
+/* Sharp-edged Aditya University branded notice (Navy #0B233B + Blue #085499 + Saffron #E06324 + Gold #BE9337) */
 .au-pn-footer {
-  --pn-f-bg: #f8fafc;
-  --pn-f-fg: #334155;
-  --pn-f-muted: #64748b;
-  --pn-f-border: #e2e8f0;
-  --pn-f-accent: #0f2d59;
-  --pn-f-accent-fg: #ffffff;
+  --au-navy: #0b233b;
+  --au-blue: #085499;
+  --au-saffron: #e06324;
+  --au-gold: #d4a63f;
   width: 100%;
-  background: var(--pn-f-bg);
-  color: var(--pn-f-fg);
-  border-top: 1px solid var(--pn-f-border);
-  padding: 12px 20px;
+  background: var(--au-navy);
+  color: #f1f5f9;
+  border-top: 3px solid var(--au-saffron);
+  padding: 13px 22px;
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 12.5px;
   line-height: 1.5;
   position: relative;
   z-index: 40;
   box-sizing: border-box;
+  border-radius: 0;
 }
-.au-pn-footer *, .au-pn-overlay * { box-sizing: border-box; }
-
-.au-pn-footer[data-pn-theme='dark'] {
-  --pn-f-bg: #0f131a;
-  --pn-f-fg: #cbd5e1;
-  --pn-f-muted: #94a3b8;
-  --pn-f-border: #232a38;
-  --pn-f-accent: #e38559;
-  --pn-f-accent-fg: #ffffff;
-}
-.au-pn-footer[data-pn-theme='blueprint'] {
-  --pn-f-bg: #f4f2ee;
-  --pn-f-fg: #18181b;
-  --pn-f-muted: #52525b;
-  --pn-f-border: #d4d0c8;
-  --pn-f-accent: #ee7428;
-  --pn-f-accent-fg: #ffffff;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
-}
-.au-pn-footer[data-pn-theme='blue-orange'] {
-  --pn-f-bg: #f1f5f9;
-  --pn-f-fg: #1e293b;
-  --pn-f-muted: #64748b;
-  --pn-f-border: #cbd5e1;
-  --pn-f-accent: #0052a3;
-  --pn-f-accent-fg: #ffffff;
+.au-pn-footer *, .au-pn-overlay * {
+  box-sizing: border-box;
+  border-radius: 0 !important;
 }
 .au-pn-footer[data-pn-theme='crimson'] {
-  --pn-f-bg: #fef2f2;
-  --pn-f-fg: #450a0a;
-  --pn-f-muted: #7f1d1d;
-  --pn-f-border: #fecaca;
-  --pn-f-accent: #b91c1c;
-  --pn-f-accent-fg: #ffffff;
+  --au-saffron: #dc2626;
 }
-
 .au-pn-footer-inner {
-  max-width: 1220px;
+  max-width: 1240px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 .au-pn-footer-text {
   margin: 0;
-  flex: 1 1 420px;
-  color: var(--pn-f-fg);
+  flex: 1 1 460px;
+  color: rgba(241, 245, 249, 0.9);
 }
-.au-pn-footer-text strong { font-weight: 600; }
+.au-pn-footer-tag {
+  display: inline-block;
+  background: var(--au-gold);
+  color: #0b233b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  margin-right: 9px;
+  vertical-align: middle;
+}
 .au-pn-footer-right {
   display: flex;
   align-items: center;
@@ -80,213 +60,214 @@ const STYLES = `
   flex-wrap: wrap;
 }
 .au-pn-footer-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--pn-f-muted);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #e2e8f0;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
 }
-.au-pn-footer-btn:hover { color: var(--pn-f-fg); }
+.au-pn-footer-btn:hover {
+  border-color: var(--au-gold);
+  color: var(--au-gold);
+}
 .au-pn-footer-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  color: var(--pn-f-accent) !important;
+  gap: 6px;
+  background: var(--au-saffron);
+  color: #ffffff !important;
   text-decoration: none !important;
-  font-weight: 600;
+  padding: 7px 14px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
-.au-pn-footer-link:hover { text-decoration: underline !important; text-underline-offset: 2px; }
+.au-pn-footer-link:hover {
+  background: #c8531b;
+}
 
-/* Backdrop & Clean Dialog */
+/* Sharp-edged Modal Dialog */
 .au-pn-overlay {
+  --pn-navy: #0b233b;
+  --pn-blue: #085499;
+  --pn-saffron: #e06324;
+  --pn-gold: #c8962e;
   --pn-bg: #ffffff;
-  --pn-fg: #0f172a;
-  --pn-muted: #475569;
-  --pn-sub: #64748b;
-  --pn-border: #cbd5e1;
-  --pn-surface: #f8fafc;
-  --pn-primary: #0f2d59;
-  --pn-primary-hover: #0a2040;
-  --pn-primary-fg: #ffffff;
-  --pn-sec-bg: #ffffff;
-  --pn-sec-fg: #334155;
-  --pn-sec-border: #cbd5e1;
-  --pn-icon: #b45309;
-  --pn-radius: 10px;
-  --pn-backdrop: rgba(11, 25, 48, 0.56);
-  --pn-shadow: 0 20px 48px rgba(15, 23, 42, 0.18);
-  --pn-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
+  --pn-fg: #0b233b;
+  --pn-muted: #334155;
+  --pn-strip: #f4f7fb;
+  --pn-border: #0b233b;
+  --pn-line: #cbd5e1;
+  --pn-backdrop: rgba(11, 35, 59, 0.68);
   position: fixed;
   inset: 0;
   z-index: 99999;
   background: var(--pn-backdrop);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  font-family: var(--pn-font);
-  animation: auPnFade 0.18s ease-out;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  animation: auPnFade 0.16s ease-out;
 }
 .au-pn-overlay[data-pn-theme='dark'] {
-  --pn-bg: #171b24;
-  --pn-fg: #f1f5f9;
+  --pn-bg: #141923;
+  --pn-fg: #f8fafc;
   --pn-muted: #cbd5e1;
-  --pn-sub: #94a3b8;
-  --pn-border: #2a3242;
-  --pn-surface: #10141c;
-  --pn-primary: #e38559;
-  --pn-primary-hover: #d47447;
-  --pn-primary-fg: #ffffff;
-  --pn-sec-bg: transparent;
-  --pn-sec-fg: #cbd5e1;
-  --pn-sec-border: #334155;
-  --pn-icon: #e38559;
-  --pn-radius: 12px;
-  --pn-backdrop: rgba(7, 10, 16, 0.72);
-  --pn-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-}
-.au-pn-overlay[data-pn-theme='blueprint'] {
-  --pn-bg: #fcfbfa;
-  --pn-fg: #0d1117;
-  --pn-muted: #3f3f46;
-  --pn-sub: #52525b;
-  --pn-border: #111827;
-  --pn-surface: #f4f2ee;
-  --pn-primary: #ee7428;
-  --pn-primary-hover: #d6601a;
-  --pn-primary-fg: #ffffff;
-  --pn-sec-bg: #fcfbfa;
-  --pn-sec-fg: #111827;
-  --pn-sec-border: #111827;
-  --pn-icon: #ee7428;
-  --pn-radius: 4px;
-  --pn-backdrop: rgba(13, 17, 23, 0.48);
-  --pn-shadow: 6px 6px 0 rgba(13, 17, 23, 0.9);
-  --pn-font: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.au-pn-overlay[data-pn-theme='blue-orange'] {
-  --pn-primary: #0052a3;
-  --pn-primary-hover: #003e7d;
-  --pn-icon: #ec6b22;
-  --pn-border: #dbe4ee;
-  --pn-surface: #f6f9fc;
-  --pn-radius: 12px;
+  --pn-strip: #0e121a;
+  --pn-border: #e06324;
+  --pn-line: #2a3446;
+  --pn-backdrop: rgba(6, 9, 15, 0.78);
 }
 .au-pn-overlay[data-pn-theme='crimson'] {
-  --pn-primary: #b91c1c;
-  --pn-primary-hover: #991b1b;
-  --pn-icon: #b91c1c;
-  --pn-border: #fecaca;
-  --pn-surface: #fef2f2;
-  --pn-radius: 10px;
+  --pn-saffron: #dc2626;
 }
 
 @keyframes auPnFade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes auPnRise {
-  from { opacity: 0; transform: translateY(8px); }
+@keyframes auPnSnap {
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .au-pn-dialog {
   width: 100%;
-  max-width: 440px;
+  max-width: 490px;
   background: var(--pn-bg);
   color: var(--pn-fg);
-  border: 1px solid var(--pn-border);
-  border-radius: var(--pn-radius);
-  box-shadow: var(--pn-shadow);
-  padding: 22px 24px 20px;
+  border: 2px solid var(--pn-border);
+  box-shadow: 10px 10px 0 rgba(11, 35, 59, 0.32);
   text-align: left;
-  animation: auPnRise 0.2s ease-out;
+  animation: auPnSnap 0.18s ease-out;
 }
-.au-pn-overlay[data-pn-theme='blueprint'] .au-pn-dialog {
-  border-width: 1.5px;
+.au-pn-overlay[data-pn-theme='dark'] .au-pn-dialog {
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.55);
 }
 
-.au-pn-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.au-pn-title-row {
+/* Solid Navy Header Band with Saffron Underline */
+.au-pn-band {
+  background: var(--pn-navy);
+  color: #ffffff;
+  border-bottom: 3px solid var(--pn-saffron);
+  padding: 12px 18px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  justify-content: space-between;
+  gap: 12px;
 }
-.au-pn-icon {
-  color: var(--pn-icon);
+.au-pn-band-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.au-pn-band-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--pn-saffron);
+  display: inline-block;
   flex-shrink: 0;
-  display: inline-flex;
 }
-.au-pn-title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--pn-fg);
+.au-pn-band-uni {
+  color: #f3c458;
 }
 .au-pn-x {
-  background: none;
-  border: none;
-  color: var(--pn-sub);
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
   cursor: pointer;
-  padding: 2px;
-  line-height: 1;
-  border-radius: 4px;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
-.au-pn-x:hover { color: var(--pn-fg); }
+.au-pn-x:hover {
+  background: var(--pn-saffron);
+  border-color: var(--pn-saffron);
+}
 
+/* Main Body */
+.au-pn-body {
+  padding: 24px 24px 20px;
+}
+.au-pn-title {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--pn-fg);
+}
+.au-pn-title span {
+  color: var(--pn-saffron);
+}
 .au-pn-copy {
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   font-size: 13.5px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--pn-muted);
 }
-.au-pn-overlay[data-pn-theme='blueprint'] .au-pn-copy {
-  font-size: 12px;
-}
 
-.au-pn-url {
+/* Sharp Official URL Callout Box */
+.au-pn-url-box {
+  display: block;
+  text-decoration: none !important;
+  background: var(--pn-strip);
+  border: 1px solid var(--pn-line);
+  border-left: 4px solid var(--pn-blue);
+  padding: 12px 14px;
+  transition: border-color 0.15s ease;
+}
+.au-pn-url-box:hover {
+  border-color: var(--pn-saffron);
+  border-left-color: var(--pn-saffron);
+}
+.au-pn-url-lbl {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pn-saffron);
+  margin-bottom: 3px;
+}
+.au-pn-url-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: var(--pn-surface);
-  border: 1px solid var(--pn-border);
-  border-radius: calc(var(--pn-radius) * 0.65);
-  padding: 9px 12px;
-  margin-bottom: 18px;
-  text-decoration: none !important;
-  color: var(--pn-fg) !important;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pn-blue);
 }
-.au-pn-url span {
+.au-pn-overlay[data-pn-theme='dark'] .au-pn-url-row {
+  color: #60a5fa;
+}
+.au-pn-url-row span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.au-pn-url small {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--pn-sub);
-  flex-shrink: 0;
-}
-.au-pn-url:hover { border-color: var(--pn-primary); }
 
+/* Sharp Footer Action Strip */
 .au-pn-actions {
+  background: var(--pn-strip);
+  border-top: 1px solid var(--pn-line);
+  padding: 14px 24px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -297,56 +278,52 @@ const STYLES = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 38px;
-  padding: 0 16px;
-  border-radius: calc(var(--pn-radius) * 0.65);
+  gap: 7px;
+  height: 40px;
+  padding: 0 18px;
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none !important;
-  white-space: nowrap;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-.au-pn-overlay[data-pn-theme='blueprint'] .au-pn-btn-sec,
-.au-pn-overlay[data-pn-theme='blueprint'] .au-pn-btn-pri {
-  font-size: 11.5px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-decoration: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .au-pn-btn-sec {
-  background: var(--pn-sec-bg);
-  color: var(--pn-sec-fg);
-  border: 1px solid var(--pn-sec-border);
+  background: transparent;
+  color: var(--pn-fg);
+  border: 1.5px solid var(--pn-fg);
 }
-.au-pn-btn-sec:hover { border-color: var(--pn-fg); }
+.au-pn-btn-sec:hover {
+  background: var(--pn-fg);
+  color: var(--pn-bg);
+}
 .au-pn-btn-pri {
-  background: var(--pn-primary);
-  color: var(--pn-primary-fg) !important;
-  border: 1px solid var(--pn-primary);
+  background: var(--pn-navy);
+  color: #ffffff !important;
+  border: 1.5px solid var(--pn-navy);
 }
-.au-pn-btn-pri:hover { background: var(--pn-primary-hover); }
+.au-pn-overlay[data-pn-theme='dark'] .au-pn-btn-pri {
+  background: var(--pn-saffron);
+  border-color: var(--pn-saffron);
+}
+.au-pn-btn-pri:hover {
+  background: var(--pn-saffron);
+  border-color: var(--pn-saffron);
+}
 
 @media (max-width: 520px) {
-  .au-pn-dialog { padding: 18px 18px 16px; }
-  .au-pn-actions { flex-direction: column-reverse; align-items: stretch; }
+  .au-pn-body { padding: 20px 18px 16px; }
+  .au-pn-actions { padding: 12px 18px; flex-direction: column-reverse; align-items: stretch; }
+  .au-pn-title { font-size: 18px; }
 }
 `
 
-function InfoIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" />
-      <line x1="12" y1="8" x2="12" y2="12" />
-      <line x1="12" y1="16" x2="12.01" y2="16" />
-    </svg>
-  )
-}
-
 function CloseIcon() {
   return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true">
       <line x1="18" y1="6" x2="6" y2="18" />
       <line x1="6" y1="6" x2="18" y2="18" />
     </svg>
@@ -355,8 +332,8 @@ function CloseIcon() {
 
 function ExtIcon() {
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="square" aria-hidden="true">
+      <path d="M18 13v6H5V6h6" />
       <polyline points="15 3 21 3 21 9" />
       <line x1="10" y1="14" x2="21" y2="3" />
     </svg>
@@ -393,13 +370,13 @@ export function PhishingAwareness({
       <footer className="au-pn-footer" data-pn-theme={theme} role="contentinfo">
         <div className="au-pn-footer-inner">
           <p className="au-pn-footer-text">
-            <strong>Demo Notice:</strong> This website is made intentionally as a demonstration for
-            preventing phishing attacks and is not meant to harm anyone. Do not enter real
-            credentials.
+            <span className="au-pn-footer-tag">Demo Notice</span>
+            This website is made intentionally as part of a demonstration on preventing phishing
+            attacks and is not intended to harm anyone. Do not submit real credentials.
           </p>
           <div className="au-pn-footer-right">
             <button type="button" className="au-pn-footer-btn" onClick={() => setOpen(true)}>
-              About notice
+              View Notice
             </button>
             <a href={officialUrl} target="_blank" rel="noopener noreferrer" className="au-pn-footer-link">
               <span>{host}</span>
@@ -421,34 +398,42 @@ export function PhishingAwareness({
           }}
         >
           <div className="au-pn-dialog">
-            <div className="au-pn-head">
-              <div className="au-pn-title-row">
-                <span className="au-pn-icon"><InfoIcon /></span>
-                <h2 id="au-pn-heading" className="au-pn-title">
-                  Demo site — not {siteLabel}
-                </h2>
+            <div className="au-pn-band">
+              <div className="au-pn-band-left">
+                <span className="au-pn-band-dot" aria-hidden="true" />
+                <span className="au-pn-band-uni">ADITYA UNIVERSITY</span>
+                <span>/ SECURITY NOTICE</span>
               </div>
               <button type="button" className="au-pn-x" onClick={() => setOpen(false)} aria-label="Close notice">
                 <CloseIcon />
               </button>
             </div>
 
-            <p className="au-pn-copy">
-              This page was built as a phishing-awareness demonstration and is not intended to harm
-              anyone. Please don&apos;t enter real passwords or personal details here.
-            </p>
+            <div className="au-pn-body">
+              <h2 id="au-pn-heading" className="au-pn-title">
+                Phishing Demo — <span>Not {siteLabel}</span>
+              </h2>
+              <p className="au-pn-copy">
+                This website is made intentionally to demonstrate how to recognize and prevent
+                phishing attacks — it is not meant to harm anyone. Do not enter real passwords or
+                sensitive information here.
+              </p>
 
-            <a href={officialUrl} rel="noopener noreferrer" className="au-pn-url">
-              <span>{officialUrl}</span>
-              <small>Official</small>
-            </a>
+              <a href={officialUrl} rel="noopener noreferrer" className="au-pn-url-box">
+                <span className="au-pn-url-lbl">Official Website Address</span>
+                <div className="au-pn-url-row">
+                  <span>{officialUrl}</span>
+                  <ExtIcon />
+                </div>
+              </a>
+            </div>
 
             <div className="au-pn-actions">
               <button type="button" className="au-pn-btn-sec" onClick={() => setOpen(false)}>
-                Continue to demo
+                Continue to Demo
               </button>
               <a href={officialUrl} rel="noopener noreferrer" className="au-pn-btn-pri">
-                <span>Open official site</span>
+                <span>Open Official Site</span>
                 <ExtIcon />
               </a>
             </div>

@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
     <PhishingAwareness
       officialUrl="https://codeforge.adityauniversity.in"
       siteLabel="HackWithAditya"
-      theme="blueprint"
+      theme="navy-gold"
     />
   </StrictMode>,
 )

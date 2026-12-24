@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
     <PhishingAwareness
       officialUrl="https://driveready.adityauniversity.in"
       siteLabel="DriveReady"
-      theme="blue-orange"
+      theme="navy-gold"
     />
   </StrictMode>,
 )

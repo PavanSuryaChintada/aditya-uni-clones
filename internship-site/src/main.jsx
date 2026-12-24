@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
     <PhishingAwareness
       officialUrl="https://internship.adityauniversity.in"
       siteLabel="Internship Portal"
-      theme="blue-orange"
+      theme="navy-gold"
     />
   </StrictMode>,
 )

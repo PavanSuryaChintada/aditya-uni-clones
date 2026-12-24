@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
     <PhishingAwareness
       officialUrl="https://skillup.adityauniversity.in"
       siteLabel="SkillUp Portal"
-      theme="blue-orange"
+      theme="navy-gold"
     />
   </StrictMode>,
 )

@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
     <PhishingAwareness
       officialUrl="https://ignitecoder.adityauniversity.in"
       siteLabel="IgniteCoder"
-      theme="blue-orange"
+      theme="navy-gold"
     />
   </StrictMode>,
 )
