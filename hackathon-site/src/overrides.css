@@ -1,0 +1,101 @@
+/* Small overrides & font bindings on top of exact compiled live.css */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #fafaf7;
+  color: #0b0b0f;
+  font-family: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-anton {
+  font-family: 'Anton', 'Chakra Petch', sans-serif;
+}
+
+/* Smooth horizontal accordion transitions on Themes section */
+.theme-pillar {
+  transition: flex-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Vertical text for collapsed theme pillars */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@media (min-width: 1280px) {
+  .writing-vertical-xl {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
+
+/* Smooth accordion body */
+.faq-answer-panel {
+  transition: max-height 0.3s ease, opacity 0.25s ease;
+}
+
+/* Ensure subtle scrollbar in horizontal schedule timeline */
+.hwa-scroll-x::-webkit-scrollbar {
+  height: 6px;
+}
+.hwa-scroll-x::-webkit-scrollbar-thumb {
+  background: rgba(11, 11, 15, 0.2);
+  border-radius: 999px;
+}
+.hwa-scroll-x::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hwa-spin-slow {
+  animation: slowSpin 28s linear infinite;
+}
+
+/* Hero hollow year stroke */
+.hwa-year-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #0b0b0f;
+}
+
+/* Ensure dark backdrop stays crisp */
+.bg-ink-950 {
+  background-color: #0b0b0f;
+}
+
+.bg-paper {
+  background-color: #fafaf7;
+}
+
+.text-gold-bright {
+  color: #f47025;
+}
+
+.bg-gold-bright {
+  background-color: #f47025;
+}
+
+.border-line {
+  border-color: rgba(11, 11, 15, 0.1);
+}
+
+.text-red {
+  color: #c8102e;
+}
+
+/* Keep sticky header crisp */
+.hwa-header-blur {
+  background-color: rgba(250, 250, 247, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
