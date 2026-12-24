@@ -9,7 +9,8 @@ createRoot(document.getElementById('root')).render(
     <App />
     <PhishingAwareness
       officialUrl="https://360feedback.adityauniversity.in"
-      siteLabel="360 Feedback Portal"
+      siteLabel="360 Feedback"
+      theme="blue-orange"
     />
   </StrictMode>,
 )

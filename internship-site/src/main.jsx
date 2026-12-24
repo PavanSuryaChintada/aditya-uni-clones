@@ -9,7 +9,8 @@ createRoot(document.getElementById('root')).render(
     <App />
     <PhishingAwareness
       officialUrl="https://internship.adityauniversity.in"
-      siteLabel="Internship Management Portal"
+      siteLabel="Internship Portal"
+      theme="blue-orange"
     />
   </StrictMode>,
 )

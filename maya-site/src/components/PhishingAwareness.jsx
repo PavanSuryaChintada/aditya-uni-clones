@@ -1,285 +1,361 @@
 import { useEffect, useState } from 'react'
 
 const STYLES = `
-.au-phish-footer {
+/* Minimal, native-feeling phishing notice adapted to each site's palette */
+.au-pn-footer {
+  --pn-f-bg: #f8fafc;
+  --pn-f-fg: #334155;
+  --pn-f-muted: #64748b;
+  --pn-f-border: #e2e8f0;
+  --pn-f-accent: #0f2d59;
+  --pn-f-accent-fg: #ffffff;
   width: 100%;
-  background: #0b1220;
-  color: #e2e8f0;
-  border-top: 3px solid #f59e0b;
-  padding: 16px 20px;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Inter, sans-serif;
-  font-size: 13px;
+  background: var(--pn-f-bg);
+  color: var(--pn-f-fg);
+  border-top: 1px solid var(--pn-f-border);
+  padding: 12px 20px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 12.5px;
   line-height: 1.5;
   position: relative;
   z-index: 40;
   box-sizing: border-box;
 }
-.au-phish-footer * {
-  box-sizing: border-box;
+.au-pn-footer *, .au-pn-overlay * { box-sizing: border-box; }
+
+.au-pn-footer[data-pn-theme='dark'] {
+  --pn-f-bg: #0f131a;
+  --pn-f-fg: #cbd5e1;
+  --pn-f-muted: #94a3b8;
+  --pn-f-border: #232a38;
+  --pn-f-accent: #e38559;
+  --pn-f-accent-fg: #ffffff;
 }
-.au-phish-footer-inner {
-  max-width: 1200px;
+.au-pn-footer[data-pn-theme='blueprint'] {
+  --pn-f-bg: #f4f2ee;
+  --pn-f-fg: #18181b;
+  --pn-f-muted: #52525b;
+  --pn-f-border: #d4d0c8;
+  --pn-f-accent: #ee7428;
+  --pn-f-accent-fg: #ffffff;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+}
+.au-pn-footer[data-pn-theme='blue-orange'] {
+  --pn-f-bg: #f1f5f9;
+  --pn-f-fg: #1e293b;
+  --pn-f-muted: #64748b;
+  --pn-f-border: #cbd5e1;
+  --pn-f-accent: #0052a3;
+  --pn-f-accent-fg: #ffffff;
+}
+.au-pn-footer[data-pn-theme='crimson'] {
+  --pn-f-bg: #fef2f2;
+  --pn-f-fg: #450a0a;
+  --pn-f-muted: #7f1d1d;
+  --pn-f-border: #fecaca;
+  --pn-f-accent: #b91c1c;
+  --pn-f-accent-fg: #ffffff;
+}
+
+.au-pn-footer-inner {
+  max-width: 1220px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
-.au-phish-footer-msg {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  flex: 1 1 420px;
+.au-pn-footer-text {
   margin: 0;
+  flex: 1 1 420px;
+  color: var(--pn-f-fg);
 }
-.au-phish-footer-icon {
-  flex-shrink: 0;
-  color: #fbbf24;
-  margin-top: 2px;
-}
-.au-phish-footer-msg strong {
-  color: #fde68a;
-}
-.au-phish-footer-actions {
+.au-pn-footer-text strong { font-weight: 600; }
+.au-pn-footer-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
-.au-phish-footer-link {
+.au-pn-footer-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--pn-f-muted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.au-pn-footer-btn:hover { color: var(--pn-f-fg); }
+.au-pn-footer-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: #f59e0b;
-  color: #0b1220 !important;
+  gap: 5px;
+  color: var(--pn-f-accent) !important;
   text-decoration: none !important;
-  font-weight: 700;
-  font-size: 12.5px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  transition: background 0.15s ease, transform 0.15s ease;
-  white-space: nowrap;
-}
-.au-phish-footer-link:hover {
-  background: #fbbf24;
-  transform: translateY(-1px);
-}
-.au-phish-footer-info {
-  background: transparent;
-  color: #cbd5e1;
-  border: 1px solid rgba(203, 213, 225, 0.35);
-  border-radius: 8px;
-  padding: 7px 12px;
-  font-size: 12px;
   font-weight: 600;
-  cursor: pointer;
   white-space: nowrap;
 }
-.au-phish-footer-info:hover {
-  border-color: #fbbf24;
-  color: #fde68a;
-}
+.au-pn-footer-link:hover { text-decoration: underline !important; text-underline-offset: 2px; }
 
-.au-phish-backdrop {
+/* Backdrop & Clean Dialog */
+.au-pn-overlay {
+  --pn-bg: #ffffff;
+  --pn-fg: #0f172a;
+  --pn-muted: #475569;
+  --pn-sub: #64748b;
+  --pn-border: #cbd5e1;
+  --pn-surface: #f8fafc;
+  --pn-primary: #0f2d59;
+  --pn-primary-hover: #0a2040;
+  --pn-primary-fg: #ffffff;
+  --pn-sec-bg: #ffffff;
+  --pn-sec-fg: #334155;
+  --pn-sec-border: #cbd5e1;
+  --pn-icon: #b45309;
+  --pn-radius: 10px;
+  --pn-backdrop: rgba(11, 25, 48, 0.56);
+  --pn-shadow: 0 20px 48px rgba(15, 23, 42, 0.18);
+  --pn-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: rgba(9, 15, 28, 0.76);
-  backdrop-filter: blur(5px);
+  background: var(--pn-backdrop);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  animation: auPhishFadeIn 0.25s ease-out;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Inter, sans-serif;
+  font-family: var(--pn-font);
+  animation: auPnFade 0.18s ease-out;
 }
-.au-phish-backdrop * {
-  box-sizing: border-box;
+.au-pn-overlay[data-pn-theme='dark'] {
+  --pn-bg: #171b24;
+  --pn-fg: #f1f5f9;
+  --pn-muted: #cbd5e1;
+  --pn-sub: #94a3b8;
+  --pn-border: #2a3242;
+  --pn-surface: #10141c;
+  --pn-primary: #e38559;
+  --pn-primary-hover: #d47447;
+  --pn-primary-fg: #ffffff;
+  --pn-sec-bg: transparent;
+  --pn-sec-fg: #cbd5e1;
+  --pn-sec-border: #334155;
+  --pn-icon: #e38559;
+  --pn-radius: 12px;
+  --pn-backdrop: rgba(7, 10, 16, 0.72);
+  --pn-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
-@keyframes auPhishFadeIn {
+.au-pn-overlay[data-pn-theme='blueprint'] {
+  --pn-bg: #fcfbfa;
+  --pn-fg: #0d1117;
+  --pn-muted: #3f3f46;
+  --pn-sub: #52525b;
+  --pn-border: #111827;
+  --pn-surface: #f4f2ee;
+  --pn-primary: #ee7428;
+  --pn-primary-hover: #d6601a;
+  --pn-primary-fg: #ffffff;
+  --pn-sec-bg: #fcfbfa;
+  --pn-sec-fg: #111827;
+  --pn-sec-border: #111827;
+  --pn-icon: #ee7428;
+  --pn-radius: 4px;
+  --pn-backdrop: rgba(13, 17, 23, 0.48);
+  --pn-shadow: 6px 6px 0 rgba(13, 17, 23, 0.9);
+  --pn-font: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.au-pn-overlay[data-pn-theme='blue-orange'] {
+  --pn-primary: #0052a3;
+  --pn-primary-hover: #003e7d;
+  --pn-icon: #ec6b22;
+  --pn-border: #dbe4ee;
+  --pn-surface: #f6f9fc;
+  --pn-radius: 12px;
+}
+.au-pn-overlay[data-pn-theme='crimson'] {
+  --pn-primary: #b91c1c;
+  --pn-primary-hover: #991b1b;
+  --pn-icon: #b91c1c;
+  --pn-border: #fecaca;
+  --pn-surface: #fef2f2;
+  --pn-radius: 10px;
+}
+
+@keyframes auPnFade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes auPhishPopIn {
-  from { opacity: 0; transform: translateY(14px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes auPnRise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.au-phish-modal {
+
+.au-pn-dialog {
   width: 100%;
-  max-width: 500px;
-  background: #ffffff;
-  color: #0f172a;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
-  animation: auPhishPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  text-align: center;
+  max-width: 440px;
+  background: var(--pn-bg);
+  color: var(--pn-fg);
+  border: 1px solid var(--pn-border);
+  border-radius: var(--pn-radius);
+  box-shadow: var(--pn-shadow);
+  padding: 22px 24px 20px;
+  text-align: left;
+  animation: auPnRise 0.2s ease-out;
 }
-.au-phish-topbar {
-  height: 6px;
-  background: linear-gradient(90deg, #dc2626, #f59e0b, #13294b);
+.au-pn-overlay[data-pn-theme='blueprint'] .au-pn-dialog {
+  border-width: 1.5px;
 }
-.au-phish-modal-body {
-  padding: 26px 26px 24px;
-}
-.au-phish-badge-circle {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: #fef3c7;
-  color: #b45309;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 12px;
-}
-.au-phish-eyebrow {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #b45309;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  padding: 4px 12px;
-  border-radius: 999px;
+
+.au-pn-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 12px;
 }
-.au-phish-title {
-  margin: 0 0 10px;
-  font-family: Georgia, Cambria, serif;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.25;
-  color: #0f172a;
-}
-.au-phish-desc {
-  margin: 0 0 16px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: #334155;
-}
-.au-phish-url-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin-bottom: 18px;
-  text-align: left;
-}
-.au-phish-url-lbl {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #64748b;
-  margin-bottom: 4px;
-}
-.au-phish-url-val {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 700;
-  color: #15803d !important;
-  text-decoration: none !important;
-  word-break: break-all;
-}
-.au-phish-url-val:hover {
-  text-decoration: underline !important;
-}
-.au-phish-url-tip {
-  display: block;
-  margin-top: 6px;
-  font-size: 11.5px;
-  color: #64748b;
-}
-.au-phish-actions {
+.au-pn-title-row {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  gap: 9px;
 }
-.au-phish-btn-primary {
+.au-pn-icon {
+  color: var(--pn-icon);
+  flex-shrink: 0;
+  display: inline-flex;
+}
+.au-pn-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--pn-fg);
+}
+.au-pn-x {
+  background: none;
+  border: none;
+  color: var(--pn-sub);
+  cursor: pointer;
+  padding: 2px;
+  line-height: 1;
+  border-radius: 4px;
+  display: inline-flex;
+}
+.au-pn-x:hover { color: var(--pn-fg); }
+
+.au-pn-copy {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--pn-muted);
+}
+.au-pn-overlay[data-pn-theme='blueprint'] .au-pn-copy {
+  font-size: 12px;
+}
+
+.au-pn-url {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--pn-surface);
+  border: 1px solid var(--pn-border);
+  border-radius: calc(var(--pn-radius) * 0.65);
+  padding: 9px 12px;
+  margin-bottom: 18px;
+  text-decoration: none !important;
+  color: var(--pn-fg) !important;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.au-pn-url span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.au-pn-url small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--pn-sub);
+  flex-shrink: 0;
+}
+.au-pn-url:hover { border-color: var(--pn-primary); }
+
+.au-pn-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.au-pn-btn-sec, .au-pn-btn-pri {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  width: 100%;
-  height: 46px;
-  border-radius: 10px;
-  background: #13294b;
-  color: #ffffff !important;
-  text-decoration: none !important;
-  font-size: 14.5px;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-.au-phish-btn-primary:hover {
-  background: #0b1930;
-}
-.au-phish-btn-secondary {
-  width: 100%;
-  height: 42px;
-  border-radius: 10px;
-  background: #f1f5f9;
-  color: #334155;
-  font-size: 13.5px;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: calc(var(--pn-radius) * 0.65);
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 600;
-  border: 1px solid #cbd5e1;
   cursor: pointer;
-  transition: background 0.15s ease;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
-.au-phish-btn-secondary:hover {
-  background: #e2e8f0;
+.au-pn-overlay[data-pn-theme='blueprint'] .au-pn-btn-sec,
+.au-pn-overlay[data-pn-theme='blueprint'] .au-pn-btn-pri {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
-@media (max-width: 640px) {
-  .au-phish-modal-body {
-    padding: 22px 18px 20px;
-  }
-  .au-phish-title {
-    font-size: 19px;
-  }
+.au-pn-btn-sec {
+  background: var(--pn-sec-bg);
+  color: var(--pn-sec-fg);
+  border: 1px solid var(--pn-sec-border);
+}
+.au-pn-btn-sec:hover { border-color: var(--pn-fg); }
+.au-pn-btn-pri {
+  background: var(--pn-primary);
+  color: var(--pn-primary-fg) !important;
+  border: 1px solid var(--pn-primary);
+}
+.au-pn-btn-pri:hover { background: var(--pn-primary-hover); }
+
+@media (max-width: 520px) {
+  .au-pn-dialog { padding: 18px 18px 16px; }
+  .au-pn-actions { flex-direction: column-reverse; align-items: stretch; }
 }
 `
 
-function ShieldIcon({ size = 20 }) {
+function InfoIcon() {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      <path d="M12 8v4" />
-      <path d="M12 16h.01" />
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12.01" y2="16" />
     </svg>
   )
 }
 
-function ExternalIcon({ size = 14 }) {
+function CloseIcon() {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  )
+}
+
+function ExtIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
       <polyline points="15 3 21 3 21 9" />
       <line x1="10" y1="14" x2="21" y2="3" />
@@ -287,149 +363,94 @@ function ExternalIcon({ size = 14 }) {
   )
 }
 
-function VerifiedLockIcon({ size = 14 }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-    </svg>
-  )
-}
-
-export function PhishingAwareness({ officialUrl, siteLabel = 'Aditya University Portal' }) {
+export function PhishingAwareness({
+  officialUrl,
+  siteLabel = 'Aditya University Portal',
+  theme = 'navy-gold',
+}) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setOpen(true)
-    }, 2000)
+    const timer = window.setTimeout(() => setOpen(true), 2000)
     return () => window.clearTimeout(timer)
   }, [])
 
   useEffect(() => {
     if (!open) return undefined
-    const onKeyDown = (e) => {
+    const onKey = (e) => {
       if (e.key === 'Escape') setOpen(false)
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const officialHost = officialUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+  const host = officialUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
   return (
     <>
       <style>{STYLES}</style>
 
-      {/* Permanent educational phishing-prevention disclaimer footer */}
-      <footer className="au-phish-footer" role="contentinfo" aria-label="Phishing Awareness Disclaimer">
-        <div className="au-phish-footer-inner">
-          <p className="au-phish-footer-msg">
-            <span className="au-phish-footer-icon">
-              <ShieldIcon size={18} />
-            </span>
-            <span>
-              <strong>Phishing Prevention Demonstration:</strong> This website is made intentionally
-              as part of a demonstration on preventing phishing attacks and is{' '}
-              <strong>not intended to harm people</strong>. Do not submit real passwords or sensitive
-              personal information. Always verify the official{' '}
-              <strong>adityauniversity.in</strong> domain.
-            </span>
+      <footer className="au-pn-footer" data-pn-theme={theme} role="contentinfo">
+        <div className="au-pn-footer-inner">
+          <p className="au-pn-footer-text">
+            <strong>Demo Notice:</strong> This website is made intentionally as a demonstration for
+            preventing phishing attacks and is not meant to harm anyone. Do not enter real
+            credentials.
           </p>
-          <div className="au-phish-footer-actions">
-            <button
-              type="button"
-              className="au-phish-footer-info"
-              onClick={() => setOpen(true)}
-            >
-              Safety Notice
+          <div className="au-pn-footer-right">
+            <button type="button" className="au-pn-footer-btn" onClick={() => setOpen(true)}>
+              About notice
             </button>
-            <a
-              href={officialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="au-phish-footer-link"
-            >
-              <span>Official: {officialHost}</span>
-              <ExternalIcon size={13} />
+            <a href={officialUrl} target="_blank" rel="noopener noreferrer" className="au-pn-footer-link">
+              <span>{host}</span>
+              <ExtIcon />
             </a>
           </div>
         </div>
       </footer>
 
-      {/* 2-second delayed awareness popup modal */}
       {open && (
         <div
-          className="au-phish-backdrop"
+          className="au-pn-overlay"
+          data-pn-theme={theme}
           role="dialog"
           aria-modal="true"
-          aria-labelledby="au-phish-dialog-title"
+          aria-labelledby="au-pn-heading"
           onClick={(e) => {
             if (e.target === e.currentTarget) setOpen(false)
           }}
         >
-          <div className="au-phish-modal">
-            <div className="au-phish-topbar" />
-            <div className="au-phish-modal-body">
-              <div className="au-phish-badge-circle">
-                <ShieldIcon size={28} />
+          <div className="au-pn-dialog">
+            <div className="au-pn-head">
+              <div className="au-pn-title-row">
+                <span className="au-pn-icon"><InfoIcon /></span>
+                <h2 id="au-pn-heading" className="au-pn-title">
+                  Demo site — not {siteLabel}
+                </h2>
               </div>
-              <div>
-                <span className="au-phish-eyebrow">Phishing Awareness Demonstration</span>
-              </div>
-              <h2 id="au-phish-dialog-title" className="au-phish-title">
-                Not the Official {siteLabel}
-              </h2>
-              <p className="au-phish-desc">
-                This website is made intentionally as part of a{' '}
-                <strong>demonstration on preventing phishing attacks</strong> and is{' '}
-                <strong>not intended to harm anyone</strong>. Please do not enter real passwords,
-                payment details, or sensitive credentials here.
-              </p>
+              <button type="button" className="au-pn-x" onClick={() => setOpen(false)} aria-label="Close notice">
+                <CloseIcon />
+              </button>
+            </div>
 
-              <div className="au-phish-url-box">
-                <span className="au-phish-url-lbl">Official Website Address</span>
-                <a
-                  href={officialUrl}
-                  rel="noopener noreferrer"
-                  className="au-phish-url-val"
-                >
-                  <VerifiedLockIcon size={14} />
-                  <span>{officialUrl}</span>
-                </a>
-                <span className="au-phish-url-tip">
-                  Tip: Always check the exact spelling of <strong>adityauniversity.in</strong> in
-                  your browser address bar before logging in.
-                </span>
-              </div>
+            <p className="au-pn-copy">
+              This page was built as a phishing-awareness demonstration and is not intended to harm
+              anyone. Please don&apos;t enter real passwords or personal details here.
+            </p>
 
-              <div className="au-phish-actions">
-                <a
-                  href={officialUrl}
-                  rel="noopener noreferrer"
-                  className="au-phish-btn-primary"
-                >
-                  <span>Go to Official Site</span>
-                  <ExternalIcon size={15} />
-                </a>
-                <button
-                  type="button"
-                  className="au-phish-btn-secondary"
-                  onClick={() => setOpen(false)}
-                >
-                  I Understand — Continue Viewing Demo
-                </button>
-              </div>
+            <a href={officialUrl} rel="noopener noreferrer" className="au-pn-url">
+              <span>{officialUrl}</span>
+              <small>Official</small>
+            </a>
+
+            <div className="au-pn-actions">
+              <button type="button" className="au-pn-btn-sec" onClick={() => setOpen(false)}>
+                Continue to demo
+              </button>
+              <a href={officialUrl} rel="noopener noreferrer" className="au-pn-btn-pri">
+                <span>Open official site</span>
+                <ExtIcon />
+              </a>
             </div>
           </div>
         </div>

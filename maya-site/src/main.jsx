@@ -9,7 +9,8 @@ createRoot(document.getElementById('root')).render(
     <App />
     <PhishingAwareness
       officialUrl="https://maya.adityauniversity.in"
-      siteLabel="Maya Student Platform"
+      siteLabel="Maya Platform"
+      theme="blue-orange"
     />
   </StrictMode>,
 )

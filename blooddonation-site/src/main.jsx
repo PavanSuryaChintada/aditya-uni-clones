@@ -16,6 +16,7 @@ createRoot(document.getElementById('root')).render(
     <PhishingAwareness
       officialUrl="https://blooddonation.adityauniversity.in"
       siteLabel="Blood Donation Portal"
+      theme="crimson"
     />
   </StrictMode>,
 )

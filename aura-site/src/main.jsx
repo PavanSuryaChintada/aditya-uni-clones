@@ -9,7 +9,8 @@ createRoot(document.getElementById('root')).render(
     <App />
     <PhishingAwareness
       officialUrl="https://aura.adityauniversity.in"
-      siteLabel="Aura AI Assistant"
+      siteLabel="Aura AI"
+      theme="dark"
     />
   </StrictMode>,
 )

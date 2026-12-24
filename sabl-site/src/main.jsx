@@ -9,7 +9,8 @@ createRoot(document.getElementById('root')).render(
     <App />
     <PhishingAwareness
       officialUrl="https://sabl.adityauniversity.in"
-      siteLabel="SABL Event Management"
+      siteLabel="CEM / SABL Portal"
+      theme="navy-gold"
     />
   </StrictMode>,
 )

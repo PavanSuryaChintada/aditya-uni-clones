@@ -9,7 +9,8 @@ createRoot(document.getElementById('root')).render(
     <App />
     <PhishingAwareness
       officialUrl="https://codeforge.adityauniversity.in"
-      siteLabel="CodeForge Hackathon Platform"
+      siteLabel="HackWithAditya"
+      theme="blueprint"
     />
   </StrictMode>,
 )

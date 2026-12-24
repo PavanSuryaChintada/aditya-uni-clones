@@ -9,7 +9,8 @@ createRoot(document.getElementById('root')).render(
     <App />
     <PhishingAwareness
       officialUrl="https://driveready.adityauniversity.in"
-      siteLabel="DriveReady Placement Portal"
+      siteLabel="DriveReady"
+      theme="blue-orange"
     />
   </StrictMode>,
 )

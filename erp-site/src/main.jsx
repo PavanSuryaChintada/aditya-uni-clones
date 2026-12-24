@@ -9,7 +9,8 @@ createRoot(document.getElementById('root')).render(
     <App />
     <PhishingAwareness
       officialUrl="https://erp.adityauniversity.in"
-      siteLabel="Campus ERP Portal"
+      siteLabel="Campus ERP"
+      theme="navy-gold"
     />
   </StrictMode>,
 )

@@ -9,7 +9,8 @@ createRoot(document.getElementById('root')).render(
     <App />
     <PhishingAwareness
       officialUrl="https://ignitecoder.adityauniversity.in"
-      siteLabel="IgniteCoder Registration"
+      siteLabel="IgniteCoder"
+      theme="blue-orange"
     />
   </StrictMode>,
 )

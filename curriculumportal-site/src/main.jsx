@@ -10,6 +10,7 @@ createRoot(document.getElementById('root')).render(
     <PhishingAwareness
       officialUrl="https://curriculumportal.adityauniversity.in"
       siteLabel="Curriculum Portal"
+      theme="blue-orange"
     />
   </StrictMode>,
 )
