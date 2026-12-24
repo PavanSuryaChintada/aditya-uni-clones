@@ -21,7 +21,7 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 | internship-site ❌ | https://internship.adityauniversty.in |
 | sabl-site ✅ | https://sabl.adityauniversty.in |
 | 360feedback-site | https://360feedback.adityauniversty.in |
-| curriculumportal-site | https://curriculumportal.adityauniversty.in |
+| curriculumportal-site ✅ | https://curriculumportal.adityauniversty.in |
 | mycampus-site ❌ | https://mycampus.adityauniversty.in |
 | myhub-site | https://myhub.adityauniversty.in |
 | payments-site ✅ | https://payments.adityauniversty.in |
@@ -50,7 +50,7 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 ### Campus Governance, Operations & Services
 - **sabl-site** ✅: College event management
 - **360feedback-site**: 360-degree leadership feedback
-- **curriculumportal-site**: Academic curriculum portal
+- **curriculumportal-site** ✅: Academic curriculum portal
 - **mycampus-site** ❌: Unified campus dashboard
 - **myhub-site**: Student service hub
 - **payments-site** ✅: Fee payment gateway
