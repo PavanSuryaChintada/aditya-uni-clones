@@ -24,7 +24,7 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 | curriculumportal-site | https://curriculumportal.adityauniversty.in |
 | mycampus-site | https://mycampus.adityauniversty.in |
 | myhub-site | https://myhub.adityauniversty.in |
-| payments-site | https://payments.adityauniversty.in |
+| payments-site ✅ | https://payments.adityauniversty.in |
 | blooddonation-site ✅ | https://blooddonation.adityauniversty.in |
 | q-cert-site | https://q-cert.adityauniversty.in |
 
@@ -53,7 +53,7 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 - **curriculumportal-site**: Academic curriculum portal
 - **mycampus-site**: Unified campus dashboard
 - **myhub-site**: Student service hub
-- **payments-site**: Fee payment gateway
+- **payments-site** ✅: Fee payment gateway
 - **blooddonation-site** ✅: Blood donation portal (Red theme)
 
 ## Local Development

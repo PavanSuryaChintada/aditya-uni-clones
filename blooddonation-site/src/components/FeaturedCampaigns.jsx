@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { supabase } from '../lib/supabase'
 import BenefitsSection from './BenefitsSection'
 
 const formatDate = (dateStr) => {
@@ -19,26 +20,22 @@ const FeaturedCampaigns = () => {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
   useEffect(() => {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 3500)
-
-    fetch('https://api.blooddonation.adityauniversity.in/get-events', {
-      signal: controller.signal,
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (Array.isArray(data)) {
-          setDonations(data.slice(0, 3))
+    let active = true
+    supabase
+      .from('bd_events')
+      .select('id, event_name, venue, event_date, image_url')
+      .eq('is_featured', true)
+      .order('event_date', { ascending: false })
+      .limit(3)
+      .then(({ data }) => {
+        if (active && Array.isArray(data)) {
+          setDonations(data)
         }
       })
-      .catch(() => {
-        // Keep empty state matching the live site screenshot when API is unavailable
-      })
-      .finally(() => clearTimeout(timer))
+      .catch(() => {})
 
     return () => {
-      clearTimeout(timer)
-      controller.abort()
+      active = false
     }
   }, [])
 
@@ -60,7 +57,7 @@ const FeaturedCampaigns = () => {
         {donations.length > 0 && (
           <div className="row g-4 mb-4">
             {donations.map((donation, index) => (
-              <div className="col-lg-4 col-md-6" key={donation._id || index}>
+              <div className="col-lg-4 col-md-6" key={donation.id || index}>
                 <div
                   className={`featureBlock ${
                     activeIndex === index ? 'featureBlock--active' : ''
@@ -78,8 +75,8 @@ const FeaturedCampaigns = () => {
                         className="featureBlock__thumb__link"
                       >
                         <img
-                          src="/media/BloodImage.png"
-                          alt={donation.EventName || 'Blood donation campaign'}
+                          src={donation.image_url || '/media/BloodImage.png'}
+                          alt={donation.event_name || 'Blood donation campaign'}
                           style={{
                             width: '100%',
                             height: '100%',
@@ -96,11 +93,11 @@ const FeaturedCampaigns = () => {
                           to="/blooddonation/events"
                           className="featureBlock__heading__link"
                         >
-                          {donation.EventName}
+                          {donation.event_name}
                         </Link>
                       </h3>
                       <p className="featureBlock__text mb-0 fw-semibold text-dark">
-                        Date: {formatDate(donation.Date)}
+                        Date: {formatDate(donation.event_date)}
                       </p>
                     </div>
                   </div>

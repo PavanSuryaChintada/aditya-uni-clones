@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { supabase } from '../lib/supabase'
 import Header from '../components/Header'
 import PageTitle from '../components/PageTitle'
 import Footer from '../components/Footer'
@@ -12,24 +13,51 @@ const ContactPage = () => {
     subject: '',
     message: '',
   })
-  const [toast, setToast] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [toast, setToast] = useState({ text: '', isError: false })
+
+  const showToast = (text, isError = false) => {
+    setToast({ text, isError })
+    setTimeout(() => setToast({ text: '', isError: false }), 4000)
+  }
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setToast('Your message has been sent successfully!')
-    setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
-    setTimeout(() => setToast(''), 3500)
+    setSubmitting(true)
+    try {
+      const { error } = await supabase.from('bd_contact_messages').insert({
+        full_name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        subject: formData.subject.trim(),
+        message: formData.message.trim(),
+      })
+      if (error) throw error
+      showToast('Your message has been saved successfully!')
+      setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
+    } catch (err) {
+      showToast(err.message || 'Failed to save message. Please try again.', true)
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
     <>
       <Header solid />
-      {toast && <div className="bd-toast">{toast}</div>}
+      {toast.text && (
+        <div
+          className="bd-toast"
+          style={{ background: toast.isError ? '#dc3545' : '#198754' }}
+        >
+          {toast.text}
+        </div>
+      )}
       <main className="bd-form-scope">
         <PageTitle pageTitle="Contact Us" pagesub="Contact" />
         <div className="container">
@@ -98,8 +126,8 @@ const ContactPage = () => {
                   required
                 />
               </div>
-              <button type="submit" className="bd-submit-btn">
-                Send Message
+              <button type="submit" className="bd-submit-btn" disabled={submitting}>
+                {submitting ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           </div>

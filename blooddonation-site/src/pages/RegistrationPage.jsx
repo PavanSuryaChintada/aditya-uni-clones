@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { supabase } from '../lib/supabase'
 import Header from '../components/Header'
 import PageTitle from '../components/PageTitle'
 import Footer from '../components/Footer'
@@ -12,26 +13,70 @@ const RegistrationPage = () => {
     college: '',
     phone: '',
     bloodGroup: '',
-    otp: '',
   })
-  const [toast, setToast] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [toast, setToast] = useState({ text: '', isError: false })
+
+  const showToast = (text, isError = false) => {
+    setToast({ text, isError })
+    setTimeout(() => setToast({ text: '', isError: false }), 4000)
+  }
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSendOtp = async () => {
+    if (!formData.phone.trim()) {
+      showToast('Please enter your phone number first.', true)
+      return
+    }
+    try {
+      const { error } = await supabase.from('bd_otp_requests').insert({
+        phone: formData.phone.trim(),
+        purpose: `${role}_registration`,
+      })
+      if (error) throw error
+      showToast('OTP request saved. SMS delivery requires the live SMS gateway.')
+    } catch (err) {
+      showToast(err.message || 'Could not log OTP request.', true)
+    }
+  }
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setToast('Registration submitted successfully!')
-    setFormData({ name: '', rollNo: '', college: '', phone: '', bloodGroup: '', otp: '' })
-    setTimeout(() => setToast(''), 3500)
+    setSubmitting(true)
+    try {
+      const { error } = await supabase.from('bd_donor_registrations').insert({
+        role,
+        full_name: formData.name.trim(),
+        roll_or_emp_id: formData.rollNo.trim(),
+        college: formData.college,
+        blood_group: formData.bloodGroup,
+        phone: formData.phone.trim(),
+      })
+      if (error) throw error
+      showToast('Donor registration saved successfully!')
+      setFormData({ name: '', rollNo: '', college: '', phone: '', bloodGroup: '' })
+    } catch (err) {
+      showToast(err.message || 'Failed to save registration. Please try again.', true)
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
     <>
       <Header solid />
-      {toast && <div className="bd-toast">{toast}</div>}
+      {toast.text && (
+        <div
+          className="bd-toast"
+          style={{ background: toast.isError ? '#dc3545' : '#198754' }}
+        >
+          {toast.text}
+        </div>
+      )}
       <main className="bd-form-scope">
         <PageTitle pageTitle="Register as Donor" pagesub="Register" />
         <div className="container py-4">
@@ -142,14 +187,14 @@ const RegistrationPage = () => {
                       <button
                         type="button"
                         className="otp-button"
-                        onClick={() => setToast('OTP feature requires the live SMS backend.')}
+                        onClick={handleSendOtp}
                       >
                         Send OTP
                       </button>
                     </div>
                   </div>
-                  <button type="submit" className="bd-submit-btn">
-                    Submit
+                  <button type="submit" className="bd-submit-btn" disabled={submitting}>
+                    {submitting ? 'Submitting...' : 'Submit'}
                   </button>
                 </form>
               </div>

@@ -11,5 +11,5 @@ createRoot(document.getElementById('root')).render(
       officialUrl="https://payments.adityauniversity.in"
       siteLabel="Fee Payment Gateway"
     />
-  </StrictMode>,
+  </StrictMode>
 )

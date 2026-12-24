@@ -1,61 +1,59 @@
 import { useEffect, useState } from 'react'
+import { supabase } from '../lib/supabase'
 import BloodShare from './BloodShare'
 import FeaturedCampaigns from './FeaturedCampaigns'
 
 const AboutSection = () => {
   const [counts, setCounts] = useState({
-    NumberOfDonors: 0,
-    NumberOfBloodCamps: 0,
-    UnitsCollected: 0,
+    donors_count: 0,
+    blood_camps_count: 0,
+    lives_saved_label: '16K',
+    blood_units_count: 0,
   })
 
   useEffect(() => {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 3500)
-
-    fetch('https://api.blooddonation.adityauniversity.in/total-counts', {
-      signal: controller.signal,
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && typeof data === 'object') {
+    let active = true
+    supabase
+      .from('bd_live_stats')
+      .select('donors_count, blood_camps_count, lives_saved_label, blood_units_count')
+      .eq('id', 1)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (active && data) {
           setCounts({
-            NumberOfDonors: Number(data.NumberOfDonors) || 0,
-            NumberOfBloodCamps: Number(data.NumberOfBloodCamps) || 0,
-            UnitsCollected: Number(data.UnitsCollected) || 0,
+            donors_count: data.donors_count ?? 0,
+            blood_camps_count: data.blood_camps_count ?? 0,
+            lives_saved_label: data.lives_saved_label || '16K',
+            blood_units_count: data.blood_units_count ?? 0,
           })
         }
       })
-      .catch(() => {
-        // Fallback to 0 / 0 / 16K / 0 matching live site when API is unreachable
-      })
-      .finally(() => clearTimeout(timer))
+      .catch(() => {})
 
     return () => {
-      clearTimeout(timer)
-      controller.abort()
+      active = false
     }
   }, [])
 
   const missionData = [
     {
       name: 'Number of Donors',
-      value: counts.NumberOfDonors,
+      value: counts.donors_count,
       image: '/media/mission-icon3.svg',
     },
     {
       name: 'No.Of Blood Camps',
-      value: counts.NumberOfBloodCamps,
+      value: counts.blood_camps_count,
       image: '/media/mission-icon2.svg',
     },
     {
       name: 'No.Of Lives Saved',
-      value: '16K',
+      value: counts.lives_saved_label,
       image: '/media/mission-icon1.svg',
     },
     {
       name: 'No.Of Blood Units',
-      value: counts.UnitsCollected,
+      value: counts.blood_units_count,
       image: '/media/mission-icon4.svg',
     },
   ]
