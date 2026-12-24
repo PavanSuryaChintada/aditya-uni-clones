@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { MapPin, Phone, Mail } from 'lucide-react'
+import { MapPin, Phone, Mail, ExternalLink } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import { FALLBACK_OVERVIEW, FALLBACK_IMAGES } from './data/fallbackData'
 import { Header } from './components/Header'
@@ -7,6 +7,11 @@ import { PagesRouter } from './components/PagesContent'
 import { SearchOverlay } from './components/SearchOverlay'
 import { SlideDrawer } from './components/SlideDrawer'
 import { ChatbotWidget } from './components/ChatbotWidget'
+import {
+  CampusConnectSite,
+  DigitalServicesSite,
+  ApplicantPortalSite,
+} from './components/PortalSites'
 import {
   ModalDialog,
   AdmissionApplicationForm,
@@ -18,9 +23,23 @@ import { AuthPortalContent } from './components/AuthModal'
 import { ToastStack } from './components/Toast'
 import { AdityaSunSeal } from './components/BrandAssets'
 
+function parseHashRoute() {
+  const raw = (window.location.hash || '').replace(/^#\/?/, '').trim()
+  if (raw === 'campus-connect') return { portal: 'campus-connect', section: 'about', subTab: 'overview' }
+  if (raw === 'digital-services') return { portal: 'digital-services', section: 'about', subTab: 'overview' }
+  if (raw === 'applicant-portal') return { portal: 'applicant-portal', section: 'about', subTab: 'overview' }
+  if (raw.includes('/')) {
+    const [sec, sub] = raw.split('/')
+    return { portal: null, section: sec || 'about', subTab: sub || 'overview' }
+  }
+  return { portal: null, section: 'about', subTab: 'overview' }
+}
+
 function App() {
-  const [activeSection, setActiveSection] = useState('about')
-  const [activeSubTab, setActiveSubTab] = useState('overview')
+  const initialRoute = parseHashRoute()
+  const [activePortal, setActivePortal] = useState(initialRoute.portal) // null | 'campus-connect' | 'digital-services' | 'applicant-portal'
+  const [activeSection, setActiveSection] = useState(initialRoute.section)
+  const [activeSubTab, setActiveSubTab] = useState(initialRoute.subTab)
   const [searchOpen, setSearchOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [authModal, setAuthModal] = useState({ open: false, portal: 'Campus Connect' })
@@ -58,6 +77,18 @@ function App() {
 
   const dismissToast = useCallback((id) => {
     setToasts((prev) => prev.filter((t) => t.id !== id))
+  }, [])
+
+  // Sync browser hash back/forward
+  useEffect(() => {
+    const onHash = () => {
+      const next = parseHashRoute()
+      setActivePortal(next.portal)
+      setActiveSection(next.section)
+      setActiveSubTab(next.subTab)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
   // Subscribe to Supabase Auth state
@@ -125,17 +156,27 @@ function App() {
         faqs: faqs.data || [],
       }))
     }
-    loadContent().catch(() => {
-      // Fallback content stays visible cleanly if offline
-    })
-    return () => {
-      active = false
-    }
+    loadContent().catch(() => {})
+    return () => { active = false }
   }, [])
 
   const handleNavigate = useCallback((section, subTab) => {
+    setActivePortal(null)
     setActiveSection(section)
     setActiveSubTab(subTab)
+    window.location.hash = `#${section}/${subTab}`
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+
+  const openPortalSite = useCallback((portalName = 'Campus Connect') => {
+    const slug =
+      portalName === 'Digital Services'
+        ? 'digital-services'
+        : portalName === 'Applicant Portal'
+          ? 'applicant-portal'
+          : 'campus-connect'
+    setActivePortal(slug)
+    window.location.hash = `#${slug}`
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
@@ -143,14 +184,60 @@ function App() {
     setApplyModal({ open: true, programName: typeof programName === 'string' ? programName : '' })
   }, [])
 
-  const openAuthModal = useCallback((portal = 'Campus Connect') => {
-    setAuthModal({ open: true, portal: typeof portal === 'string' ? portal : 'Campus Connect' })
-  }, [])
-
   const openGrievance = useCallback((category) => {
     setGrievanceCategory(category)
     handleNavigate('admissions', 'feedback')
   }, [handleNavigate])
+
+  const backToMainSite = useCallback(() => {
+    handleNavigate('about', 'overview')
+  }, [handleNavigate])
+
+  // Render full dedicated Login Portal Sites when selected
+  if (activePortal === 'campus-connect') {
+    return (
+      <>
+        <CampusConnectSite
+          user={user}
+          onBack={backToMainSite}
+          onNotify={notify}
+          onNavigate={handleNavigate}
+        />
+        <ToastStack toasts={toasts} onDismiss={dismissToast} />
+      </>
+    )
+  }
+
+  if (activePortal === 'digital-services') {
+    return (
+      <>
+        <DigitalServicesSite
+          user={user}
+          onBack={backToMainSite}
+          onNotify={notify}
+        />
+        <ToastStack toasts={toasts} onDismiss={dismissToast} />
+      </>
+    )
+  }
+
+  if (activePortal === 'applicant-portal') {
+    return (
+      <>
+        <ApplicantPortalSite
+          user={user}
+          onBack={backToMainSite}
+          onNotify={notify}
+          onNavigate={handleNavigate}
+          onOpenApply={() => {
+            backToMainSite()
+            openApplyModal('')
+          }}
+        />
+        <ToastStack toasts={toasts} onDismiss={dismissToast} />
+      </>
+    )
+  }
 
   return (
     <div className="app-root">
@@ -160,7 +247,7 @@ function App() {
         onNavigate={handleNavigate}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenDrawer={() => setDrawerOpen(true)}
-        onOpenAuth={openAuthModal}
+        onOpenAuth={openPortalSite}
         user={user}
       />
 
@@ -179,6 +266,7 @@ function App() {
         />
       </main>
 
+      {/* Footer matching adityauniversity.in/about-us/overview */}
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-top-grid">
@@ -198,33 +286,39 @@ function App() {
             </div>
 
             <div className="footer-col">
-              <h4>About Us</h4>
+              <h4>Quick Links</h4>
               <ul>
-                <li><button type="button" onClick={() => handleNavigate('about', 'overview')}>Overview</button></li>
-                <li><button type="button" onClick={() => handleNavigate('about', 'leadership')}>Leadership</button></li>
-                <li><button type="button" onClick={() => handleNavigate('about', 'offices')}>Administrative Offices</button></li>
-                <li><button type="button" onClick={() => handleNavigate('about', 'accreditations')}>Accreditations & Rankings</button></li>
-                <li><button type="button" onClick={() => handleNavigate('about', 'governance')}>Governance</button></li>
-                <li><button type="button" onClick={() => handleNavigate('about', 'approvals')}>Approvals</button></li>
+                <li><button type="button" onClick={() => handleNavigate('about', 'overview')}>About Us</button></li>
+                <li><button type="button" onClick={() => handleNavigate('academics', 'schools')}>Schools</button></li>
+                <li><button type="button" onClick={() => handleNavigate('programs', 'all')}>Programs</button></li>
+                <li><button type="button" onClick={() => handleNavigate('research', 'overview')}>Research</button></li>
+                <li><button type="button" onClick={() => handleNavigate('facilities', 'campus')}>Facilities</button></li>
+                <li><button type="button" onClick={() => handleNavigate('admissions', 'apply')}>Admissions</button></li>
+                <li><button type="button" onClick={() => handleNavigate('admissions', 'contact')}>Contact Us</button></li>
               </ul>
             </div>
 
             <div className="footer-col">
               <h4>Logins &amp; Grievances</h4>
               <ul>
-                <li><button type="button" onClick={() => openAuthModal('Campus Connect')}>Campus Connect Login</button></li>
-                <li><button type="button" onClick={() => openAuthModal('Digital Services')}>Digital Services</button></li>
-                <li><button type="button" onClick={() => openGrievance('Student Grievance')}>Student Grievance</button></li>
-                <li><button type="button" onClick={() => openGrievance('Faculty Grievance')}>Faculty Grievance</button></li>
-                <li><button type="button" onClick={() => openGrievance('Gender Grievance')}>Gender Grievance</button></li>
+                <li><button type="button" onClick={() => openPortalSite('Campus Connect')}>Campus Connect Login</button></li>
+                <li><button type="button" onClick={() => openPortalSite('Digital Services')}>Digital Services</button></li>
+                <li><button type="button" onClick={() => openPortalSite('Applicant Portal')}>Applicant Portal</button></li>
+                <li><button type="button" onClick={() => openGrievance('Faculty Grievance')}>Faculty Grievances</button></li>
+                <li><button type="button" onClick={() => openGrievance('Student Grievance')}>Student Grievances</button></li>
+                <li><button type="button" onClick={() => openGrievance('Gender Grievance')}>Gender Grievances</button></li>
                 <li><button type="button" onClick={() => openGrievance('Ombudsman Grievance')}>Ombudsman Grievance</button></li>
               </ul>
             </div>
 
             <div className="footer-col footer-nl-col">
               <h4>Stay Updated</h4>
-              <p className="nl-intro">Subscribe for ASAT schedules, notices, placements & research highlights.</p>
+              <p className="nl-intro">Subscribe for ASAT schedules, notices, placements &amp; research highlights.</p>
               <NewsletterForm onNotify={notify} />
+              <div className="footer-disc-links">
+                <a href="https://www.ugc.gov.in" target="_blank" rel="noreferrer">UGC e-Samadhaan <ExternalLink size={11} /></a>
+                <a href="https://adityauniversity.knimbus.com/portal/v2/default/landingPage" target="_blank" rel="noreferrer">Knimbus Library <ExternalLink size={11} /></a>
+              </div>
             </div>
           </div>
 
@@ -235,7 +329,7 @@ function App() {
         </div>
       </footer>
 
-      {/* Fixed right-edge vertical "Apply Now" tab matching screenshot */}
+      {/* Fixed right-edge vertical "Apply Now" tab */}
       <button
         type="button"
         className="floating-apply-tab"
@@ -245,7 +339,7 @@ function App() {
         Apply Now
       </button>
 
-      {/* Bottom-right floating AI Assistant widget matching screenshot */}
+      {/* Bottom-right floating AI Assistant widget */}
       <ChatbotWidget
         faqs={dbData.faqs}
         onOpenApply={() => openApplyModal('')}
@@ -269,7 +363,7 @@ function App() {
         programs={dbData.programs}
         onNavigate={handleNavigate}
         onOpenApply={() => openApplyModal('')}
-        onOpenAuth={openAuthModal}
+        onOpenAuth={openPortalSite}
         onSelectProgram={(prog) => setProgramModal(prog)}
         user={user}
       />
@@ -325,16 +419,12 @@ function App() {
         )}
       </ModalDialog>
 
-      {/* Login / Sign Up / Digital Services / Authenticated Portal Modal */}
+      {/* Quick Auth Modal fallback */}
       <ModalDialog
         isOpen={authModal.open}
-        wide={Boolean(user) || authModal.portal === 'Digital Services'}
-        title={user ? `${authModal.portal} · Portal` : authModal.portal}
-        subtitle={
-          user
-            ? 'Manage your profile, Campus Connect submissions, and Digital Service tickets.'
-            : 'All logins, registrations & service requests are directly linked to Supabase.'
-        }
+        wide={Boolean(user)}
+        title={authModal.portal}
+        subtitle="Connected directly to Supabase Auth."
         onClose={() => setAuthModal((p) => ({ ...p, open: false }))}
       >
         <AuthPortalContent

@@ -162,6 +162,11 @@ function DigitalServiceRequestForm({ user, onNotify, onSubmitted }) {
 
 export function AuthPortalContent({ user, initialPortal = 'Campus Connect', onNotify, onClose }) {
   const [activePortal, setActivePortal] = useState(initialPortal)
+  const [prevInitial, setPrevInitial] = useState(initialPortal)
+  if (prevInitial !== initialPortal) {
+    setPrevInitial(initialPortal)
+    setActivePortal(initialPortal)
+  }
   const [mode, setMode] = useState('login') // 'login' | 'signup' | 'reset' | 'service'
   const [loading, setLoading] = useState(false)
   const [email, setEmail] = useState('')
@@ -192,13 +197,6 @@ export function AuthPortalContent({ user, initialPortal = 'Campus Connect', onNo
     inquiries: [],
     services: [],
   })
-
-  useEffect(() => {
-    setActivePortal(initialPortal)
-    if (user) {
-      setTab(initialPortal === 'Digital Services' ? 'services' : 'submissions')
-    }
-  }, [initialPortal, user])
 
   useEffect(() => {
     if (!user) return
