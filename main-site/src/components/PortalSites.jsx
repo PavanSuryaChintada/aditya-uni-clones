@@ -11,6 +11,7 @@ import {
   CreditCard,
   Bell,
   User,
+  Lock,
   CheckCircle2,
   Wifi,
   IdCard,
@@ -22,9 +23,18 @@ import {
   Sparkles,
   ExternalLink,
   Award,
+  X,
 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
-import { AdityaSunSeal } from './BrandAssets'
+import {
+  AdityaSunSeal,
+  CampusConnectBrandTop,
+  CampusConnectCircuitLogo,
+  CampusConnectWaves,
+} from './BrandAssets'
+
+const CC_ILLUSTRATION_URL =
+  'https://anjxmbyuylvrkncgtuyl.supabase.co/storage/v1/object/public/aditya-uploads/campus/campus-connect-illustration.jpg'
 
 function makeRef(prefix) {
   const rand =
@@ -348,6 +358,438 @@ function FullPortalAuthCard({
 }
 
 /* =====================================================================
+   EXACT CAMPUS CONNECT LOGIN PAGE REPLICA (MATCHES SCREENSHOT 1)
+   ===================================================================== */
+function CampusConnectExactLogin({ user, onBack, onNotify }) {
+  const [role, setRole] = useState('parent') // 'parent' | 'student' | 'employee'
+  const [mode, setMode] = useState('login') // 'login' | 'signup' | 'reset'
+  const [identifier, setIdentifier] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPass, setShowPass] = useState(false)
+  const [email, setEmail] = useState('')
+  const [fullName, setFullName] = useState('')
+  const [rollNo, setRollNo] = useState('')
+  const [phone, setPhone] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [imgSrc, setImgSrc] = useState(CC_ILLUSTRATION_URL)
+
+  // Bottom bar modals: Terms and Conditions & Online payment without login
+  const [showTerms, setShowTerms] = useState(false)
+  const [showQuickPay, setShowQuickPay] = useState(false)
+  const [payForm, setPayForm] = useState({
+    roll_no: '',
+    student_name: '',
+    email: '',
+    fee_head: 'Tuition Fee',
+    amount: '2500',
+  })
+  const [payRef, setPayRef] = useState('')
+  const [payLoading, setPayLoading] = useState(false)
+
+  if (user) return null
+
+  const handleLogin = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+    try {
+      const resolvedEmail = await resolveIdentifierToEmail(identifier)
+      if (!resolvedEmail) {
+        throw new Error('No account found for that User ID / Roll No. Try your email or register.')
+      }
+      const { error } = await supabase.auth.signInWithPassword({
+        email: resolvedEmail,
+        password,
+      })
+      if (error) throw error
+      onNotify?.({
+        type: 'success',
+        title: 'Welcome to Campus Connect',
+        message: `Signed in as ${resolvedEmail}.`,
+      })
+    } catch (err) {
+      onNotify?.({ type: 'error', title: 'Login Failed', message: err.message })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleSignup = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+    try {
+      const dbRole = role === 'employee' ? 'faculty' : role
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim().toLowerCase(),
+        password,
+        options: {
+          data: {
+            full_name: fullName.trim(),
+            phone: phone.trim(),
+            role: dbRole,
+            roll_or_app_no: rollNo.trim(),
+          },
+        },
+      })
+      if (error) throw error
+      onNotify?.({
+        type: 'success',
+        title: data?.session ? 'Account Created & Signed In' : 'Account Created',
+        message: data?.session ? 'Welcome to Campus Connect!' : 'You can now log in.',
+      })
+      if (!data?.session) {
+        setIdentifier(email.trim())
+        setMode('login')
+      }
+    } catch (err) {
+      onNotify?.({ type: 'error', title: 'Sign Up Failed', message: err.message })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleReset = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim())
+      if (error) throw error
+      onNotify?.({ type: 'info', title: 'Reset Link Sent', message: 'Check your email inbox.' })
+    } catch (err) {
+      onNotify?.({ type: 'error', title: 'Error', message: err.message })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleQuickPaySubmit = async (e) => {
+    e.preventDefault()
+    setPayLoading(true)
+    try {
+      const ref = makeRef('PAY')
+      const { error } = await supabase.from('contact_inquiries').insert({
+        full_name: payForm.student_name.trim(),
+        email: payForm.email.trim(),
+        inquiry_type: 'Fee Payment',
+        department: 'Accounts & Finance',
+        subject: `Online Payment Ref ${ref} — ${payForm.roll_no.trim()}`,
+        preferred_contact: 'Email',
+        urgency_level: 3,
+        message: `Quick payment request without login. Roll No: ${payForm.roll_no}, Fee Head: ${payForm.fee_head}, Amount: ₹${payForm.amount}.`,
+        consent_accepted: true,
+      })
+      if (error) throw error
+      setPayRef(ref)
+      onNotify?.({ type: 'success', title: 'Payment Request Logged', message: `Ref ${ref} saved to Supabase.` })
+    } catch (err) {
+      onNotify?.({ type: 'error', title: 'Error', message: err.message })
+    } finally {
+      setPayLoading(false)
+    }
+  }
+
+  const fillDemo = (target) => {
+    setMode('login')
+    setRole(target === 'employee' ? 'employee' : 'student')
+    setIdentifier(target === 'employee' ? 'AU-FAC-104' : '24A91A0501')
+    setPassword('Password@2026')
+  }
+
+  return (
+    <div className="cc-exact-page">
+      {/* Top-left Aditya University Logo */}
+      <header className="cc-exact-header">
+        <button type="button" className="cc-home-btn" onClick={onBack} aria-label="Back to Aditya University">
+          <CampusConnectBrandTop />
+        </button>
+      </header>
+
+      {/* Center 3-column exact composition */}
+      <main className="cc-exact-main">
+        <div className="cc-exact-left">
+          <CampusConnectCircuitLogo />
+        </div>
+
+        <div className="cc-exact-center">
+          <img
+            src={imgSrc}
+            alt="Students collaborating on Aditya Campus Connect"
+            className="cc-exact-illustration"
+            onError={() => {
+              if (imgSrc !== '/images/campus-connect-illustration.jpg') {
+                setImgSrc('/images/campus-connect-illustration.jpg')
+              }
+            }}
+          />
+        </div>
+
+        <div className="cc-exact-right">
+          <div className="cc-exact-login-card">
+            <h1 className="cc-login-heading">
+              {mode === 'login' ? 'LOGIN' : mode === 'signup' ? 'REGISTER' : 'RESET PASSWORD'}
+            </h1>
+            <div className="cc-login-divider" />
+
+            {/* Exact 3 inline radio buttons: Parent · Student · Employee */}
+            <div className="cc-radio-row" role="radiogroup" aria-label="Login role">
+              {[
+                { key: 'parent', label: 'Parent' },
+                { key: 'student', label: 'Student' },
+                { key: 'employee', label: 'Employee' },
+              ].map((item) => (
+                <label
+                  key={item.key}
+                  className={`cc-radio-item ${role === item.key ? 'is-selected' : ''}`}
+                >
+                  <input
+                    type="radio"
+                    name="cc-login-role"
+                    value={item.key}
+                    checked={role === item.key}
+                    onChange={() => setRole(item.key)}
+                  />
+                  <span className="cc-radio-dot" aria-hidden="true" />
+                  <span className="cc-radio-label">{item.label}</span>
+                </label>
+              ))}
+            </div>
+
+            {mode === 'login' && (
+              <form className="cc-exact-form" onSubmit={handleLogin}>
+                <div className="cc-addon-field">
+                  <span className="cc-addon-icon is-blue" aria-hidden="true">
+                    <User size={17} strokeWidth={2.2} fill="#1E88E5" />
+                  </span>
+                  <input
+                    type="text"
+                    required
+                    aria-label="User ID, Roll Number, or Email"
+                    placeholder={
+                      role === 'employee'
+                        ? 'Employee ID or Email'
+                        : role === 'parent'
+                          ? 'Parent ID, Roll No or Email'
+                          : 'Roll Number or Email'
+                    }
+                    value={identifier}
+                    onChange={(e) => setIdentifier(e.target.value)}
+                  />
+                </div>
+
+                <div className="cc-addon-field">
+                  <span className="cc-addon-icon is-green" aria-hidden="true">
+                    <Lock size={16} strokeWidth={2.2} />
+                  </span>
+                  <input
+                    type={showPass ? 'text' : 'password'}
+                    required
+                    aria-label="Password"
+                    placeholder="Password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="cc-pw-eye"
+                    onClick={() => setShowPass((s) => !s)}
+                    aria-label={showPass ? 'Hide password' : 'Show password'}
+                  >
+                    {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
+                  </button>
+                </div>
+
+                <div className="cc-auth-status-line">
+                  <ShieldCheck size={16} />
+                  <span>Secured by Supabase Auth</span>
+                </div>
+
+                <button type="submit" className="cc-submit-btn" disabled={loading}>
+                  {loading ? 'SIGNING IN…' : 'LOGIN'}
+                </button>
+              </form>
+            )}
+
+            {mode === 'signup' && (
+              <form className="cc-exact-form" onSubmit={handleSignup}>
+                <input
+                  className="cc-plain-input"
+                  type="text"
+                  required
+                  placeholder="Full Name"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                />
+                <input
+                  className="cc-plain-input"
+                  type="text"
+                  placeholder={role === 'employee' ? 'Employee ID (e.g. AU-FAC-105)' : 'Roll Number (e.g. 24A91A0512)'}
+                  value={rollNo}
+                  onChange={(e) => setRollNo(e.target.value)}
+                />
+                <input
+                  className="cc-plain-input"
+                  type="tel"
+                  placeholder="Mobile Number"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+                <input
+                  className="cc-plain-input"
+                  type="email"
+                  required
+                  placeholder="Email Address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+                <input
+                  className="cc-plain-input"
+                  type="password"
+                  required
+                  minLength={6}
+                  placeholder="Password (min 6 chars)"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button type="submit" className="cc-submit-btn" disabled={loading}>
+                  {loading ? 'CREATING…' : 'CREATE ACCOUNT'}
+                </button>
+              </form>
+            )}
+
+            {mode === 'reset' && (
+              <form className="cc-exact-form" onSubmit={handleReset}>
+                <input
+                  className="cc-plain-input"
+                  type="email"
+                  required
+                  placeholder="Registered Email Address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+                <button type="submit" className="cc-submit-btn" disabled={loading}>
+                  {loading ? 'SENDING…' : 'SEND RESET LINK'}
+                </button>
+              </form>
+            )}
+
+            <div className="cc-card-foot-links">
+              <button type="button" onClick={() => setMode(mode === 'signup' ? 'login' : 'signup')}>
+                {mode === 'signup' ? 'Back to Login' : 'Create Account'}
+              </button>
+              <button type="button" onClick={() => setMode(mode === 'reset' ? 'login' : 'reset')}>
+                {mode === 'reset' ? 'Back to Login' : 'Forgot Password?'}
+              </button>
+            </div>
+            <div className="cc-demo-links">
+              <span>Demo:</span>
+              <button type="button" onClick={() => fillDemo('student')}>Student (24A91A0501)</button>
+              <button type="button" onClick={() => fillDemo('employee')}>Employee (AU-FAC-104)</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {/* Bottom flowing blue waves & orange links matching screenshot */}
+      <footer className="cc-exact-footer">
+        <CampusConnectWaves />
+        <div className="cc-exact-footer-links">
+          <button type="button" onClick={() => setShowTerms(true)}>
+            Terms and Conditions
+          </button>
+          <button type="button" onClick={() => { setPayRef(''); setShowQuickPay(true) }}>
+            Online payment without login
+          </button>
+        </div>
+      </footer>
+
+      {/* Terms and Conditions Modal */}
+      {showTerms && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" onClick={() => setShowTerms(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div>
+                <h2>Terms and Conditions</h2>
+                <p>Aditya University — Campus Connect Portal</p>
+              </div>
+              <button type="button" className="modal-close" onClick={() => setShowTerms(false)} aria-label="Close">
+                <X size={20} />
+              </button>
+            </div>
+            <div className="modal-body cc-terms-body">
+              <p>Access to Campus Connect is restricted to authorized students, parents/guardians, and employees of Aditya University, Surampalem.</p>
+              <p>Users are responsible for maintaining the confidentiality of their credentials and logging out after completing their session on shared devices.</p>
+              <p>Online fee payment references submitted through the portal are logged securely in Supabase for verification by the Accounts &amp; Finance office.</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Online Payment Without Login Modal */}
+      {showQuickPay && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" onClick={() => setShowQuickPay(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div>
+                <h2>Online Payment Without Login</h2>
+                <p>Submit a quick fee payment reference saved to Supabase</p>
+              </div>
+              <button type="button" className="modal-close" onClick={() => setShowQuickPay(false)} aria-label="Close">
+                <X size={20} />
+              </button>
+            </div>
+            <div className="modal-body">
+              {payRef ? (
+                <div className="submission-success">
+                  <CheckCircle2 size={38} className="success-icon" />
+                  <h3>Fee Payment Request Recorded</h3>
+                  <div className="ref-badge"><span>Reference</span><strong>{payRef}</strong></div>
+                  <button type="button" className="btn-navy" onClick={() => setShowQuickPay(false)}>Done</button>
+                </div>
+              ) : (
+                <form className="au-form" onSubmit={handleQuickPaySubmit}>
+                  <div className="form-grid">
+                    <div className="form-field">
+                      <label htmlFor="qp-roll">Student Roll Number *</label>
+                      <input id="qp-roll" type="text" required placeholder="e.g. 24A91A0501" value={payForm.roll_no} onChange={(e) => setPayForm({ ...payForm, roll_no: e.target.value })} />
+                    </div>
+                    <div className="form-field">
+                      <label htmlFor="qp-name">Student Name *</label>
+                      <input id="qp-name" type="text" required value={payForm.student_name} onChange={(e) => setPayForm({ ...payForm, student_name: e.target.value })} />
+                    </div>
+                    <div className="form-field">
+                      <label htmlFor="qp-email">Email for Receipt *</label>
+                      <input id="qp-email" type="email" required value={payForm.email} onChange={(e) => setPayForm({ ...payForm, email: e.target.value })} />
+                    </div>
+                    <div className="form-field">
+                      <label htmlFor="qp-head">Fee Head</label>
+                      <select id="qp-head" value={payForm.fee_head} onChange={(e) => setPayForm({ ...payForm, fee_head: e.target.value })}>
+                        <option value="Tuition Fee">Tuition Fee</option>
+                        <option value="Examination Fee">Examination Fee</option>
+                        <option value="Hostel & Dining Fee">Hostel &amp; Dining Fee</option>
+                        <option value="Transport Fee">Transport Fee</option>
+                      </select>
+                    </div>
+                    <div className="form-field form-span-2">
+                      <label htmlFor="qp-amt">Amount (INR) *</label>
+                      <input id="qp-amt" type="number" min="100" required value={payForm.amount} onChange={(e) => setPayForm({ ...payForm, amount: e.target.value })} />
+                    </div>
+                  </div>
+                  <div className="form-actions">
+                    <span className="auth-note">Logged to Supabase</span>
+                    <button type="submit" className="btn-navy" disabled={payLoading}>
+                      {payLoading ? 'Processing…' : 'Proceed to Pay'}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* =====================================================================
    1. AUS | CAMPUS CONNECT PORTAL
    ===================================================================== */
 export function CampusConnectSite({ user, onBack, onNotify, onNavigate }) {
@@ -418,25 +860,10 @@ export function CampusConnectSite({ user, onBack, onNotify, onNavigate }) {
 
   if (!user) {
     return (
-      <FullPortalAuthCard
-        portalTag="AUS | Campus Connect"
-        portalTitle="Campus Connect"
-        portalDesc="Unified student, faculty, and parent ERP portal for attendance, semester results, fee ledger, circulars, and academic records."
-        accentClass="is-campus"
-        defaultRole="student"
+      <CampusConnectExactLogin
         user={user}
         onBack={onBack}
         onNotify={onNotify}
-        extraSideContent={
-          <a
-            href="https://info.aec.edu.in/aus/default.aspx"
-            target="_blank"
-            rel="noreferrer"
-            className="official-ext-link"
-          >
-            Official external Campus Connect <ExternalLink size={13} />
-          </a>
-        }
       />
     )
   }

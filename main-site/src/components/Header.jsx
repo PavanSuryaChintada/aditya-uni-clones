@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Search, ChevronDown, GraduationCap, MonitorCog, FileCheck2 } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { AdityaLogoMark, NaacBadge } from './BrandAssets'
 import { NAV_ITEMS } from '../data/fallbackData'
 
@@ -75,7 +75,7 @@ export function Header({
               )
             })}
 
-            {/* Exact Login dropdown matching adityauniversity.in: Campus Connect & Digital Services */}
+            {/* Exact gold-bordered Login button & 2-item dropdown matching screenshot */}
             <div
               className={`login-dropdown-wrap ${loginOpen ? 'is-open' : ''}`}
               ref={dropdownRef}
@@ -84,14 +84,13 @@ export function Header({
             >
               <button
                 type="button"
-                className="nav-login-btn"
+                className={`nav-login-btn ${loginOpen ? 'is-open' : ''}`}
                 onClick={() => setLoginOpen((o) => !o)}
                 aria-expanded={loginOpen}
                 aria-haspopup="menu"
                 title={user ? `Signed in as ${user.email}` : 'Login Portals'}
               >
                 {user ? 'Portal' : 'Login'}
-                <ChevronDown size={13} className="login-caret" />
               </button>
 
               {loginOpen && (
@@ -101,33 +100,15 @@ export function Header({
                     role="menuitem"
                     onClick={() => pickPortal('Campus Connect')}
                   >
-                    <GraduationCap size={16} />
-                    <div>
-                      <strong>Campus Connect</strong>
-                      <small>Student, Faculty &amp; ERP Login</small>
-                    </div>
+                    Campus Connect
                   </button>
+                  <span className="login-menu-divider" aria-hidden="true" />
                   <button
                     type="button"
                     role="menuitem"
                     onClick={() => pickPortal('Digital Services')}
                   >
-                    <MonitorCog size={16} />
-                    <div>
-                      <strong>Digital Services</strong>
-                      <small>IT, Wi-Fi, Library &amp; Transcripts</small>
-                    </div>
-                  </button>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => pickPortal('Applicant Portal')}
-                  >
-                    <FileCheck2 size={16} />
-                    <div>
-                      <strong>Applicant Portal</strong>
-                      <small>Track Admissions &amp; Visits</small>
-                    </div>
+                    Digital Services
                   </button>
                 </div>
               )}
