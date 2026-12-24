@@ -1,4 +1,3 @@
-import { FileText } from 'lucide-react'
 import heroCampus from '../assets/hero-campus.jpg'
 import { AuthCard } from './AuthCard'
 
@@ -10,7 +9,6 @@ export function HeroSection({
   selectedProgramPreset,
   programPresetKey,
   onAuthSuccess,
-  onOpenBrochure,
 }) {
   return (
     <section
@@ -42,15 +40,6 @@ export function HeroSection({
           />
         </div>
       </div>
-
-      <button
-        type="button"
-        className="download-brochure-fab"
-        onClick={onOpenBrochure}
-      >
-        <FileText size={16} strokeWidth={2.2} />
-        <span>Download Brochure</span>
-      </button>
     </section>
   )
 }

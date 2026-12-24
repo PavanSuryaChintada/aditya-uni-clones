@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
+import { FileText } from 'lucide-react'
 import { Header } from './components/Header'
 import { HeroSection } from './components/HeroSection'
-import { ProgramsSection } from './components/ProgramsSection'
+import { LandingSections } from './components/LandingSections'
 import { BrochureModal } from './components/BrochureModal'
 import { ApplicationPortal } from './components/ApplicationPortal'
 import { supabase } from './lib/supabase'
@@ -13,7 +14,10 @@ export function App() {
   const [cities, setCities] = useState([])
   const [programs, setPrograms] = useState([])
   const [specializations, setSpecializations] = useState([])
-  const [stats, setStats] = useState([])
+  const [programTabs, setProgramTabs] = useState([])
+  const [rankings, setRankings] = useState([])
+  const [placementStats, setPlacementStats] = useState([])
+  const [testimonials, setTestimonials] = useState([])
   const [showBrochure, setShowBrochure] = useState(false)
   const [selectedProgramPreset, setSelectedProgramPreset] = useState(null)
   const [programPresetKey, setProgramPresetKey] = useState(0)
@@ -22,23 +26,29 @@ export function App() {
   const [activeRegistration, setActiveRegistration] = useState(null)
   const [activeApplication, setActiveApplication] = useState(null)
 
-  // Load reference tables live from Supabase
+  // Load reference & content tables live from Supabase
   useEffect(() => {
     async function loadCatalog() {
       if (!supabase) return
-      const [stRes, ctRes, pgRes, spRes, statsRes] = await Promise.all([
+      const [stRes, ctRes, pgRes, spRes, tabsRes, rkRes, plRes, tmRes] = await Promise.all([
         supabase.from('apply_states').select('id, code, name').eq('is_active', true).order('name'),
         supabase.from('apply_cities').select('id, state_id, name').eq('is_active', true).order('name'),
         supabase.from('apply_programs').select('*').eq('is_active', true).order('sort_order'),
         supabase.from('apply_specializations').select('*').eq('is_active', true).order('name'),
-        supabase.from('university_stats').select('*').limit(4),
+        supabase.from('apply_program_tabs').select('*').eq('is_active', true).order('sort_order'),
+        supabase.from('apply_rankings').select('*').eq('is_active', true).order('sort_order'),
+        supabase.from('apply_placement_stats').select('*').eq('is_active', true).order('sort_order'),
+        supabase.from('apply_testimonials').select('*').eq('is_active', true).order('sort_order'),
       ])
 
       if (stRes.data) setStates(stRes.data)
       if (ctRes.data) setCities(ctRes.data)
       if (pgRes.data) setPrograms(pgRes.data)
       if (spRes.data) setSpecializations(spRes.data)
-      if (statsRes.data) setStats(statsRes.data)
+      if (tabsRes.data) setProgramTabs(tabsRes.data)
+      if (rkRes.data) setRankings(rkRes.data)
+      if (plRes.data) setPlacementStats(plRes.data)
+      if (tmRes.data) setTestimonials(tmRes.data)
     }
 
     loadCatalog()
@@ -99,12 +109,14 @@ export function App() {
     setSelectedProgramPreset(programId)
     setProgramPresetKey((k) => k + 1)
     setViewMode('landing')
-    const el = document.getElementById('apply-form')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
+    setTimeout(() => {
+      const el = document.getElementById('apply-form')
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    }, 40)
   }
 
   return (
@@ -133,15 +145,28 @@ export function App() {
             selectedProgramPreset={selectedProgramPreset}
             programPresetKey={programPresetKey}
             onAuthSuccess={handleAuthSuccess}
+          />
+          <LandingSections
+            programTabs={programTabs}
+            rankings={rankings}
+            placementStats={placementStats}
+            testimonials={testimonials}
+            programs={programs}
+            onSelectProgram={handleSelectProgramFromCatalog}
             onOpenBrochure={() => setShowBrochure(true)}
           />
-          <ProgramsSection
-            programs={programs}
-            specializations={specializations}
-            stats={stats}
-            onSelectProgram={handleSelectProgramFromCatalog}
-          />
         </main>
+      )}
+
+      {viewMode === 'landing' && (
+        <button
+          type="button"
+          className="download-brochure-fixed"
+          onClick={() => setShowBrochure(true)}
+        >
+          <FileText size={16} strokeWidth={2.2} />
+          <span>Download Brochure</span>
+        </button>
       )}
 
       {showBrochure && (
