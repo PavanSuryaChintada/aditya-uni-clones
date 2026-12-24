@@ -27,6 +27,9 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 | payments-site ✅ | https://payments.adityauniversty.in |
 | blooddonation-site ✅ | https://blooddonation.adityauniversty.in |
 | q-cert-site | https://q-cert.adityauniversty.in |
+| aic-site | https://aic.adityauniversty.in |
+| digitalservices-site | https://digitalservices.adityauniversty.in |
+| itsupport-site | https://itsupport.adityauniversty.in |
 
 ## Project Details
 
@@ -55,6 +58,9 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 - **myhub-site**: Student service hub
 - **payments-site** ✅: Fee payment gateway
 - **blooddonation-site** ✅: Blood donation portal (Red theme)
+- **aic-site**: AI / AIC portal (`aic.adityauniversty.in`)
+- **digitalservices-site**: Digital Services portal (`digitalservices.adityauniversty.in`)
+- **itsupport-site**: IT Support portal (`itsupport.adityauniversty.in`)
 
 ## Local Development
 
