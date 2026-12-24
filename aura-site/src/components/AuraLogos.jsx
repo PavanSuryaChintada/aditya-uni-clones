@@ -47,49 +47,18 @@ export function AdityaCornerLogo() {
 export function AuraKnotLogo() {
   return (
     <div className="aura-knot-wrap" aria-label="Aura">
-      <svg width="76" height="76" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="auraWarm" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#F59E0B" />
-            <stop offset="55%" stopColor="#F06A24" />
-            <stop offset="100%" stopColor="#E14F43" />
-          </linearGradient>
-          <linearGradient id="auraCool" x1="85" y1="15" x2="15" y2="85" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#38BDF8" />
-            <stop offset="55%" stopColor="#0284C7" />
-            <stop offset="100%" stopColor="#6366F1" />
-          </linearGradient>
-        </defs>
-        {/* Top-left to bottom-right intertwined loop */}
-        <path
-          d="M50 14 C62 14, 62 36, 50 50 C38 64, 38 86, 50 86 C62 86, 62 64, 50 50 C38 36, 38 14, 50 14 Z"
-          stroke="url(#auraWarm)"
-          strokeWidth="7.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          transform="rotate(-40 50 50)"
-        />
-        {/* Top-right to bottom-left intertwined loop */}
-        <path
-          d="M50 14 C62 14, 62 36, 50 50 C38 64, 38 86, 50 86 C62 86, 62 64, 50 50 C38 36, 38 14, 50 14 Z"
-          stroke="url(#auraCool)"
-          strokeWidth="7.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          transform="rotate(40 50 50)"
-        />
-        {/* Warm foreground weave arc */}
-        <path
-          d="M30 33 C42 20, 64 25, 68 42"
-          stroke="url(#auraWarm)"
-          strokeWidth="7.5"
-          strokeLinecap="round"
-        />
-        {/* Cool highlight spark */}
-        <circle cx="50" cy="50" r="6" fill="#38BDF8" fillOpacity="0.85" />
-      </svg>
-
-      <span className="aura-wordmark">aura</span>
+      <img
+        src="/images/aura.png"
+        alt="Aura emblem"
+        className="aura-logo-emblem"
+        width="68"
+        height="68"
+      />
+      <img
+        src="/images/aura%20txt.png"
+        alt="aura"
+        className="aura-logo-wordmark-img"
+      />
     </div>
   )
 }
