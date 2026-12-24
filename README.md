@@ -1,6 +1,6 @@
 # Aditya University Subdomain Clones
 
-This repository contains 20 React projects (built with Vite) that clone the Aditya University subdomains with their respective color palettes and layouts.
+This repository contains 28 React projects (built with Vite) that clone the Aditya University subdomains with their respective color palettes and layouts.
 
 ## Deployed URLs
 
@@ -30,6 +30,10 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 | aic-site ✅ | https://aic.adityauniversty.in |
 | digitalservices-site ✅ | https://digitalservices.adityauniversty.in |
 | itsupport-site | https://itsupport.adityauniversty.in |
+| careers-site ✅ | https://careers.adityauniversty.in |
+| apps-site | https://apps.adityauniversty.in |
+| events-site | https://events.adityauniversty.in |
+| hackathon-site | https://hackathon.adityauniversty.in |
 
 ## Project Details
 
@@ -61,6 +65,10 @@ This repository contains 20 React projects (built with Vite) that clone the Adit
 - **aic-site** ✅: AI / AIC portal (`aic.adityauniversty.in`)
 - **digitalservices-site** ✅: Digital Services portal (`digitalservices.adityauniversty.in`)
 - **itsupport-site**: IT Support portal (`itsupport.adityauniversty.in`)
+- **careers-site** ✅: Careers portal
+- **apps-site**: Campus apps directory portal
+- **events-site**: University events portal
+- **hackathon-site**: Hackathon portal
 
 ## Local Development
 
