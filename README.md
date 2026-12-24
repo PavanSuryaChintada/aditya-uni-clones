@@ -33,7 +33,7 @@ This repository contains 28 React projects (built with Vite) that clone the Adit
 | careers-site ✅ | https://careers.adityauniversty.in |
 | apps-site ✅ | https://apps.adityauniversty.in |
 | events-site ✅ | https://events.adityauniversty.in |
-| hackathon-site | https://hackathon.adityauniversty.in |
+| hackathon-site ✅ | https://hackathon.adityauniversty.in |
 
 ## Project Details
 
@@ -68,7 +68,7 @@ This repository contains 28 React projects (built with Vite) that clone the Adit
 - **careers-site** ✅: Careers portal
 - **apps-site** ✅: Campus apps directory portal
 - **events-site** ✅: University events portal
-- **hackathon-site**: Hackathon portal
+- **hackathon-site** ✅: Hackathon portal
 
 ## Local Development
 
