@@ -1,121 +1,155 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Header } from './components/Header'
+import { HeroSection } from './components/HeroSection'
+import { ProgramsSection } from './components/ProgramsSection'
+import { BrochureModal } from './components/BrochureModal'
+import { ApplicationPortal } from './components/ApplicationPortal'
+import { supabase } from './lib/supabase'
 
-function App() {
-  const [step, setStep] = useState(1)
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    program: '',
-    education: ''
-  })
+const STORAGE_KEY = 'au_apply_active_applicant'
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    alert('Application submitted successfully!')
+export function App() {
+  const [states, setStates] = useState([])
+  const [cities, setCities] = useState([])
+  const [programs, setPrograms] = useState([])
+  const [specializations, setSpecializations] = useState([])
+  const [stats, setStats] = useState([])
+  const [showBrochure, setShowBrochure] = useState(false)
+  const [selectedProgramPreset, setSelectedProgramPreset] = useState(null)
+  const [programPresetKey, setProgramPresetKey] = useState(0)
+
+  const [viewMode, setViewMode] = useState('landing') // 'landing' | 'portal'
+  const [activeRegistration, setActiveRegistration] = useState(null)
+  const [activeApplication, setActiveApplication] = useState(null)
+
+  // Load reference tables live from Supabase
+  useEffect(() => {
+    async function loadCatalog() {
+      if (!supabase) return
+      const [stRes, ctRes, pgRes, spRes, statsRes] = await Promise.all([
+        supabase.from('apply_states').select('id, code, name').eq('is_active', true).order('name'),
+        supabase.from('apply_cities').select('id, state_id, name').eq('is_active', true).order('name'),
+        supabase.from('apply_programs').select('*').eq('is_active', true).order('sort_order'),
+        supabase.from('apply_specializations').select('*').eq('is_active', true).order('name'),
+        supabase.from('university_stats').select('*').limit(4),
+      ])
+
+      if (stRes.data) setStates(stRes.data)
+      if (ctRes.data) setCities(ctRes.data)
+      if (pgRes.data) setPrograms(pgRes.data)
+      if (spRes.data) setSpecializations(spRes.data)
+      if (statsRes.data) setStats(statsRes.data)
+    }
+
+    loadCatalog()
+  }, [])
+
+  // Restore saved applicant session if present
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY)
+      if (!raw || !supabase) return
+      const parsed = JSON.parse(raw)
+      if (!parsed?.id) return
+
+      supabase
+        .from('apply_registrations')
+        .select('*')
+        .eq('id', parsed.id)
+        .maybeSingle()
+        .then(async ({ data: reg }) => {
+          if (reg) {
+            setActiveRegistration(reg)
+            const { data: appRow } = await supabase
+              .from('apply_applications')
+              .select('*')
+              .eq('registration_id', reg.id)
+              .maybeSingle()
+            setActiveApplication(appRow || null)
+          } else {
+            localStorage.removeItem(STORAGE_KEY)
+          }
+        })
+    } catch {
+      localStorage.removeItem(STORAGE_KEY)
+    }
+  }, [])
+
+  const handleAuthSuccess = (reg, appRow) => {
+    setActiveRegistration(reg)
+    setActiveApplication(appRow || null)
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ id: reg.id, application_no: reg.application_no }))
+    } catch {
+      // ignore storage quota errors
+    }
+    setViewMode('portal')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleLogout = () => {
+    setActiveRegistration(null)
+    setActiveApplication(null)
+    setViewMode('landing')
+    localStorage.removeItem(STORAGE_KEY)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleSelectProgramFromCatalog = (programId) => {
+    setSelectedProgramPreset(programId)
+    setProgramPresetKey((k) => k + 1)
+    setViewMode('landing')
+    const el = document.getElementById('apply-form')
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
   }
 
   return (
-    <div className="app">
-      <div className="header">
-        <h1>Aditya University Admissions</h1>
-        <p>Apply for UG/PG Programs</p>
-      </div>
+    <div className="site-shell">
+      <Header
+        activeApplicant={activeRegistration}
+        onOpenPortal={() => setViewMode('portal')}
+      />
 
-      <div className="progress-bar">
-        <div className={`step ${step >= 1 ? 'active' : ''}`}>1</div>
-        <div className={`step ${step >= 2 ? 'active' : ''}`}>2</div>
-        <div className={`step ${step >= 3 ? 'active' : ''}`}>3</div>
-      </div>
+      {viewMode === 'portal' && activeRegistration ? (
+        <ApplicationPortal
+          key={activeRegistration.id}
+          registration={activeRegistration}
+          application={activeApplication}
+          onBackHome={() => setViewMode('landing')}
+          onLogout={handleLogout}
+          onApplicationUpdated={(updated) => setActiveApplication(updated)}
+        />
+      ) : (
+        <main>
+          <HeroSection
+            states={states}
+            cities={cities}
+            programs={programs}
+            specializations={specializations}
+            selectedProgramPreset={selectedProgramPreset}
+            programPresetKey={programPresetKey}
+            onAuthSuccess={handleAuthSuccess}
+            onOpenBrochure={() => setShowBrochure(true)}
+          />
+          <ProgramsSection
+            programs={programs}
+            specializations={specializations}
+            stats={stats}
+            onSelectProgram={handleSelectProgramFromCatalog}
+          />
+        </main>
+      )}
 
-      <div className="form-card">
-        <form onSubmit={handleSubmit}>
-          {step === 1 && (
-            <div className="form-step">
-              <h2>Personal Information</h2>
-              <input
-                type="text"
-                placeholder="First Name"
-                value={formData.firstName}
-                onChange={(e) => setFormData({...formData, firstName: e.target.value})}
-                required
-              />
-              <input
-                type="text"
-                placeholder="Last Name"
-                value={formData.lastName}
-                onChange={(e) => setFormData({...formData, lastName: e.target.value})}
-                required
-              />
-              <input
-                type="email"
-                placeholder="Email Address"
-                value={formData.email}
-                onChange={(e) => setFormData({...formData, email: e.target.value})}
-                required
-              />
-              <input
-                type="tel"
-                placeholder="Phone Number"
-                value={formData.phone}
-                onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                required
-              />
-              <button type="button" onClick={() => setStep(2)} className="btn-next">Next</button>
-            </div>
-          )}
-
-          {step === 2 && (
-            <div className="form-step">
-              <h2>Academic Details</h2>
-              <select
-                value={formData.program}
-                onChange={(e) => setFormData({...formData, program: e.target.value})}
-                required
-              >
-                <option value="">Select Program</option>
-                <option value="btech">B.Tech</option>
-                <option value="mtech">M.Tech</option>
-                <option value="mba">MBA</option>
-                <option value="phd">PhD</option>
-              </select>
-              <select
-                value={formData.education}
-                onChange={(e) => setFormData({...formData, education: e.target.value})}
-                required
-              >
-                <option value="">Highest Qualification</option>
-                <option value="10th">10th Class</option>
-                <option value="12th">12th Class</option>
-                <option value="degree">Bachelor's Degree</option>
-                <option value="master">Master's Degree</option>
-              </select>
-              <div className="button-group">
-                <button type="button" onClick={() => setStep(1)} className="btn-back">Back</button>
-                <button type="button" onClick={() => setStep(3)} className="btn-next">Next</button>
-              </div>
-            </div>
-          )}
-
-          {step === 3 && (
-            <div className="form-step">
-              <h2>Review & Submit</h2>
-              <div className="review">
-                <p><strong>Name:</strong> {formData.firstName} {formData.lastName}</p>
-                <p><strong>Email:</strong> {formData.email}</p>
-                <p><strong>Phone:</strong> {formData.phone}</p>
-                <p><strong>Program:</strong> {formData.program}</p>
-                <p><strong>Education:</strong> {formData.education}</p>
-              </div>
-              <div className="button-group">
-                <button type="button" onClick={() => setStep(2)} className="btn-back">Back</button>
-                <button type="submit" className="btn-submit">Submit Application</button>
-              </div>
-            </div>
-          )}
-        </form>
-      </div>
+      {showBrochure && (
+        <BrochureModal
+          programs={programs}
+          onClose={() => setShowBrochure(false)}
+        />
+      )}
     </div>
   )
 }
