@@ -54,6 +54,22 @@ async function resolveIdentifierToEmail(raw) {
   return data
 }
 
+// Logs portal login/signup activity (NEVER stores passwords!)
+function logPortalAuth({ portal, role_selected, identifier, auth_status, user_id = null, note = null }) {
+  return supabase
+    .from('login_logs')
+    .insert({
+      portal,
+      role_selected,
+      identifier: (identifier || '').trim(),
+      user_id,
+      auth_status,
+      note,
+    })
+    .then(() => {})
+    .catch(() => {})
+}
+
 const DIGITAL_SERVICES_CATALOG = [
   { key: 'Wi-Fi / Portal Access', icon: Wifi, desc: 'Campus Wi-Fi onboarding, MAC registration & login help.' },
   { key: 'Knimbus E-Library Access', icon: BookOpen, desc: 'Digital library journals, IEEE & Scopus remote access.' },
@@ -97,13 +113,37 @@ function FullPortalAuthCard({
     try {
       const resolvedEmail = await resolveIdentifierToEmail(identifier)
       if (!resolvedEmail) {
+        await logPortalAuth({
+          portal: portalTitle,
+          role_selected: roleTab,
+          identifier,
+          auth_status: 'failed',
+          note: 'Identifier not found',
+        })
         throw new Error('No account found for that Roll Number / Employee ID. Try your email or create an account.')
       }
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data: authData, error } = await supabase.auth.signInWithPassword({
         email: resolvedEmail,
         password,
       })
-      if (error) throw error
+      if (error) {
+        await logPortalAuth({
+          portal: portalTitle,
+          role_selected: roleTab,
+          identifier,
+          auth_status: 'failed',
+          note: error.message,
+        })
+        throw error
+      }
+      await logPortalAuth({
+        portal: portalTitle,
+        role_selected: roleTab,
+        identifier,
+        auth_status: 'success',
+        user_id: authData?.user?.id || null,
+        note: resolvedEmail,
+      })
       onNotify?.({
         type: 'success',
         title: `Welcome to ${portalTitle}`,
@@ -396,13 +436,37 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
     try {
       const resolvedEmail = await resolveIdentifierToEmail(identifier)
       if (!resolvedEmail) {
-        throw new Error('No account found for that User ID / Roll No. Try your email or register.')
+        await logPortalAuth({
+          portal: 'Campus Connect',
+          role_selected: role,
+          identifier,
+          auth_status: 'failed',
+          note: 'Identifier not found',
+        })
+        throw new Error('No account found for that User ID / Roll No. Click "Create Account" below to register, or use Demo Student (24A91A0501).')
       }
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data: authData, error } = await supabase.auth.signInWithPassword({
         email: resolvedEmail,
         password,
       })
-      if (error) throw error
+      if (error) {
+        await logPortalAuth({
+          portal: 'Campus Connect',
+          role_selected: role,
+          identifier,
+          auth_status: 'failed',
+          note: error.message,
+        })
+        throw error
+      }
+      await logPortalAuth({
+        portal: 'Campus Connect',
+        role_selected: role,
+        identifier,
+        auth_status: 'success',
+        user_id: authData?.user?.id || null,
+        note: resolvedEmail,
+      })
       onNotify?.({
         type: 'success',
         title: 'Welcome to Campus Connect',
@@ -418,6 +482,7 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
 
   const handleSignup = async (e) => {
     e.preventDefault()
+    setAuthError('')
     setLoading(true)
     try {
       const dbRole = role === 'employee' ? 'faculty' : role
@@ -434,6 +499,14 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
         },
       })
       if (error) throw error
+      await logPortalAuth({
+        portal: 'Campus Connect',
+        role_selected: role,
+        identifier: rollNo.trim() || email.trim(),
+        auth_status: 'signup',
+        user_id: data?.user?.id || null,
+        note: email.trim().toLowerCase(),
+      })
       onNotify?.({
         type: 'success',
         title: data?.session ? 'Account Created & Signed In' : 'Account Created',
@@ -444,6 +517,7 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
         setMode('login')
       }
     } catch (err) {
+      setAuthError(err.message || 'Sign up failed.')
       onNotify?.({ type: 'error', title: 'Sign Up Failed', message: err.message })
     } finally {
       setLoading(false)
@@ -469,20 +543,18 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
     setPayLoading(true)
     try {
       const ref = makeRef('PAY')
-      const { error } = await supabase.from('contact_inquiries').insert({
-        full_name: payForm.student_name.trim(),
+      const { error } = await supabase.from('quick_payments').insert({
+        payment_ref: ref,
+        roll_no: payForm.roll_no.trim(),
+        student_name: payForm.student_name.trim(),
         email: payForm.email.trim(),
-        inquiry_type: 'Fee Payment',
-        department: 'Accounts & Finance',
-        subject: `Online Payment Ref ${ref} — ${payForm.roll_no.trim()}`,
-        preferred_contact: 'Email',
-        urgency_level: 3,
-        message: `Quick payment request without login. Roll No: ${payForm.roll_no}, Fee Head: ${payForm.fee_head}, Amount: ₹${payForm.amount}.`,
-        consent_accepted: true,
+        fee_head: payForm.fee_head,
+        amount: Number(payForm.amount),
+        status: 'Pending Verification',
       })
       if (error) throw error
       setPayRef(ref)
-      onNotify?.({ type: 'success', title: 'Payment Request Logged', message: `Ref ${ref} saved to Supabase.` })
+      onNotify?.({ type: 'success', title: 'Payment Request Saved', message: `Ref ${ref} saved to quick_payments.` })
     } catch (err) {
       onNotify?.({ type: 'error', title: 'Error', message: err.message })
     } finally {

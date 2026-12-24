@@ -436,6 +436,29 @@ CREATE TABLE IF NOT EXISTS public.digital_service_requests (
   created_at TIMESTAMPTZ DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS public.login_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  portal TEXT NOT NULL DEFAULT 'Campus Connect',
+  role_selected TEXT NOT NULL DEFAULT 'student',
+  identifier TEXT NOT NULL,
+  user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+  auth_status TEXT NOT NULL CHECK (auth_status IN ('success', 'failed', 'signup')),
+  note TEXT,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS public.quick_payments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  payment_ref TEXT UNIQUE NOT NULL,
+  roll_no TEXT NOT NULL,
+  student_name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  fee_head TEXT NOT NULL,
+  amount NUMERIC(10, 2) NOT NULL,
+  status TEXT DEFAULT 'Pending Verification',
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
 -- =====================================================================
 -- 3. AUTO-PROFILE TRIGGER ON AUTH SIGNUP
 -- =====================================================================
@@ -520,6 +543,16 @@ CREATE POLICY "public_insert_newsletter" ON public.newsletter_subscriptions FOR 
 ALTER TABLE public.search_logs ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "public_insert_search_logs" ON public.search_logs;
 CREATE POLICY "public_insert_search_logs" ON public.search_logs FOR INSERT TO anon, authenticated WITH CHECK (true);
+
+ALTER TABLE public.login_logs ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "public_insert_login_logs" ON public.login_logs;
+CREATE POLICY "public_insert_login_logs" ON public.login_logs FOR INSERT TO anon, authenticated WITH CHECK (true);
+DROP POLICY IF EXISTS "own_select_login_logs" ON public.login_logs;
+CREATE POLICY "own_select_login_logs" ON public.login_logs FOR SELECT TO authenticated USING (auth.uid() = user_id);
+
+ALTER TABLE public.quick_payments ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "public_insert_quick_payments" ON public.quick_payments;
+CREATE POLICY "public_insert_quick_payments" ON public.quick_payments FOR INSERT TO anon, authenticated WITH CHECK (true);
 
 ALTER TABLE public.chat_sessions ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "public_insert_chat_sessions" ON public.chat_sessions;
