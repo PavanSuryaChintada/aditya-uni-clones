@@ -2835,7 +2835,7 @@ button:disabled {
 .cc-exact-header {
   position: relative;
   z-index: 10;
-  padding: 18px 28px 0;
+  padding: 16px 24px 0;
 }
 
 .cc-home-btn {
@@ -2880,14 +2880,15 @@ button:disabled {
 .cc-exact-main {
   position: relative;
   z-index: 10;
-  max-width: 1320px;
+  max-width: 1360px;
   width: 100%;
   margin: 0 auto;
-  padding: 16px 44px 28px;
+  padding: 12px 52px 72px;
   display: grid;
-  grid-template-columns: 270px 1fr 370px;
+  grid-template-columns: 270px 1fr 375px;
   gap: 28px;
   align-items: center;
+  flex: 1;
 }
 
 .cc-exact-left {
@@ -2933,16 +2934,17 @@ button:disabled {
 
 .cc-exact-illustration {
   width: 100%;
-  max-width: 470px;
+  max-width: 500px;
   height: auto;
-  border-radius: 12px;
   mix-blend-mode: multiply;
   object-fit: contain;
 }
 
 .cc-exact-right {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
 .cc-exact-login-card {
@@ -2950,12 +2952,42 @@ button:disabled {
   z-index: 12;
   pointer-events: auto;
   width: 100%;
-  max-width: 370px;
-  background: #FBFDFF;
-  border: 1.4px solid #2A5C8E;
+  max-width: 375px;
+  background: rgba(251, 253, 255, 0.96);
+  border: 1.5px solid #2A5C8E;
   border-radius: 10px;
-  padding: 26px 24px 24px;
-  box-shadow: 0 10px 30px rgba(14, 59, 99, 0.08);
+  padding: 28px 26px 38px;
+  box-shadow: 0 8px 24px rgba(14, 59, 99, 0.06);
+}
+
+.cc-under-card-links {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(14, 59, 99, 0.62);
+  padding: 5px 12px;
+  border-radius: 99px;
+}
+
+.cc-under-card-links button {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cc-under-card-links button:hover {
+  color: #F2CE6F;
+  text-decoration: underline;
 }
 
 .cc-inline-error {
@@ -3215,10 +3247,12 @@ button:disabled {
 }
 
 .cc-exact-footer {
-  position: relative;
-  height: 165px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 215px;
   width: 100%;
-  margin-top: 0;
   z-index: 1;
   display: flex;
   align-items: flex-end;
@@ -3236,11 +3270,11 @@ button:disabled {
 
 .cc-exact-footer-links {
   position: relative;
-  z-index: 3;
+  z-index: 15;
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 9% 40px;
+  padding: 0 9.5% 48px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -3286,17 +3320,16 @@ button:disabled {
 @media (max-width: 720px) {
   .cc-exact-main {
     grid-template-columns: 1fr;
-    padding: 16px 18px 60px;
+    padding: 16px 18px 150px;
   }
 
   .cc-exact-footer {
-    height: 140px;
-    margin-top: 0;
+    height: 130px;
   }
 
   .cc-exact-footer-links {
     flex-direction: column;
-    padding: 0 18px 22px;
+    padding: 0 18px 20px;
     gap: 8px;
   }
 

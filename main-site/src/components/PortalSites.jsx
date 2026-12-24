@@ -572,13 +572,7 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
                     type="text"
                     required
                     aria-label="User ID, Roll Number, or Email"
-                    placeholder={
-                      role === 'employee'
-                        ? 'Employee ID or Email'
-                        : role === 'parent'
-                          ? 'Parent ID, Roll No or Email'
-                          : 'Roll Number or Email'
-                    }
+                    autoComplete="username"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                   />
@@ -592,7 +586,7 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
                     type={showPass ? 'text' : 'password'}
                     required
                     aria-label="Password"
-                    placeholder="Password"
+                    autoComplete="current-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   />
@@ -606,9 +600,9 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
                   </button>
                 </div>
 
-                <div className="cc-auth-status-line">
+                <div className="cc-auth-status-line" aria-live="polite">
                   <ShieldCheck size={16} />
-                  <span>Secured by Supabase Auth</span>
+                  <span>Supabase Auth Ready</span>
                 </div>
 
                 <button type="submit" className="cc-submit-btn" disabled={loading}>
@@ -679,20 +673,20 @@ function CampusConnectExactLogin({ user, onBack, onNotify }) {
                 </button>
               </form>
             )}
+          </div>
 
-            <div className="cc-card-foot-links">
-              <button type="button" onClick={() => setMode(mode === 'signup' ? 'login' : 'signup')}>
-                {mode === 'signup' ? 'Back to Login' : 'Create Account'}
-              </button>
-              <button type="button" onClick={() => setMode(mode === 'reset' ? 'login' : 'reset')}>
-                {mode === 'reset' ? 'Back to Login' : 'Forgot Password?'}
-              </button>
-            </div>
-            <div className="cc-demo-links">
-              <span>Demo:</span>
-              <button type="button" onClick={() => fillDemo('student')}>Student (24A91A0501)</button>
-              <button type="button" onClick={() => fillDemo('employee')}>Employee (AU-FAC-104)</button>
-            </div>
+          <div className="cc-under-card-links">
+            <button type="button" onClick={() => setMode(mode === 'signup' ? 'login' : 'signup')}>
+              {mode === 'signup' ? 'Back to Login' : 'Create Account'}
+            </button>
+            <span>·</span>
+            <button type="button" onClick={() => setMode(mode === 'reset' ? 'login' : 'reset')}>
+              {mode === 'reset' ? 'Back to Login' : 'Forgot Password?'}
+            </button>
+            <span>·</span>
+            <button type="button" onClick={() => fillDemo('student')}>Demo Student</button>
+            <span>·</span>
+            <button type="button" onClick={() => fillDemo('employee')}>Demo Employee</button>
           </div>
         </div>
       </main>
