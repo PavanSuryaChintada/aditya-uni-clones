@@ -1,40 +1,76 @@
 # Aditya University Subdomain Clones
 
-This repository contains 29 React projects (built with Vite) that clone the Aditya University subdomains with their respective color palettes and layouts.
+This repository contains 29 React projects (built with Vite) that clone the Aditya University subdomains as an **educational phishing-prevention demonstration** (each site includes a sharp-edged Aditya security notice popup and disclaimer footer linking to the official `adityauniversity.in` domain).
 
-## Deployed URLs
+## Deployed URLs & Status
 
-| Project | Custom Domain URL |
-|---------|-------------------|
-| main-site ✅ | https://adityauniversty.in |
-| apply-site ✅ | https://apply.adityauniversty.in |
-| online-site ✅ | https://online.adityauniversty.in |
-| global-site ❌ | https://global.adityauniversty.in |
-| erp-site ❌ | https://erp.adityauniversty.in |
-| maya-site ✅ | https://maya.adityauniversty.in |
-| aura-site ✅ | https://aura.adityauniversty.in |
-| codeforge-site ✅ | https://codeforge.adityauniversty.in |
-| ignitecoder-site ✅ | https://ignitecoder.adityauniversty.in |
-| driveready-site ❌ | https://driveready.adityauniversty.in |
-| skillup-site ❌ | https://skillup.adityauniversty.in |
-| upskill-site ❌ | https://upskill.adityauniversty.in |
-| internship-site ❌ | https://internship.adityauniversty.in |
-| sabl-site ✅ | https://sabl.adityauniversty.in |
-| 360feedback-site ✅ | https://360feedback.adityauniversty.in |
-| curriculumportal-site ✅ | https://curriculumportal.adityauniversty.in |
-| mycampus-site ❌ | https://mycampus.adityauniversty.in |
-| myhub-site | https://myhub.adityauniversty.in |
-| payments-site ✅ | https://payments.adityauniversty.in |
-| blooddonation-site ✅ | https://blooddonation.adityauniversty.in |
-| q-cert-site | https://q-cert.adityauniversty.in |
-| aic-site ✅ | https://aic.adityauniversty.in |
-| digitalservices-site ✅ | https://digitalservices.adityauniversty.in |
-| itsupport-site ❌ | https://itsupport.adityauniversty.in |
-| careers-site ✅ | https://careers.adityauniversty.in |
-| apps-site ✅ | https://apps.adityauniversty.in |
-| events-site ✅ | https://events.adityauniversty.in |
-| hackathon-site ✅ | https://hackathon.adityauniversty.in |
-| dottverify-site ✅ | https://dottverify.adityauniversty.in |
+Of the **22** locally audited site folders:
+- **18 / 22** have **input fields** (`<input>`, `<select>`, `<textarea>`)
+- **15 / 22** are **connected to Supabase DB**
+
+| Project | Custom Domain URL | Inputs | Supabase DB |
+|---------|-------------------|--------|-------------|
+| main-site ✅ | https://adityauniversty.in | ✅ | ✅ |
+| apply-site ✅ | https://apply.adityauniversty.in | ✅ | ✅ |
+| online-site ✅ | https://online.adityauniversty.in | ✅ | ✅ |
+| global-site ❌ | https://global.adityauniversty.in | ✅ | ❌ |
+| erp-site ❌ | https://erp.adityauniversty.in | ✅ | ❌ |
+| maya-site ✅ | https://maya.adityauniversty.in | ✅ | ✅ |
+| aura-site ✅ | https://aura.adityauniversty.in | ✅ | ✅ *(demo forms only)* |
+| codeforge-site ✅ | https://codeforge.adityauniversty.in | ✅ | ✅ |
+| ignitecoder-site ✅ | https://ignitecoder.adityauniversty.in | ✅ | ✅ |
+| driveready-site ❌ | https://driveready.adityauniversty.in | ❌ | ❌ |
+| skillup-site ❌ | https://skillup.adityauniversty.in | ❌ | ❌ |
+| upskill-site ❌ | https://upskill.adityauniversty.in | ✅ | ❌ |
+| internship-site ❌ | https://internship.adityauniversty.in | ❌ | ❌ |
+| sabl-site ✅ | https://sabl.adityauniversty.in | ✅ | ✅ |
+| 360feedback-site ✅ | https://360feedback.adityauniversty.in | ✅ | ✅ |
+| curriculumportal-site ✅ | https://curriculumportal.adityauniversty.in | ✅ | ✅ |
+| mycampus-site ❌ | https://mycampus.adityauniversty.in | ❌ | ❌ |
+| myhub-site | https://myhub.adityauniversty.in | ✅ | ✅ |
+| payments-site ✅ | https://payments.adityauniversty.in | ✅ | ✅ |
+| blooddonation-site ✅ | https://blooddonation.adityauniversty.in | ✅ | ✅ |
+| q-cert-site | https://q-cert.adityauniversty.in | — | — *(no folder yet)* |
+| aic-site ✅ | https://aic.adityauniversty.in | ✅ | ✅ |
+| digitalservices-site ✅ | https://digitalservices.adityauniversty.in | ✅ | ✅ *(demo forms only)* |
+| itsupport-site ❌ | https://itsupport.adityauniversty.in | — | — *(no folder yet)* |
+| careers-site ✅ | https://careers.adityauniversty.in | — | — *(not yet audited)* |
+| apps-site ✅ | https://apps.adityauniversty.in | — | — *(not yet audited)* |
+| events-site ✅ | https://events.adityauniversty.in | — | — *(not yet audited)* |
+| hackathon-site ✅ | https://hackathon.adityauniversty.in | — | — *(not yet audited)* |
+| dottverify-site ✅ | https://dottverify.adityauniversty.in | — | — *(not yet audited)* |
+
+## Direct Form Links
+
+> Note: These sites are phishing-prevention demos — use test/fake data only. Both `aura-site` and `digitalservices-site` clear login inputs locally and never store or transmit credentials.
+
+### Connected to Supabase DB (15 audited sites)
+- **main-site:** https://adityauniversty.in
+- **apply-site:** https://apply.adityauniversty.in
+- **online-site:**
+  - Counseling form: https://online.adityauniversty.in/#counseling-form
+  - EMI & Scholarship calculator: https://online.adityauniversty.in/#emi-calculator
+  - 1-on-1 Callback scheduler: https://online.adityauniversty.in/#callback-scheduler
+  - Feedback form: https://online.adityauniversty.in/#feedback
+- **maya-site:**
+  - Hackathon registration: https://maya.adityauniversty.in/#hackathon
+  - Feedback & Contact: https://maya.adityauniversty.in/#feedback
+- **aura-site:** https://aura.adityauniversty.in/#demo-workspace *(safe prompt sandbox, feedback, support & alerts)*
+- **codeforge-site:** https://codeforge.adityauniversty.in *(click `REGISTER FREE` or `HELP DESK`)*
+- **ignitecoder-site:** https://ignitecoder.adityauniversty.in *(3-step registration form)*
+- **sabl-site:** https://sabl.adityauniversty.in/#proposals *(event proposal & feedback forms)*
+- **aic-site:** https://aic.adityauniversty.in/#submit *(AI agent submission & `#mentor` desk)*
+- **digitalservices-site:** https://digitalservices.adityauniversty.in/#request-form *(service request, feedback & alerts)*
+- **360feedback-site:** https://360feedback.adityauniversty.in
+- **curriculumportal-site:** https://curriculumportal.adityauniversty.in
+- **myhub-site:** https://myhub.adityauniversty.in
+- **payments-site:** https://payments.adityauniversty.in
+- **blooddonation-site:** https://blooddonation.adityauniversty.in
+
+### Input Fields Only — Not Connected to DB Yet (3 sites)
+- **erp-site:** https://erp.adityauniversty.in
+- **global-site:** https://global.adityauniversty.in
+- **upskill-site:** https://upskill.adityauniversty.in
 
 ## Project Details
 
@@ -47,8 +83,8 @@ This repository contains 29 React projects (built with Vite) that clone the Adit
 ### Student Platforms, Coding & Learning Hubs
 - **erp-site** ❌: Campus ERP with dashboard
 - **maya-site** ✅: Student development platform (8 tracks)
-- **aura-site** ✅: AI assistant login
-- **codeforge-site** ✅: Hackathon platform
+- **aura-site** ✅: AI assistant login (zero-credential demo + safe sandbox)
+- **codeforge-site** ✅: Hackathon platform (HackWithAditya 2026)
 - **ignitecoder-site** ✅: 3-step coding registration
 - **driveready-site** ❌: Placement readiness dashboard
 - **skillup-site** ❌: Skill training portal
@@ -56,14 +92,14 @@ This repository contains 29 React projects (built with Vite) that clone the Adit
 - **internship-site** ❌: Internship management
 
 ### Campus Governance, Operations & Services
-- **sabl-site** ✅: College event management
+- **sabl-site** ✅: College event management (CEM Portal)
 - **360feedback-site** ✅: 360-degree leadership feedback
 - **curriculumportal-site** ✅: Academic curriculum portal
 - **mycampus-site** ❌: Unified campus dashboard
 - **myhub-site**: Student service hub
 - **payments-site** ✅: Fee payment gateway
 - **blooddonation-site** ✅: Blood donation portal (Red theme)
-- **aic-site** ✅: AI / AIC portal (`aic.adityauniversty.in`)
+- **aic-site** ✅: AI Agent Challenge portal (`aic.adityauniversty.in`)
 - **digitalservices-site** ✅: Digital Services portal (`digitalservices.adityauniversty.in`)
 - **itsupport-site** ❌: IT Support portal (`itsupport.adityauniversty.in`)
 - **careers-site** ✅: Careers portal
@@ -83,6 +119,6 @@ npm run dev
 ```
 
 ## Tech Stack
-- React 18
-- Vite
+- React + Vite
 - CSS (Vanilla)
+- Supabase (PostgreSQL + Storage)
