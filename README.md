@@ -117,7 +117,7 @@ DNS configured on GoDaddy (`A @ → 216.198.79.1`, `CNAME → cname.vercel-dns.c
 | Project (Planned) | Demo URL (`aitamtekkali.site`) | Official URL (`adityatekkali.edu.in`) | Status |
 |-------------------|--------------------------------|---------------------------------------|--------|
 | https://aitamtekkali.site | https://www.adityatekkali.edu.in | DNS Ready |
-| aitam-agkc-site ✅ | https://agkc.aitamtekkali.site | https://agkc.adityatekkali.edu.in | Built & DNS Ready · Vercel 100/day deploy quota hit |
+| aitam-agkc-site ✅ | https://agkc.aitamtekkali.site | https://agkc.adityatekkali.edu.in | Live ✅ (Supabase + Forms) |
 | aitam-aicteidealab-site | https://aicteidealab.aitamtekkali.site | https://aicteidealab.adityatekkali.edu.in | DNS Ready |
 | aitam-alumni-site | https://alumni.aitamtekkali.site | https://alumni.adityatekkali.edu.in | DNS Ready |
 | aitam-avishkaar2024-site | https://avishkaar2024.aitamtekkali.site | https://avishkaar2024.adityatekkali.edu.in | DNS Ready |
