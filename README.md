@@ -4,9 +4,9 @@ This repository contains 29 React projects (built with Vite) that clone the Adit
 
 ## Deployed URLs & Status
 
-Of the **22** locally audited site folders:
-- **18 / 22** have **input fields** (`<input>`, `<select>`, `<textarea>`)
-- **15 / 22** are **connected to Supabase DB**
+Of the **27** locally audited Aditya site folders:
+- **22 / 27** have **input fields** (`<input>`, `<select>`, `<textarea>`)
+- **20 / 27** are **connected to Supabase DB**
 
 | Project | Custom Domain URL | Inputs | Supabase DB |
 |---------|-------------------|--------|-------------|
@@ -34,17 +34,17 @@ Of the **22** locally audited site folders:
 | aic-site ✅ | https://aic.adityauniversty.in | ✅ | ✅ |
 | digitalservices-site ✅ | https://digitalservices.adityauniversty.in | ✅ | ✅ *(demo forms only)* |
 | itsupport-site ❌ | https://itsupport.adityauniversty.in | — | — *(no folder yet)* |
-| careers-site ✅ | https://careers.adityauniversty.in | — | — *(not yet audited)* |
-| apps-site ✅ | https://apps.adityauniversty.in | — | — *(not yet audited)* |
-| events-site ✅ | https://events.adityauniversty.in | — | — *(not yet audited)* |
-| hackathon-site ✅ | https://hackathon.adityauniversty.in | — | — *(not yet audited)* |
-| dottverify-site ✅ | https://dottverify.adityauniversty.in | — | — *(not yet audited)* |
+| careers-site ✅ | https://careers.adityauniversty.in | ✅ | ✅ |
+| apps-site ✅ | https://apps.adityauniversty.in | ✅ | ✅ |
+| events-site ✅ | https://events.adityauniversty.in | ❌ | ✅ |
+| hackathon-site ✅ | https://hackathon.adityauniversty.in | ✅ | ✅ |
+| dottverify-site ✅ | https://dottverify.adityauniversty.in | ✅ | ✅ |
 
 ## Direct Form Links
 
 > Note: These sites are phishing-prevention demos — use test/fake data only. Both `aura-site` and `digitalservices-site` clear login inputs locally and never store or transmit credentials.
 
-### Connected to Supabase DB (15 audited sites)
+### Connected to Supabase DB (20 audited sites)
 - **main-site:** https://adityauniversty.in
 - **apply-site:** https://apply.adityauniversty.in
 - **online-site:**
@@ -66,6 +66,11 @@ Of the **22** locally audited site folders:
 - **myhub-site:** https://myhub.adityauniversty.in
 - **payments-site:** https://payments.adityauniversty.in
 - **blooddonation-site:** https://blooddonation.adityauniversty.in
+- **careers-site:** https://careers.adityauniversty.in *(job catalog & application form)*
+- **apps-site:** https://apps.adityauniversty.in *(app directory & account deletion request form)*
+- **events-site:** https://events.adityauniversty.in *(event catalog & save logs)*
+- **hackathon-site:** https://hackathon.adityauniversty.in *(5-step registration, help desk, feedback & newsletter; zero-credential demo login)*
+- **dottverify-site:** https://dottverify.adityauniversty.in *(certificate verification lookup & logs)*
 
 ### Input Fields Only — Not Connected to DB Yet (3 sites)
 - **erp-site:** https://erp.adityauniversty.in

@@ -162,7 +162,7 @@ body,
   height: 50px;
   border: none;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #000428 0%, #002c5f 50%, #000428 100%);
+  background: linear-gradient(90deg, #00021f 0%, #002e63 50%, #00021f 100%);
   color: #ffffff;
   font-family: inherit;
   font-size: 0.92rem;
@@ -215,9 +215,9 @@ body,
 /* ---------- Right Panel (Brand Hero) ---------- */
 .ds-right {
   background:
-    radial-gradient(circle at 92% 18%, rgba(0, 88, 160, 0.55) 0%, transparent 44%),
-    radial-gradient(circle at 18% 82%, rgba(0, 66, 128, 0.65) 0%, transparent 48%),
-    linear-gradient(140deg, #000428 0%, #013c6e 50%, #000428 100%);
+    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(0, 82, 152, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 60% at 12% 88%, rgba(0, 74, 138, 0.62) 0%, transparent 65%),
+    linear-gradient(135deg, #00031e 0%, #000e33 25%, #003e73 50%, #000d2e 75%, #00031e 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
