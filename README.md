@@ -124,7 +124,7 @@ All AITAM Tekkali clones live inside the [`aitam/`](aitam/) folder. DNS configur
 | aitam/aitam-blog-site ✅ | https://blog.aitamtekkali.site | https://blog.adityatekkali.edu.in | Live ✅ (Forms + Demo Login; run `supabase/schema.sql`) |
 | aitam/aitam-classroom-site ✅ | https://classroom.aitamtekkali.site | https://classroom.adityatekkali.edu.in | Live ✅ (Forms + Demo Login; run `supabase/schema.sql`) |
 | aitam/aitam-exams-site ✅ | https://exams.aitamtekkali.site | https://exams.adityatekkali.edu.in | Live ✅ (Forms + Demo Lookup; run `supabase/schema.sql`) |
-| aitam-library-site | https://library.aitamtekkali.site | https://library.adityatekkali.edu.in | DNS Ready |
+| aitam-library-site ✅ | https://library.aitamtekkali.site | https://library.adityatekkali.edu.in | DNS Ready ✅ |
 | aitam-naac-site | https://naac.aitamtekkali.site | https://naac.adityatekkali.edu.in | DNS Ready |
 | aitam-roborace-site | https://roborace.aitamtekkali.site | https://roborace.adityatekkali.edu.in | DNS Ready |
 | aitam-vcskattamuri-site | https://vcskattamuri.aitamtekkali.site | https://vcskattamuri.adityatekkali.edu.in | DNS Ready |
