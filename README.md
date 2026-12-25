@@ -112,13 +112,13 @@ Of the **22** locally audited site folders:
 
 ## AITAM Tekkali College (`aitamtekkali.site`)
 
-DNS configured on GoDaddy (`A @ → 216.198.79.1`, `CNAME → cname.vercel-dns.com`) for public website subdomains (excluding infra hosts `cpanel`, `mail`, `webdisk`, `blogbackend`). Sites will be built one by one.
+All AITAM Tekkali clones live inside the [`aitam/`](aitam/) folder. DNS configured on GoDaddy for public website subdomains (excluding infra hosts `cpanel`, `mail`, `webdisk`, `blogbackend`). Sites deployed on Vercel (`ramya-71e0` team).
 
-| Project (Planned) | Demo URL (`aitamtekkali.site`) | Official URL (`adityatekkali.edu.in`) | Status |
-|-------------------|--------------------------------|---------------------------------------|--------|
-| https://aitamtekkali.site | https://www.adityatekkali.edu.in | DNS Ready |
-| aitam-agkc-site ✅ | https://agkc.aitamtekkali.site | https://agkc.adityatekkali.edu.in | Live ✅ (Supabase + Forms) |
-| aitam-aicteidealab-site | https://aicteidealab.aitamtekkali.site | https://aicteidealab.adityatekkali.edu.in | DNS Ready |
+| Project (Folder: `aitam/`) | Demo URL (`aitamtekkali.site`) | Official URL (`adityatekkali.edu.in`) | Status |
+|----------------------------|--------------------------------|---------------------------------------|--------|
+| aitam-main-site | https://aitamtekkali.site | https://www.adityatekkali.edu.in | DNS Ready |
+| aitam/aitam-agkc-site ✅ | https://agkc.aitamtekkali.site | https://agkc.adityatekkali.edu.in | Live ✅ (Supabase + Forms) |
+| aitam/aitam-aicteidealab-site ✅ | https://aicteidealab.aitamtekkali.site | https://aicteidealab.adityatekkali.edu.in | Live ✅ (Forms + Demo Login; run `supabase/schema.sql`) |
 | aitam-alumni-site | https://alumni.aitamtekkali.site | https://alumni.adityatekkali.edu.in | DNS Ready |
 | aitam-avishkaar2024-site | https://avishkaar2024.aitamtekkali.site | https://avishkaar2024.adityatekkali.edu.in | DNS Ready |
 | aitam-blog-site | https://blog.aitamtekkali.site | https://blog.adityatekkali.edu.in | DNS Ready |
