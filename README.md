@@ -116,7 +116,7 @@ All AITAM Tekkali clones live inside the [`aitam/`](aitam/) folder. DNS configur
 
 | Project (Folder: `aitam/`) | Demo URL (`aitamtekkali.site`) | Official URL (`adityatekkali.edu.in`) | Status |
 |----------------------------|--------------------------------|---------------------------------------|--------|
-| aitam-main-site | https://aitamtekkali.site | https://www.adityatekkali.edu.in | DNS Ready |
+| aitam/aitam-main-site ✅ | https://aitamtekkali.site | https://www.adityatekkali.edu.in | Live ✅ (Supabase + Forms) |
 | aitam/aitam-agkc-site ✅ | https://agkc.aitamtekkali.site | https://agkc.adityatekkali.edu.in | Live ✅ (Supabase + Forms) |
 | aitam/aitam-aicteidealab-site ✅ | https://aicteidealab.aitamtekkali.site | https://aicteidealab.adityatekkali.edu.in | Live ✅ (Forms + Demo Login; run `supabase/schema.sql`) |
 | aitam/aitam-alumni-site ✅ | https://alumni.aitamtekkali.site | https://alumni.adityatekkali.edu.in | Live ✅ (Forms + Demo Login; run `supabase/schema.sql`) |
@@ -128,7 +128,7 @@ All AITAM Tekkali clones live inside the [`aitam/`](aitam/) folder. DNS configur
 | aitam-naac-site | https://naac.aitamtekkali.site | https://naac.adityatekkali.edu.in | DNS Ready |
 | aitam-roborace-site | https://roborace.aitamtekkali.site | https://roborace.adityatekkali.edu.in | DNS Ready |
 | aitam-vcskattamuri-site | https://vcskattamuri.aitamtekkali.site | https://vcskattamuri.adityatekkali.edu.in | DNS Ready |
-| aitam-technovision-site | https://techno.vision.aitamtekkali.site | https://techno.vision.adityatekkali.edu.in | DNS Ready |
+| aitam/aitam-technovision-site ✅ | https://techno.vision.aitamtekkali.site | https://techno.vision.adityatekkali.edu.in | Live ✅ (Supabase + Forms) |
 
 ## Local Development
 

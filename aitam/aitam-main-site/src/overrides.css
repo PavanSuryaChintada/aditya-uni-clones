@@ -1,0 +1,481 @@
+/* Minor React layout helpers on top of exact EduBlink app.css */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Sticky top header */
+.aitam-header {
+  position: relative;
+  z-index: 99;
+  background: #ffffff;
+}
+
+.aitam-header-main {
+  position: sticky;
+  top: 0;
+  z-index: 98;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.aitam-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 10px 0;
+}
+
+.aitam-topbar-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px 22px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.aitam-topbar-list a {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #181818;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s;
+}
+
+.aitam-topbar-list a:hover {
+  color: #1ab69d;
+}
+
+.aitam-new-gif {
+  height: 18px;
+  width: auto;
+  vertical-align: middle;
+}
+
+/* Hero Slider */
+.aitam-hero {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  background: #1a1a2e;
+}
+
+.aitam-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.75s ease;
+  pointer-events: none;
+}
+
+.aitam-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.aitam-slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.aitam-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16, 20, 28, 0.72) 0%, rgba(16, 20, 28, 0.45) 55%, rgba(16, 20, 28, 0.18) 100%);
+}
+
+.aitam-slide-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 24px 70px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.aitam-hero-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #f8b81f;
+  margin-bottom: 12px;
+}
+
+.aitam-hero-title {
+  font-family: 'Spartan', sans-serif;
+  font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  max-width: 720px;
+}
+
+.aitam-hero-code {
+  font-family: 'Poppins', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #f1f5f9;
+  margin-bottom: 24px;
+}
+
+.aitam-hero-arrow {
+  position: absolute;
+  right: 32px;
+  z-index: 5;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #181818;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.aitam-hero-arrow:hover {
+  background: #1ab69d;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.aitam-hero-arrow.prev { top: calc(50% - 10px); }
+.aitam-hero-arrow.next { top: calc(50% - 72px); }
+
+/* Overlap feature strip */
+.aitam-features-wrap {
+  position: relative;
+  z-index: 10;
+  margin-top: -78px;
+  padding: 0 16px;
+}
+
+.aitam-features-card {
+  max-width: 1180px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.aitam-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 36px 32px;
+}
+
+.aitam-feature-item.is-tint {
+  background: #f5f2ff;
+}
+
+.aitam-feature-item img {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.aitam-feature-item h5 {
+  font-family: 'Spartan', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #181818;
+  margin: 0 0 8px;
+}
+
+.aitam-feature-item p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Circulars table */
+.aitam-circ-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+}
+
+.aitam-circ-select,
+.aitam-circ-search {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 7px 12px;
+  font-size: 14px;
+  color: #181818;
+  background: #ffffff;
+}
+
+.aitam-circ-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+}
+
+.aitam-circ-table th {
+  text-align: left;
+  padding: 13px 16px;
+  border-bottom: 2px solid #181818;
+  color: #181818;
+  font-weight: 600;
+}
+
+.aitam-circ-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #374151;
+}
+
+.aitam-circ-table tbody tr:nth-child(odd) {
+  background: #f5f5f5;
+}
+
+.aitam-circ-table a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.aitam-circ-table a:hover {
+  text-decoration: underline;
+  color: #1ab69d;
+}
+
+.aitam-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: #374151;
+}
+
+.aitam-page-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aitam-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: #181818;
+}
+
+.aitam-page-btn:hover:not(:disabled) {
+  background: #eef2f6;
+}
+
+.aitam-page-btn.is-active {
+  border-color: #9ca3af;
+  background: #f3f4f6;
+  font-weight: 600;
+}
+
+.aitam-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Silver jubilee floating badge */
+.aitam-silver-badge {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 90;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+.aitam-silver-badge img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Scroll to top button */
+.aitam-top-btn {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #ee4a62;
+  border: 1.5px solid #ee4a62;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(238, 74, 98, 0.22);
+  transition: background 0.2s, color 0.2s;
+}
+
+.aitam-top-btn:hover {
+  background: #ee4a62;
+  color: #ffffff;
+}
+
+/* Navbar dropdown */
+.aitam-nav-ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 20px;
+}
+
+.aitam-nav-li {
+  position: relative;
+}
+
+.aitam-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 4px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #181818;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  white-space: nowrap;
+}
+
+.aitam-nav-link:hover {
+  color: #1ab69d;
+}
+
+.aitam-submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: #ffffff;
+  border-top: 2px solid #1ab69d;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+  list-style: none;
+  margin: 0;
+  padding: 10px 0;
+  z-index: 120;
+  display: none;
+}
+
+.aitam-nav-li:hover .aitam-submenu {
+  display: block;
+}
+
+.aitam-submenu a {
+  display: block;
+  padding: 8px 20px;
+  font-size: 13.5px;
+  color: #181818;
+  text-decoration: none;
+}
+
+.aitam-submenu a:hover {
+  color: #1ab69d;
+  background: #f8fafc;
+}
+
+/* Video Modal */
+.aitam-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.aitam-modal-box {
+  position: relative;
+  width: min(920px, 100%);
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.aitam-modal-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+@media (max-width: 991px) {
+  .aitam-features-card {
+    grid-template-columns: 1fr;
+  }
+  .aitam-hero {
+    height: 480px;
+  }
+  .aitam-silver-badge img {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 767px) {
+  .aitam-hero-arrow {
+    display: none;
+  }
+}
